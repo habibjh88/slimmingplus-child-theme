@@ -1,0 +1,49 @@
+<?php
+/**
+ * Setup data: pricing packages (CL Store membership plans).
+ *
+ * PLACEHOLDER names, prices (£), durations and features until the client confirms them
+ * (SlimmingPlus.md section 6). The Free level is not a package: it is Store's "free ads"
+ * setting (data/cl-settings.php), so a free professional never goes through checkout.
+ *
+ * Package: key (match key, stored in post meta, never change it), title, price (GBP, >= 0),
+ *          days (membership length), description (short HTML), order (menu order),
+ *          regular_ads (listings the plan allows), image_count (images per listing, 0 = site default),
+ *          promotions ( promotion key => [ ads, days ] ; keys: featured, _top, _bump_up ),
+ *          highlight (optional "Most popular" label on the pricing card).
+ * A package that already exists (same key) is never changed: edit it in Listings → Pricing.
+ * A package deleted by an admin is not created again.
+ *
+ * @package SlimmingPlus\Directory
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	[
+		'key'         => 'enhanced',
+		'title'       => 'Enhanced',
+		'price'       => '9.99',
+		'days'        => 30,
+		'description' => 'Gallery, qualifications, memberships, full contact details and social links.',
+		'order'       => 10,
+		'regular_ads' => 1,
+		'image_count' => 10,
+		'promotions'  => [],
+	],
+	[
+		'key'         => 'premium',
+		'title'       => 'Premium',
+		'price'       => '19.99',
+		'days'        => 30,
+		'description' => 'Everything in Enhanced, plus a Featured badge and Top placement in your category.',
+		'order'       => 20,
+		'regular_ads' => 1,
+		'image_count' => 20,
+		'promotions'  => [
+			'featured' => [ 'ads' => 1, 'days' => 30 ],
+			'_top'     => [ 'ads' => 1, 'days' => 30 ],
+		],
+		'highlight'   => 'Most popular',
+	],
+];

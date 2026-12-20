@@ -1,0 +1,203 @@
+<?php
+/**
+ * Setup data: Classified Listing settings.
+ *
+ * Entry: [ 'option' => 'rtcl_*_settings', 'key' => '…', 'value' => …, 'type' => text|key|code|int|choice|keys|latlng|color,
+ *          'choices' => [ … ], 'default' => [ shipped default(s) ] ]
+ * A value is written only when the key is missing or still equals one of its 'default' values.
+ * Defaults come from classified-listing/app/Helpers/Installer.php.
+ *
+ * @package SlimmingPlus\Directory
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	// UK pounds, symbol before the amount (£25.00). Listing prices and payments.
+	[
+		'option'  => 'rtcl_general_currency_settings',
+		'key'     => 'currency',
+		'value'   => 'GBP',
+		'type'    => 'code',
+		'default' => [ 'USD', 'dollar', '' ],
+	],
+	[
+		'option'  => 'rtcl_general_currency_settings',
+		'key'     => 'currency_position',
+		'value'   => 'left',
+		'type'    => 'choice',
+		'choices' => [ 'left', 'right', 'left_space', 'right_space' ],
+		'default' => [ 'right', '' ],
+	],
+	[
+		'option'  => 'rtcl_payment_settings',
+		'key'     => 'currency',
+		'value'   => 'GBP',
+		'type'    => 'code',
+		'default' => [ 'USD', '' ],
+	],
+	[
+		'option'  => 'rtcl_payment_settings',
+		'key'     => 'currency_position',
+		'value'   => 'left',
+		'type'    => 'choice',
+		'choices' => [ 'left', 'right', 'left_space', 'right_space' ],
+		'default' => [ 'right', '' ],
+	],
+	// R12: new and edited listings wait for admin approval (already the CL default; kept explicit).
+	[
+		'option'  => 'rtcl_general_settings',
+		'key'     => 'new_listing_status',
+		'value'   => 'pending',
+		'type'    => 'choice',
+		'choices' => [ 'pending', 'publish', 'draft' ],
+		'default' => [ 'pending', '' ],
+	],
+	[
+		'option'  => 'rtcl_general_settings',
+		'key'     => 'edited_listing_status',
+		'value'   => 'pending',
+		'type'    => 'choice',
+		'choices' => [ 'pending', 'publish', 'draft' ],
+		'default' => [ 'pending', '' ],
+	],
+	// R2/R4: Store membership on. Free level = 1 free listing per professional (no package);
+	// Enhanced / Premium are paid membership packages (data/pricing.php). Decision 2026-12-20.
+	[
+		'option'  => 'rtcl_membership_settings',
+		'key'     => 'enable',
+		'value'   => 'yes',
+		'type'    => 'choice',
+		'choices' => [ 'yes', 'no' ],
+		'default' => [ '', 'no' ],
+	],
+	[
+		'option'  => 'rtcl_membership_settings',
+		'key'     => 'enable_free_ads',
+		'value'   => 'yes',
+		'type'    => 'choice',
+		'choices' => [ 'yes', 'no' ],
+		'default' => [ '', 'no' ],
+	],
+	[
+		'option'  => 'rtcl_membership_settings',
+		'key'     => 'number_of_free_ads',
+		'value'   => 1,
+		'type'    => 'int',
+		'default' => [ 3, '' ],
+	],
+	// Free ads are counted over this many days; ~10 years = one free listing per professional.
+	[
+		'option'  => 'rtcl_membership_settings',
+		'key'     => 'renewal_days_for_free_ads',
+		'value'   => 3650,
+		'type'    => 'int',
+		'default' => [ 30, '' ],
+	],
+	// Free listings are a lasting "business card": never expire (0 = never, CL sets never_expires).
+	// Paid membership listings still take the membership expiry date from Store. Placeholder 2026-12-20.
+	[
+		'option'  => 'rtcl_general_settings',
+		'key'     => 'listing_duration',
+		'value'   => 0,
+		'type'    => 'int',
+		'default' => [ 15, '' ],
+	],
+	// UK location levels (data/terms.php: nation → county → town/city). Location type stays "local".
+	[
+		'option'  => 'rtcl_general_location_settings',
+		'key'     => 'location_level_first',
+		'value'   => 'Country',
+		'type'    => 'text',
+		'default' => [ 'State', '' ],
+	],
+	[
+		'option'  => 'rtcl_general_location_settings',
+		'key'     => 'location_level_second',
+		'value'   => 'County',
+		'type'    => 'text',
+		'default' => [ 'City', '' ],
+	],
+	[
+		'option'  => 'rtcl_general_location_settings',
+		'key'     => 'location_level_third',
+		'value'   => 'Town / City',
+		'type'    => 'text',
+		'default' => [ 'Town', '' ],
+	],
+	// Map (OpenStreetMap, CL default) centred on the UK when a listing has no point yet.
+	// Radius search units are miles by CL default (Options::radius_search_options()); nothing to set.
+	[
+		'option'  => 'rtcl_misc_map_settings',
+		'key'     => 'map_center',
+		'value'   => [
+			'address' => 'United Kingdom',
+			'lat'     => 54.0,
+			'lng'     => -2.5,
+		],
+		'type'    => 'latlng',
+		'default' => [
+			[
+				'address' => '',
+				'lat'     => 0,
+				'lng'     => 0,
+			],
+		],
+	],
+	// R13: Slimming Plus branded emails. Colour = BuddyBoss Customizer accent (#0078C8).
+	// Sender name/address already come from the site name/admin e-mail (CL installer); the logo
+	// header comes from the BuddyBoss logo at runtime (src/Cl/Emails.php). Placeholder copy 2026-12-20.
+	[
+		'option'  => 'rtcl_email_settings',
+		'key'     => 'email_base_color',
+		'value'   => '#0078c8',
+		'type'    => 'color',
+		'default' => [ '#0071bd', '' ],
+	],
+	[
+		'option'  => 'rtcl_email_settings',
+		'key'     => 'email_footer_text',
+		'value'   => '{site_link} · Find trusted health, fitness and wellbeing professionals',
+		'type'    => 'text',
+		'default' => [ '{site_title}', '' ],
+	],
+	// Enquiry e-mail to the professional (listing contact form). CL ships "Thank you for mail".
+	[
+		'option'  => 'rtcl_email_templates_settings',
+		'key'     => 'contact_subject',
+		'value'   => '[{site_title}] New enquiry: {listing_title}',
+		'type'    => 'text',
+		'default' => [ '[{site_title}] Contact via {listing_title}', '[{site_title}] Contact via - {listing_title}', '' ],
+	],
+	[
+		'option'  => 'rtcl_email_templates_settings',
+		'key'     => 'contact_heading',
+		'value'   => 'You have a new enquiry',
+		'type'    => 'text',
+		'default' => [ 'Thank you for mail', '' ],
+	],
+	// Phase 2: CL account types. Seller = Professional (may list/claim), Buyer = Community member.
+	// The child theme treats an empty type as Community member (src/Users/AccountType.php).
+	[
+		'option'  => 'rtcl_account_settings',
+		'key'     => 'enable_user_type',
+		'value'   => 'yes',
+		'type'    => 'choice',
+		'choices' => [ 'yes', 'no' ],
+		'default' => [ 'no', '' ],
+	],
+	[
+		'option'  => 'rtcl_account_settings',
+		'key'     => 'seller_user_type_label',
+		'value'   => 'Professional',
+		'type'    => 'text',
+		'default' => [ 'Seller', '' ],
+	],
+	[
+		'option'  => 'rtcl_account_settings',
+		'key'     => 'buyer_user_type_label',
+		'value'   => 'Community member',
+		'type'    => 'text',
+		'default' => [ 'Buyer', '' ],
+	],
+];
