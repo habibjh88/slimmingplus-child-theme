@@ -52,6 +52,7 @@ final class Plugin {
 		if ( function_exists( 'buddypress' ) ) {
 			BuddyBoss\PublicDirectory::init();
 			BuddyBoss\SingleLogin::init();
+			BuddyBoss\PublicLanding::init();
 		}
 	}
 

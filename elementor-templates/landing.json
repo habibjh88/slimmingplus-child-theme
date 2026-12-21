@@ -1,0 +1,830 @@
+{
+	"version": "0.4",
+	"title": "Slimming Plus: Welcome",
+	"type": "page",
+	"page_settings": {
+		"template": "elementor_header_footer"
+	},
+	"content": [
+		{
+			"id": "6a1b000a",
+			"elType": "section",
+			"isInner": false,
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"padding": {
+					"unit": "px",
+					"top": "100",
+					"right": "20",
+					"bottom": "90",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "40",
+					"right": "15",
+					"bottom": "40",
+					"left": "15",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#F4F8FC",
+				"css_classes": "spd-landing-hero"
+			},
+			"elements": [
+				{
+					"id": "6a1b0009",
+					"elType": "column",
+					"isInner": false,
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": null
+					},
+					"elements": [
+						{
+							"id": "6a1b0001",
+							"elType": "widget",
+							"widgetType": "heading",
+							"isInner": false,
+							"settings": {
+								"title": "Find trusted health and wellbeing professionals",
+								"header_size": "h1",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "10",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0002",
+							"elType": "widget",
+							"widgetType": "text-editor",
+							"isInner": false,
+							"settings": {
+								"editor": "<p>Slimming Plus helps you find nutritionists, personal trainers, coaches, therapists and other weight management and wellbeing professionals across the UK, near you or online.</p>",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "30",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0003",
+							"elType": "widget",
+							"widgetType": "rtcl-listing-search-form",
+							"isInner": false,
+							"settings": {
+								"search_style": "dependency",
+								"search_oriantation": "inline",
+								"fields_label": "",
+								"keyword_field": "yes",
+								"location_field": "yes",
+								"category_field": "yes",
+								"types_field": "",
+								"price_field": "",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "30",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0008",
+							"elType": "section",
+							"isInner": true,
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 520,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "6a1b0005",
+									"elType": "column",
+									"isInner": true,
+									"settings": {
+										"_column_size": 50,
+										"_inline_size": null
+									},
+									"elements": [
+										{
+											"id": "6a1b0004",
+											"elType": "widget",
+											"widgetType": "button",
+											"isInner": false,
+											"settings": {
+												"text": "Find a professional",
+												"link": {
+													"url": "/listings/",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "right",
+												"align_mobile": "justify",
+												"border_radius": {
+													"unit": "px",
+													"top": "6",
+													"right": "6",
+													"bottom": "6",
+													"left": "6",
+													"isLinked": true
+												},
+												"background_color": "#0078C8",
+												"button_text_color": "#FFFFFF"
+											},
+											"elements": []
+										}
+									]
+								},
+								{
+									"id": "6a1b0007",
+									"elType": "column",
+									"isInner": true,
+									"settings": {
+										"_column_size": 50,
+										"_inline_size": null
+									},
+									"elements": [
+										{
+											"id": "6a1b0006",
+											"elType": "widget",
+											"widgetType": "button",
+											"isInner": false,
+											"settings": {
+												"text": "Log in",
+												"link": {
+													"url": "/login/",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "left",
+												"align_mobile": "justify",
+												"border_radius": {
+													"unit": "px",
+													"top": "6",
+													"right": "6",
+													"bottom": "6",
+													"left": "6",
+													"isLinked": true
+												},
+												"background_color": "#FFFFFF",
+												"button_text_color": "#0078C8",
+												"border_border": "solid",
+												"border_width": {
+													"unit": "px",
+													"top": "1",
+													"right": "1",
+													"bottom": "1",
+													"left": "1",
+													"isLinked": true
+												},
+												"border_color": "#0078C8"
+											},
+											"elements": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "6a1b000f",
+			"elType": "section",
+			"isInner": false,
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"padding": {
+					"unit": "px",
+					"top": "70",
+					"right": "20",
+					"bottom": "70",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "40",
+					"right": "15",
+					"bottom": "40",
+					"left": "15",
+					"isLinked": false
+				},
+				"css_classes": "spd-landing-categories"
+			},
+			"elements": [
+				{
+					"id": "6a1b000e",
+					"elType": "column",
+					"isInner": false,
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": null
+					},
+					"elements": [
+						{
+							"id": "6a1b000b",
+							"elType": "widget",
+							"widgetType": "heading",
+							"isInner": false,
+							"settings": {
+								"title": "Browse by category",
+								"header_size": "h2",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "10",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b000c",
+							"elType": "widget",
+							"widgetType": "text-editor",
+							"isInner": false,
+							"settings": {
+								"editor": "<p>Choose an area to see the professionals who work in it.</p>",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "30",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b000d",
+							"elType": "widget",
+							"widgetType": "rtcl-listing-cat-box",
+							"isInner": false,
+							"settings": {
+								"rtcl_cats_style": "style-1",
+								"rtcl_columns": "4",
+								"rtcl_columns_tablet": "6",
+								"rtcl_columns_mobile": "12",
+								"rtcl_category_limit": "12",
+								"rtcl_orderby": "name",
+								"rtcl_order": "asc",
+								"rtcl_hide_empty": "",
+								"rtcl_show_sub_category": "yes",
+								"rtcl_sub_category_limit": "4",
+								"rtcl_show_count": "yes",
+								"display_text_after_count": "professionals",
+								"display_text_after_count_singular": "professional",
+								"rtcl_description": ""
+							},
+							"elements": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "6a1b0016",
+			"elType": "section",
+			"isInner": false,
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"padding": {
+					"unit": "px",
+					"top": "70",
+					"right": "20",
+					"bottom": "70",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "40",
+					"right": "15",
+					"bottom": "40",
+					"left": "15",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#F4F8FC",
+				"css_classes": "spd-landing-featured"
+			},
+			"elements": [
+				{
+					"id": "6a1b0015",
+					"elType": "column",
+					"isInner": false,
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": null
+					},
+					"elements": [
+						{
+							"id": "6a1b0010",
+							"elType": "widget",
+							"widgetType": "heading",
+							"isInner": false,
+							"settings": {
+								"title": "Featured professionals",
+								"header_size": "h2",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "10",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0011",
+							"elType": "widget",
+							"widgetType": "text-editor",
+							"isInner": false,
+							"settings": {
+								"editor": "<p>Trusted health, fitness and wellbeing professionals across the UK.</p>",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "30",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0012",
+							"elType": "widget",
+							"widgetType": "rtcl-listing-items",
+							"isInner": false,
+							"settings": {
+								"rtcl_listings_view": "grid",
+								"rtcl_listings_grid_style": "style-1",
+								"rtcl_listings_column": "3",
+								"rtcl_listings_column_tablet": "2",
+								"rtcl_listings_column_mobile": "1",
+								"rtcl_listings_promotions": [
+									"featured"
+								],
+								"rtcl_listing_per_page": "6",
+								"rtcl_listing_pagination": "",
+								"rtcl_orderby": "rand",
+								"rtcl_order": "desc",
+								"rtcl_show_price": "",
+								"rtcl_show_price_unit": "",
+								"rtcl_show_price_type": "",
+								"rtcl_show_views": "",
+								"rtcl_show_types": "",
+								"rtcl_show_date": "",
+								"rtcl_show_location": "yes",
+								"rtcl_show_category": "yes",
+								"rtcl_show_labels": "yes",
+								"rtcl_badge_visibility": [
+									"featured",
+									"top"
+								],
+								"rtcl_show_details_button": "yes",
+								"rtcl_details_btn_label": "View profile",
+								"rtcl_no_listing_text": "Featured professionals will appear here soon."
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0013",
+							"elType": "widget",
+							"widgetType": "button",
+							"isInner": false,
+							"settings": {
+								"text": "See all professionals",
+								"link": {
+									"url": "/listings/",
+									"is_external": "",
+									"nofollow": "",
+									"custom_attributes": ""
+								},
+								"align": "center",
+								"align_mobile": "justify",
+								"border_radius": {
+									"unit": "px",
+									"top": "6",
+									"right": "6",
+									"bottom": "6",
+									"left": "6",
+									"isLinked": true
+								},
+								"background_color": "#0078C8",
+								"button_text_color": "#FFFFFF",
+								"_margin": {
+									"unit": "px",
+									"top": "30",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "6a1b001f",
+			"elType": "section",
+			"isInner": false,
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"padding": {
+					"unit": "px",
+					"top": "70",
+					"right": "20",
+					"bottom": "70",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "40",
+					"right": "15",
+					"bottom": "40",
+					"left": "15",
+					"isLinked": false
+				},
+				"css_classes": "spd-landing-audiences"
+			},
+			"elements": [
+				{
+					"id": "6a1b001a",
+					"elType": "column",
+					"isInner": false,
+					"settings": {
+						"_column_size": 50,
+						"_inline_size": null,
+						"padding": {
+							"unit": "px",
+							"top": "10",
+							"right": "30",
+							"bottom": "10",
+							"left": "0",
+							"isLinked": false
+						},
+						"padding_mobile": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "40",
+							"left": "0",
+							"isLinked": false
+						}
+					},
+					"elements": [
+						{
+							"id": "6a1b0017",
+							"elType": "widget",
+							"widgetType": "heading",
+							"isInner": false,
+							"settings": {
+								"title": "Are you a professional?",
+								"header_size": "h2",
+								"align": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "10",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0018",
+							"elType": "widget",
+							"widgetType": "text-editor",
+							"isInner": false,
+							"settings": {
+								"editor": "<p>List your practice in the Slimming Plus directory for free. If your business is already listed, claim it and keep your details up to date. Upgrade any time to show your credentials, gallery and services.</p>",
+								"align": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "20",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0019",
+							"elType": "widget",
+							"widgetType": "button",
+							"isInner": false,
+							"settings": {
+								"text": "Join as a professional",
+								"link": {
+									"url": "/join-as-professional/",
+									"is_external": "",
+									"nofollow": "",
+									"custom_attributes": ""
+								},
+								"align": "left",
+								"align_mobile": "justify",
+								"border_radius": {
+									"unit": "px",
+									"top": "6",
+									"right": "6",
+									"bottom": "6",
+									"left": "6",
+									"isLinked": true
+								},
+								"background_color": "#0078C8",
+								"button_text_color": "#FFFFFF"
+							},
+							"elements": []
+						}
+					]
+				},
+				{
+					"id": "6a1b001e",
+					"elType": "column",
+					"isInner": false,
+					"settings": {
+						"_column_size": 50,
+						"_inline_size": null,
+						"padding": {
+							"unit": "px",
+							"top": "10",
+							"right": "0",
+							"bottom": "10",
+							"left": "30",
+							"isLinked": false
+						},
+						"padding_mobile": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": false
+						}
+					},
+					"elements": [
+						{
+							"id": "6a1b001b",
+							"elType": "widget",
+							"widgetType": "heading",
+							"isInner": false,
+							"settings": {
+								"title": "Already a member?",
+								"header_size": "h2",
+								"align": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "10",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b001c",
+							"elType": "widget",
+							"widgetType": "text-editor",
+							"isInner": false,
+							"settings": {
+								"editor": "<p>Log in to your Slimming Plus community: your news feed, groups, courses and your directory account all use the same login.</p>",
+								"align": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "20",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b001d",
+							"elType": "widget",
+							"widgetType": "button",
+							"isInner": false,
+							"settings": {
+								"text": "Log in",
+								"link": {
+									"url": "/login/",
+									"is_external": "",
+									"nofollow": "",
+									"custom_attributes": ""
+								},
+								"align": "left",
+								"align_mobile": "justify",
+								"border_radius": {
+									"unit": "px",
+									"top": "6",
+									"right": "6",
+									"bottom": "6",
+									"left": "6",
+									"isLinked": true
+								},
+								"background_color": "#FFFFFF",
+								"button_text_color": "#0078C8",
+								"border_border": "solid",
+								"border_width": {
+									"unit": "px",
+									"top": "1",
+									"right": "1",
+									"bottom": "1",
+									"left": "1",
+									"isLinked": true
+								},
+								"border_color": "#0078C8"
+							},
+							"elements": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "6a1b0024",
+			"elType": "section",
+			"isInner": false,
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"padding": {
+					"unit": "px",
+					"top": "70",
+					"right": "20",
+					"bottom": "70",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "40",
+					"right": "15",
+					"bottom": "40",
+					"left": "15",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#F4F8FC",
+				"css_classes": "spd-landing-partnerships"
+			},
+			"elements": [
+				{
+					"id": "6a1b0023",
+					"elType": "column",
+					"isInner": false,
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": null
+					},
+					"elements": [
+						{
+							"id": "6a1b0020",
+							"elType": "widget",
+							"widgetType": "heading",
+							"isInner": false,
+							"settings": {
+								"title": "National partnerships",
+								"header_size": "h2",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "10",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0021",
+							"elType": "widget",
+							"widgetType": "text-editor",
+							"isInner": false,
+							"settings": {
+								"editor": "<p>Organisations can sponsor a directory category and reach people across the UK who are looking for health and wellbeing support.</p>",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "30",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "6a1b0022",
+							"elType": "widget",
+							"widgetType": "button",
+							"isInner": false,
+							"settings": {
+								"text": "About partnerships",
+								"link": {
+									"url": "/partnerships/",
+									"is_external": "",
+									"nofollow": "",
+									"custom_attributes": ""
+								},
+								"align": "center",
+								"align_mobile": "justify",
+								"border_radius": {
+									"unit": "px",
+									"top": "6",
+									"right": "6",
+									"bottom": "6",
+									"left": "6",
+									"isLinked": true
+								},
+								"background_color": "#FFFFFF",
+								"button_text_color": "#0078C8",
+								"border_border": "solid",
+								"border_width": {
+									"unit": "px",
+									"top": "1",
+									"right": "1",
+									"bottom": "1",
+									"left": "1",
+									"isLinked": true
+								},
+								"border_color": "#0078C8"
+							},
+							"elements": []
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -10,6 +10,9 @@
  *           Elementor from it. Placeholder copy until the client sends theirs.
  * public    Optional: true = logged-out visitors may open it on the BuddyBoss Private Network.
  *
+ * "landing" is shown to logged-out visitors on the front page, "login" is the short /login/
+ * link (src/BuddyBoss/PublicLanding.php).
+ *
  * @package SlimmingPlus\Directory
  */
 
@@ -29,5 +32,19 @@ return [
 		'content'   => '',
 		'elementor' => 'partnerships.json',
 		'public'    => true,
+	],
+	[
+		'key'       => 'landing',
+		'slug'      => 'welcome',
+		'title'     => 'Welcome to Slimming Plus',
+		'content'   => '',
+		'elementor' => 'landing.json',
+		'public'    => true,
+	],
+	[
+		'key'     => 'login',
+		'slug'    => 'login',
+		'title'   => 'Login',
+		'content' => '',
 	],
 ];
