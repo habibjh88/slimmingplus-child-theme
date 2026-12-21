@@ -9,9 +9,11 @@
  * elementor Optional: export file in elementor-templates/ (type "page"); the page is built with
  *           Elementor from it. Placeholder copy until the client sends theirs.
  * public    Optional: true = logged-out visitors may open it on the BuddyBoss Private Network.
+ * revision  Optional (Elementor pages, default 1): raise it when the export changes. A page built
+ *           from an older revision is rebuilt only while nobody has edited it.
  *
- * "landing" is shown to logged-out visitors on the front page, "login" is the short /login/
- * link (src/BuddyBoss/PublicLanding.php).
+ * "landing" is a public intro page at /welcome/; "login" is the short /login/ link to the
+ * BuddyBoss sign-in screen (src/BuddyBoss/CleanLogin.php).
  *
  * @package SlimmingPlus\Directory
  */
@@ -40,6 +42,9 @@ return [
 		'content'   => '',
 		'elementor' => 'landing.json',
 		'public'    => true,
+		// 3: same design as revision 1 again (revision 2 had a login form; the client wants the
+		// BuddyBoss sign-in screen back, 2026-12-21).
+		'revision'  => 3,
 	],
 	[
 		'key'     => 'login',
