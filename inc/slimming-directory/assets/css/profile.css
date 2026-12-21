@@ -1,0 +1,353 @@
+/**
+ * Professional profile (listing details page), src/Cl/ProfilePage.php.
+ * Scoped to the body class .spd-profile-page (our layout only) and the .spd-* parts.
+ * Accent: the BuddyBoss primary colour (Customizer), Slimming Plus blue as fallback.
+ */
+
+.spd-profile-page {
+	--spd-accent: var(--bb-primary-color, #0078c8);
+	--spd-text: var(--bb-headings-color, #122b46);
+	--spd-muted: var(--bb-alternate-text-color, #5a6b7d);
+	--spd-line: #e3e8ee;
+	--spd-soft: #f4f8fc;
+	--spd-radius: 12px;
+	/* CL's own accent on this page, also when the CL colour setting was changed by hand. */
+	--rtcl-primary-color: var(--spd-accent);
+}
+
+/* ---------- Page sections (CL Single Listing Layout) ---------- */
+
+/* Less empty space between the breadcrumb and the hero. */
+.spd-profile-page .rtcl-content-wrapper {
+	padding-top: 24px;
+}
+
+.spd-profile-page .rtcl-sl-sections {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.spd-profile-page .rtcl-sl-section {
+	background: #fff;
+	border: 1px solid var(--spd-line);
+	border-radius: var(--spd-radius);
+	padding: 28px;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-hero {
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.spd-profile-page .rtcl-sl-section-header {
+	margin: 0 0 16px;
+}
+
+.spd-profile-page .rtcl-sl-section-title {
+	margin: 0;
+	font-size: 20px;
+	line-height: 1.3;
+	color: var(--spd-text);
+}
+
+/* Credentials: one card per group, with a trust accent. The container title names the group,
+   so the repeater's own group title is hidden. */
+.spd-profile-page .spd-sl-credentials .rtcl-repeater-group-title {
+	display: none;
+}
+
+.spd-profile-page .spd-sl-credentials .rtcl-sl-section-containers {
+	flex-direction: column !important;
+	gap: 16px !important;
+}
+
+.spd-profile-page .spd-sl-credentials .rtcl-sl-container {
+	background: var(--spd-soft);
+	border-left: 3px solid var(--spd-accent);
+	border-radius: 8px;
+	padding: 16px 18px;
+}
+
+.spd-profile-page .spd-sl-credentials .rtcl-sl-container-title {
+	margin: 0 0 8px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--spd-text);
+}
+
+.spd-profile-page .spd-sl-credentials .rtcl-sl-container-body > .rtcl-sl-element-wrap > * {
+	margin-bottom: 0;
+}
+
+/* The section title already names these fields. */
+.spd-profile-page .spd-sl-services .rtcl-slf-label,
+.spd-profile-page .spd-sl-social .rtcl-social-profile-label {
+	display: none;
+}
+
+.spd-profile-page .spd-sl-social .rtcl-social-profiles a {
+	font-size: 20px;
+	margin-right: 10px;
+}
+
+/* Contact card: CL prints its own "Contact" heading. */
+.spd-profile-page .spd-sl-contact .rtcl-sl-section-header {
+	margin-bottom: 12px;
+}
+
+.spd-profile-page .spd-sl-claim {
+	border-color: var(--spd-accent);
+	background: var(--spd-soft);
+}
+
+/* ---------- Buttons ---------- */
+
+.spd-profile-page a.spd-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 10px 18px;
+	border: 1px solid var(--spd-line, #e3e8ee);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--spd-text, #122b46);
+	font-weight: 600;
+	font-size: 15px;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.spd-profile-page a.spd-btn:hover,
+.spd-profile-page a.spd-btn:focus-visible {
+	border-color: var(--spd-accent, #0078c8);
+	color: var(--spd-accent, #0078c8);
+	text-decoration: none;
+}
+
+.spd-profile-page a.spd-btn--primary {
+	background: var(--spd-accent, #0078c8);
+	border-color: var(--spd-accent, #0078c8);
+	color: #fff;
+}
+
+.spd-profile-page a.spd-btn--primary:hover,
+.spd-profile-page a.spd-btn--primary:focus-visible {
+	color: #fff;
+	filter: brightness(0.92);
+}
+
+.spd-profile-page a.spd-btn--upgrade {
+	border-style: dashed;
+}
+
+.spd-profile-page .spd-btn .rtcl-icon {
+	font-size: 15px;
+}
+
+/* ---------- Hero ---------- */
+
+.spd-hero {
+	display: flex;
+	gap: 32px;
+	align-items: center;
+	padding: 32px;
+	background: #fff;
+	border: 1px solid var(--spd-line, #e3e8ee);
+	border-radius: var(--spd-radius, 12px);
+}
+
+.spd-hero__photo {
+	flex: 0 0 180px;
+	width: 180px;
+	height: 180px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: var(--spd-soft, #f4f8fc);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.spd-hero__photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.spd-hero__initials {
+	font-size: 56px;
+	font-weight: 700;
+	color: var(--spd-accent, #0078c8);
+}
+
+.spd-hero__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.spd-hero__tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.spd-profile-page .spd-hero__profession {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--spd-accent, #0078c8);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.spd-profile-page a.spd-hero__profession:hover {
+	color: #fff;
+	filter: brightness(0.92);
+}
+
+.spd-hero__badges .badge {
+	margin: 0 4px 0 0;
+}
+
+.spd-hero__name {
+	margin: 0 0 10px;
+	font-size: 32px;
+	line-height: 1.2;
+	color: var(--spd-text, #122b46);
+	overflow-wrap: anywhere;
+}
+
+.spd-hero__where {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+	color: var(--spd-muted, #5a6b7d);
+	font-size: 15px;
+}
+
+.spd-hero__place .rtcl-icon {
+	margin-right: 4px;
+}
+
+.spd-hero__cover {
+	padding: 2px 10px;
+	border: 1px solid var(--spd-accent, #0078c8);
+	border-radius: 999px;
+	color: var(--spd-accent, #0078c8);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.spd-hero__intro {
+	margin: 0 0 18px;
+	color: var(--spd-muted, #5a6b7d);
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+.spd-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+/* ---------- Gallery ---------- */
+
+.spd-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.spd-gallery__item a {
+	display: block;
+	aspect-ratio: 4 / 3;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.spd-gallery__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.2s ease;
+}
+
+.spd-gallery__item a:hover .spd-gallery__img {
+	transform: scale(1.03);
+}
+
+/* ---------- Claim box ---------- */
+
+.spd-claim__title {
+	margin: 0 0 6px;
+	font-size: 18px;
+	color: var(--spd-text, #122b46);
+}
+
+.spd-claim__text,
+.spd-claim__note {
+	margin: 0 0 14px;
+	color: var(--spd-muted, #5a6b7d);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.spd-claim__note {
+	margin: 12px 0 0;
+}
+
+.spd-claim__btn {
+	width: 100%;
+	justify-content: center;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 767px) {
+	.spd-profile-page .rtcl-sl-section {
+		padding: 20px;
+	}
+
+	.spd-hero {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 18px;
+		padding: 20px;
+	}
+
+	.spd-hero__photo {
+		flex-basis: auto;
+		width: 112px;
+		height: 112px;
+	}
+
+	.spd-hero__initials {
+		font-size: 36px;
+	}
+
+	.spd-hero__name {
+		font-size: 26px;
+	}
+
+	.spd-hero__actions .spd-btn {
+		flex: 1 1 auto;
+		justify-content: center;
+	}
+}

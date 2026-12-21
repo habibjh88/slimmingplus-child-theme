@@ -164,5 +164,59 @@ return [
 				],
 			],
 		],
+		// Listing details page (Phase 6): CL's Single Listing Layout builder, editable in the form builder
+		// (Single Listing Layout tab). Written once to a form that has no active layout (FormsStep::apply_layout()).
+		// A section/container lists 'fields' by meta name (form fields), 'shortcode:<tag>' or 'element:<layout element>'.
+		// Empty sections hide themselves, so a free listing shows a compact "business card" (paid fields locked).
+		// PLACEHOLDER copy: section titles until the client confirms.
+		'single_layout'   => [
+			'rows' => [
+				[
+					'key'      => 'hero',
+					'sections' => [
+						[ 'key' => 'hero', 'css_class' => 'spd-sl-hero', 'fields' => [ 'shortcode:spd_profile_hero' ] ],
+					],
+				],
+				[
+					'key'          => 'body',
+					'direction_sm' => 'column',
+					'css_class'    => 'spd-sl-body',
+					'columns'      => [
+						[
+							'key'      => 'main',
+							'row_gap'  => 24,
+							'sections' => [
+								[ 'key' => 'about', 'title' => 'About', 'fields' => [ 'description' ] ],
+								[ 'key' => 'services', 'title' => 'Services', 'css_class' => 'spd-sl-services', 'fields' => [ 'sp_services' ] ],
+								[
+									'key'        => 'credentials',
+									'title'      => 'Credentials',
+									'css_class'  => 'spd-sl-credentials',
+									'containers' => [
+										[ 'title' => 'Qualifications and certifications', 'fields' => [ 'sp_qualifications' ] ],
+										[ 'title' => 'Association memberships', 'fields' => [ 'sp_memberships' ] ],
+										[ 'title' => 'Regulatory registrations', 'fields' => [ 'sp_registrations' ] ],
+									],
+								],
+								[ 'key' => 'gallery', 'title' => 'Gallery', 'fields' => [ 'shortcode:spd_profile_gallery' ] ],
+								[ 'key' => 'coverage', 'title' => 'Location and coverage', 'fields' => [ 'sp_coverage', 'sp_coverage_areas', 'map' ] ],
+							],
+						],
+						[
+							'key'       => 'side',
+							'width'     => 34,
+							'width_sm'  => 100,
+							'row_gap'   => 24,
+							'css_class' => 'spd-sl-side',
+							'sections'  => [
+								[ 'key' => 'claim', 'css_class' => 'spd-sl-claim', 'fields' => [ 'shortcode:spd_profile_claim' ] ],
+								[ 'key' => 'contact', 'id' => 'spd-contact', 'css_class' => 'spd-sl-contact', 'fields' => [ 'element:listing_contact' ] ],
+								[ 'key' => 'social', 'title' => 'Follow', 'css_class' => 'spd-sl-social', 'fields' => [ '_rtcl_social_profiles' ] ],
+							],
+						],
+					],
+				],
+			],
+		],
 	],
 ];

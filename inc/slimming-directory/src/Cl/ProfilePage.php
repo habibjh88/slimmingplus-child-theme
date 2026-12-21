@@ -1,0 +1,543 @@
+<?php
+/**
+ * Professional profile: the listing details page (Phase 6, R20).
+ *
+ * The page itself is CL's Single Listing Layout builder on the Professional form (data/forms.php,
+ * written by FormsStep), so an admin can move, remove or retitle every part in the form builder.
+ * This class adds the three parts CL has no element for, as shortcodes placed in that layout:
+ *
+ *   [spd_profile_hero]    photo/logo, profession, name, badges, location + coverage, short description,
+ *                         Enquire / Call / Website buttons, and an Upgrade link for the owner on the free plan.
+ *   [spd_profile_gallery] the extra photos (all but the first), for listings on an active paid plan.
+ *   [spd_profile_claim]   "Is this you? Claim this listing" on an unclaimed, staff-owned listing.
+ *
+ * Paid-plan fields are hidden by CL itself (FBHelper::isFieldLocked(), filled by Store's
+ * "Paid membership only"); the hero asks the same helper before it shows the phone or website.
+ * Empty layout sections hide themselves, so a free listing reads as a compact business card.
+ *
+ * Display only: no request input, no writes; everything printed is escaped in the templates.
+ * The shortcodes print nothing outside a single listing page.
+ *
+ * Needs: Classified Listing 6.0+ (layout builder; 6.3.3.1+ for locks), Store 3.2.4.1+ for the paid
+ * plan check (without it the gallery is not shown), Claim Listing for the claim box.
+ *
+ * Off switch: add_filter( 'spd_profile_page', '__return_false' );
+ *
+ * @package SlimmingPlus\Directory
+ */
+
+namespace SlimmingPlus\Directory\Cl;
+
+use SlimmingPlus\Directory\BuddyBoss\SingleLogin;
+use SlimmingPlus\Directory\Users\AccountType;
+use SlimmingPlus\Directory\Users\ProfessionalJoin;
+
+defined( 'ABSPATH' ) || exit;
+
+final class ProfilePage {
+
+	const LISTING_CLASS   = '\Rtcl\Models\Listing';
+	const FB_HELPER       = '\Rtcl\Services\FormBuilder\FBHelper';
+	const MEMBERSHIP_GATE = '\RtclStore\Controllers\Hooks\MembershipFieldGate';
+	const CLAIM_FUNCTIONS = '\RtclClaimListing\Helpers\Functions';
+	const CLAIM_HOOKS     = '\RtclClaimListing\Hooks\ActionHooks';
+
+	/** Coverage values that mean "serves everywhere" and get a chip in the hero (sp_coverage options). */
+	const WIDE_COVERAGE = [ 'nationwide', 'online' ];
+
+	/** Most gallery photos shown. */
+	const MAX_GALLERY = 30;
+
+	/**
+	 * @return void
+	 */
+	public static function init() {
+		/**
+		 * Whether the professional profile parts (hero, gallery, claim box) are shown.
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		if ( ! apply_filters( 'spd_profile_page', true ) ) {
+			return;
+		}
+
+		add_shortcode( 'spd_profile_hero', [ __CLASS__, 'hero' ] );
+		add_shortcode( 'spd_profile_gallery', [ __CLASS__, 'gallery' ] );
+		add_shortcode( 'spd_profile_claim', [ __CLASS__, 'claim' ] );
+		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'register_assets' ] );
+		add_filter( 'body_class', [ __CLASS__, 'body_class' ] );
+		// After CL, Pro and Claim Listing registered their hooks.
+		add_action( 'wp', [ __CLASS__, 'adjust_hooks' ] );
+	}
+
+	/**
+	 * Register the profile CSS; the shortcodes enqueue it when they print.
+	 *
+	 * @return void
+	 */
+	public static function register_assets() {
+		wp_register_style( 'spd-profile', SPD_URL . 'assets/css/profile.css', [], SPD_VERSION );
+		if ( self::is_profile_request() ) {
+			// The layout's own sections (about, credentials, contact…) are styled too, not only the shortcodes.
+			wp_enqueue_style( 'spd-profile' );
+		}
+	}
+
+	/**
+	 * Body class on a listing page that uses the professional layout (scopes the CSS).
+	 *
+	 * @param string[] $classes Body classes.
+	 *
+	 * @return string[]
+	 */
+	public static function body_class( $classes ) {
+		if ( self::is_profile_request() ) {
+			$classes[] = 'spd-profile-page';
+		}
+
+		return $classes;
+	}
+
+	/**
+	 * On our layout: the claim box replaces Claim Listing's link in the actions row (one claim form per
+	 * page: its popup is found by id). On a pre-filled listing (owned by staff) the contact card does not
+	 * show the staff member as the professional: no author name, chat or online status.
+	 *
+	 * @return void
+	 */
+	public static function adjust_hooks() {
+		if ( ! self::is_profile_request() ) {
+			return;
+		}
+		if ( class_exists( self::CLAIM_HOOKS ) ) {
+			// WordPress keys class callbacks by the name without the leading backslash.
+			$claim = ltrim( self::CLAIM_HOOKS, '\\' );
+			remove_action( 'rtcl_single_action_after_list_item', [ $claim, 'get_listing_claim_form' ] );
+			remove_action( 'rtcl_single_listing_after_action', [ $claim, 'get_listing_form_popup' ] );
+		}
+		$owner = absint( get_post_field( 'post_author', get_queried_object_id() ) );
+		if ( $owner && AccountType::is_staff( $owner ) ) {
+			remove_action( 'rtcl_listing_seller_information', [ 'Rtcl\Controllers\Hooks\TemplateHooks', 'author_information' ], 8 );
+			remove_action( 'rtcl_listing_seller_information', [ 'RtclPro\Controllers\Hooks\TemplateHooks', 'add_chat_link' ], 40 );
+			remove_action( 'rtcl_listing_seller_information', [ 'RtclPro\Controllers\Hooks\TemplateHooks', 'add_user_online_status' ], 50 );
+		}
+	}
+
+	/**
+	 * [spd_profile_hero]
+	 *
+	 * @return string
+	 */
+	public static function hero() {
+		$listing = self::listing();
+		if ( ! $listing ) {
+			return '';
+		}
+		$id    = absint( $listing->get_id() );
+		$owner = absint( $listing->get_owner_id() );
+
+		$images = self::images( $listing );
+		$photo  = $images ? self::image_html( $images[0], 'medium_large', 'spd-hero__photo-img' ) : '';
+
+		$category = null;
+		$cats     = method_exists( $listing, 'get_categories' ) ? $listing->get_categories() : [];
+		if ( is_array( $cats ) && $cats ) {
+			$first    = reset( $cats );
+			$link     = $first instanceof \WP_Term ? get_term_link( $first ) : '';
+			$category = $first instanceof \WP_Term ? [
+				'name' => $first->name,
+				'url'  => is_wp_error( $link ) ? '' : (string) $link,
+			] : null;
+		}
+
+		$places = [];
+		$locs   = method_exists( $listing, 'get_locations' ) ? $listing->get_locations() : [];
+		if ( is_array( $locs ) && ( ! method_exists( $listing, 'can_show_location' ) || $listing->can_show_location() ) ) {
+			foreach ( array_reverse( $locs ) as $term ) {
+				if ( $term instanceof \WP_Term ) {
+					$places[] = $term->name;
+				}
+			}
+		}
+
+		$coverage = [];
+		$field    = self::form_field( $listing, 'sp_coverage' );
+		if ( $field && ! self::locked( $field, $listing ) ) {
+			// One meta row per ticked option (CL checkbox), or one array row: accept both.
+			$values = [];
+			foreach ( get_post_meta( $id, 'sp_coverage' ) as $value ) {
+				foreach ( (array) $value as $one ) {
+					if ( is_scalar( $one ) ) {
+						$values[] = (string) $one;
+					}
+				}
+			}
+			foreach ( isset( $field['options'] ) && is_array( $field['options'] ) ? $field['options'] : [] as $option ) {
+				if ( is_array( $option ) && isset( $option['value'], $option['label'] )
+					&& in_array( (string) $option['value'], self::WIDE_COVERAGE, true ) && in_array( (string) $option['value'], $values, true ) ) {
+					$coverage[] = (string) $option['label'];
+				}
+			}
+		}
+
+		// Call button: only when CL itself would show the number (owner's privacy setting).
+		$phone = self::visible_meta( $listing, 'phone' );
+		$tel   = '';
+		if ( '' !== $phone && ( ! method_exists( '\Rtcl\Helpers\Functions', 'check_visibility' ) || \Rtcl\Helpers\Functions::check_visibility( $listing->get_author_id(), 'phone' ) ) ) {
+			$digits = (string) preg_replace( '/[^0-9+]/', '', $phone );
+			$tel    = strlen( (string) preg_replace( '/\D/', '', $digits ) ) >= 6 ? $digits : '';
+		}
+		$website = esc_url_raw( self::visible_meta( $listing, 'website' ), [ 'http', 'https' ] );
+
+		$upgrade = '';
+		if ( $owner && get_current_user_id() === $owner && class_exists( __NAMESPACE__ . '\UpgradeCta' ) ) {
+			$data    = UpgradeCta::data( $owner );
+			$upgrade = $data ? (string) $data['url'] : '';
+		}
+
+		$excerpt = get_post_field( 'post_excerpt', $id );
+		$field   = self::form_field( $listing, 'excerpt' );
+		if ( $field && self::locked( $field, $listing ) ) {
+			$excerpt = '';
+		}
+
+		ob_start();
+		$listing->the_badges();
+		/**
+		 * Extra badges in the profile hero (e.g. "Verified", R11).
+		 *
+		 * @param object $listing CL listing.
+		 */
+		do_action( 'spd_profile_hero_badges', $listing );
+		$badges = trim( (string) ob_get_clean() );
+
+		return self::render(
+			'hero',
+			[
+				'title'    => get_the_title( $id ),
+				'photo'    => $photo,
+				'initials' => self::initials( get_the_title( $id ) ),
+				'category' => $category,
+				'badges'   => $badges,
+				'places'   => $places,
+				'coverage' => $coverage,
+				'excerpt'  => is_string( $excerpt ) ? $excerpt : '',
+				'contact'  => self::has_contact_box( $listing ),
+				'tel'      => $tel,
+				'website'  => $website,
+				'upgrade'  => $upgrade,
+			]
+		);
+	}
+
+	/**
+	 * [spd_profile_gallery]: photos after the first (the first is in the hero), on an active paid plan only.
+	 *
+	 * @return string
+	 */
+	public static function gallery() {
+		$listing = self::listing();
+		if ( ! $listing || ! self::owner_has_plan( $listing ) ) {
+			return '';
+		}
+		$images = array_slice( self::images( $listing ), 1, self::MAX_GALLERY );
+		$items  = [];
+		foreach ( $images as $image_id ) {
+			$full = wp_get_attachment_image_url( $image_id, 'large' );
+			$html = self::image_html( $image_id, 'medium_large', 'spd-gallery__img' );
+			if ( $full && '' !== $html ) {
+				$items[] = [
+					'full' => $full,
+					'html' => $html,
+				];
+			}
+		}
+		if ( ! $items ) {
+			return '';
+		}
+
+		return self::render( 'gallery', [ 'items' => $items ] );
+	}
+
+	/**
+	 * [spd_profile_claim]: claim box on an unclaimed listing a staff member owns (pre-filled listings).
+	 *
+	 * @return string
+	 */
+	public static function claim() {
+		$listing = self::listing();
+		if ( ! $listing || ! class_exists( self::CLAIM_FUNCTIONS ) || ! method_exists( self::CLAIM_FUNCTIONS, 'claim_listing_enable' )
+			|| ! class_exists( self::CLAIM_HOOKS ) || ! method_exists( self::CLAIM_HOOKS, 'get_listing_form_popup' ) ) {
+			return '';
+		}
+		$functions = self::CLAIM_FUNCTIONS;
+		if ( ! $functions::claim_listing_enable() ) {
+			return '';
+		}
+		$id    = absint( $listing->get_id() );
+		$owner = absint( $listing->get_owner_id() );
+		// Only pre-filled listings (owned by staff) that nobody claimed yet.
+		if ( 'yes' === get_post_meta( $id, 'rtcl_claimed_listing', true ) || ! $owner || ! AccountType::is_staff( $owner ) ) {
+			return '';
+		}
+		$user_id = get_current_user_id();
+		if ( $user_id && $user_id === $owner ) {
+			return '';
+		}
+
+		$mode  = 'visitor';
+		$popup = '';
+		if ( $user_id ) {
+			if ( AccountType::can_list( $user_id ) ) {
+				$mode = 'claim';
+				ob_start();
+				call_user_func( [ self::CLAIM_HOOKS, 'get_listing_form_popup' ], $id );
+				$popup = (string) ob_get_clean();
+			} else {
+				$mode = 'member';
+			}
+		}
+
+		return self::render(
+			'claim',
+			[
+				'mode'      => $mode,
+				'popup'     => $popup,
+				'login_url' => SingleLogin::login_url( get_permalink( $id ) ),
+				'join_url'  => class_exists( '\SlimmingPlus\Directory\Users\ProfessionalJoin' ) ? ProfessionalJoin::url() : '',
+			]
+		);
+	}
+
+	/**
+	 * Is this a single listing page that uses our layout (the builder with the hero shortcode)?
+	 *
+	 * @return bool
+	 */
+	private static function is_profile_request() {
+		static $is = null;
+		if ( null !== $is ) {
+			return $is;
+		}
+		$is = false;
+		if ( is_admin() || ! function_exists( 'rtcl' ) || ! is_singular( rtcl()->post_type ) || ! class_exists( self::LISTING_CLASS ) ) {
+			return $is;
+		}
+		$listing = rtcl()->factory->get_listing( get_queried_object_id() );
+		if ( ! is_a( $listing, self::LISTING_CLASS ) || ! method_exists( self::FB_HELPER, 'isEnableSingleBuilder' ) ) {
+			return $is;
+		}
+		$helper = self::FB_HELPER;
+		$form   = $helper::isEnableSingleBuilder( $listing ) ? $listing->getForm() : null;
+		if ( $form && method_exists( $form, 'getSingleLayoutFields' ) ) {
+			foreach ( (array) $form->getSingleLayoutFields() as $field ) {
+				if ( is_array( $field ) && isset( $field['value'] ) && is_string( $field['value'] ) && false !== strpos( $field['value'], '[spd_profile_hero' ) ) {
+					$is = true;
+					break;
+				}
+			}
+		}
+
+		return $is;
+	}
+
+	/**
+	 * The listing shown on this single listing page, or null (shortcode used anywhere else).
+	 *
+	 * @return object|null CL listing.
+	 */
+	private static function listing() {
+		global $listing;
+		if ( ! function_exists( 'rtcl' ) || ! is_singular( rtcl()->post_type ) || ! is_a( $listing, self::LISTING_CLASS ) ) {
+			return null;
+		}
+		if ( absint( $listing->get_id() ) !== absint( get_queried_object_id() ) ) {
+			return null;
+		}
+
+		return $listing;
+	}
+
+	/**
+	 * The listing's form field with this meta name.
+	 *
+	 * @param object $listing CL listing.
+	 * @param string $name    Meta name.
+	 *
+	 * @return array|null
+	 */
+	private static function form_field( $listing, $name ) {
+		$form = method_exists( $listing, 'getForm' ) ? $listing->getForm() : null;
+		if ( ! is_object( $form ) || ! method_exists( $form, 'getFields' ) ) {
+			return null;
+		}
+		foreach ( (array) $form->getFields() as $field ) {
+			if ( is_array( $field ) && isset( $field['name'] ) && $name === $field['name'] ) {
+				return $field;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Is the field hidden on this listing (paid-plan lock)? False when CL has no lock helper.
+	 *
+	 * @param array  $field   Form field.
+	 * @param object $listing CL listing.
+	 *
+	 * @return bool
+	 */
+	private static function locked( array $field, $listing ) {
+		$helper = self::FB_HELPER;
+
+		return method_exists( $helper, 'isFieldLocked' ) && $helper::isFieldLocked( $field, $listing, 'view' );
+	}
+
+	/**
+	 * A preset meta value (phone, website) when the form has that field and it is not locked.
+	 *
+	 * @param object $listing CL listing.
+	 * @param string $name    Meta name.
+	 *
+	 * @return string
+	 */
+	private static function visible_meta( $listing, $name ) {
+		$field = self::form_field( $listing, $name );
+		if ( ! $field || self::locked( $field, $listing ) ) {
+			return '';
+		}
+		$value = get_post_meta( absint( $listing->get_id() ), $name, true );
+
+		return is_string( $value ) ? trim( $value ) : '';
+	}
+
+	/**
+	 * Does the page show CL's contact form (Enquire button target)? Same rule as CL's seller e-mail.
+	 *
+	 * @param object $listing CL listing.
+	 *
+	 * @return bool
+	 */
+	private static function has_contact_box( $listing ) {
+		if ( ! method_exists( '\Rtcl\Helpers\Functions', 'get_option_item' ) ) {
+			return false;
+		}
+		if ( ! \Rtcl\Helpers\Functions::get_option_item( 'rtcl_single_listing_settings', 'has_contact_form', false, 'checkbox' ) ) {
+			return false;
+		}
+		if ( is_user_logged_in() && get_current_user_id() === absint( $listing->get_author_id() ) ) {
+			return false;
+		}
+		$email = get_post_meta( absint( $listing->get_id() ), 'email', true );
+
+		return is_string( $email ) && '' !== $email;
+	}
+
+	/**
+	 * Does the listing owner have an active paid plan (Store membership)? False without Store's helper.
+	 *
+	 * @param object $listing CL listing.
+	 *
+	 * @return bool
+	 */
+	private static function owner_has_plan( $listing ) {
+		$gate = self::MEMBERSHIP_GATE;
+		if ( ! class_exists( $gate ) || ! method_exists( $gate, 'user_has_membership' ) ) {
+			return false;
+		}
+		$owner = absint( $listing->get_owner_id() );
+
+		return $owner > 0 && (bool) $gate::user_has_membership( $owner );
+	}
+
+	/**
+	 * Ids of the listing's image attachments, in CL's order. CL returns attachment props (array or
+	 * object with ID) when the form builder is on, WP_Post objects on older paths: accept all three.
+	 *
+	 * @param object $listing CL listing.
+	 *
+	 * @return int[]
+	 */
+	private static function images( $listing ) {
+		$images = method_exists( $listing, 'get_images' ) ? $listing->get_images() : [];
+		$ids    = [];
+		foreach ( is_array( $images ) ? $images : [] as $image ) {
+			$id = 0;
+			if ( is_array( $image ) && isset( $image['ID'] ) ) {
+				$id = absint( $image['ID'] );
+			} elseif ( is_object( $image ) && isset( $image->ID ) ) {
+				$id = absint( $image->ID );
+			}
+			if ( $id && wp_attachment_is_image( $id ) && absint( get_post_field( 'post_parent', $id ) ) === absint( $listing->get_id() ) ) {
+				$ids[] = $id;
+			}
+		}
+
+		return array_values( array_unique( $ids ) );
+	}
+
+	/**
+	 * <img> for an attachment (WordPress escapes it), alt = listing title when empty.
+	 *
+	 * @param int    $attachment_id Attachment id.
+	 * @param string $size          Image size.
+	 * @param string $class         CSS class.
+	 *
+	 * @return string
+	 */
+	private static function image_html( $attachment_id, $size, $class ) {
+		$alt = trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) );
+
+		return (string) wp_get_attachment_image(
+			$attachment_id,
+			$size,
+			false,
+			[
+				'class'   => $class,
+				'alt'     => '' !== $alt ? $alt : get_the_title(),
+				'loading' => 'lazy',
+			]
+		);
+	}
+
+	/**
+	 * Up to two initials for the photo placeholder.
+	 *
+	 * @param string $title Listing title.
+	 *
+	 * @return string
+	 */
+	private static function initials( $title ) {
+		$words = preg_split( '/\s+/u', trim( wp_strip_all_tags( (string) $title ) ), -1, PREG_SPLIT_NO_EMPTY );
+		$out   = '';
+		foreach ( array_slice( is_array( $words ) ? $words : [], 0, 2 ) as $word ) {
+			$out .= function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( $word, 0, 1 ) ) : strtoupper( substr( $word, 0, 1 ) );
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Render a template from templates/profile/ with $args.
+	 *
+	 * @param string $name Template name (fixed list).
+	 * @param array  $args Variables.
+	 *
+	 * @return string
+	 */
+	private static function render( $name, array $args ) {
+		if ( ! in_array( $name, [ 'hero', 'gallery', 'claim' ], true ) ) {
+			return '';
+		}
+		$file = SPD_PATH . 'templates/profile/' . $name . '.php';
+		if ( ! is_readable( $file ) ) {
+			return '';
+		}
+		wp_enqueue_style( 'spd-profile' );
+		ob_start();
+		include $file;
+
+		return (string) ob_get_clean();
+	}
+}

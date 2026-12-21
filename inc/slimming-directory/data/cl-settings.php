@@ -345,5 +345,34 @@ return [
 		// No default: written only when missing; a saved "off" is the admin's choice.
 		'default' => [],
 	],
+	// Phase 6: CL colours follow the BuddyBoss accent (#0078c8) instead of CL's purple, on the details
+	// page, archive and buttons. Written only while CL's default is still saved. Placeholder until brand assets.
+	[
+		'option'  => 'rtcl_style_settings',
+		'key'     => 'primary',
+		'value'   => '#0078c8',
+		'type'    => 'color',
+		'default' => [ '#3232ff', '' ],
+	],
+	[
+		'option'  => 'rtcl_style_settings',
+		'key'     => 'link_hover',
+		'value'   => '#0078c8',
+		'type'    => 'color',
+		'default' => [ '#3232ff', '' ],
+	],
+	[
+		'option'  => 'rtcl_style_settings',
+		'key'     => 'button',
+		'value'   => '#0078c8',
+		'type'    => 'color',
+		'default' => [ '#3232ff', '' ],
+	],
+	[
+		'option'  => 'rtcl_style_settings',
+		'key'     => 'button_hover',
+		'value'   => '#00609f',
+		'type'    => 'color',
+		'default' => [ '#2525d0', '' ],
+	],
 ];
-

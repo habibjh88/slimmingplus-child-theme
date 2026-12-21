@@ -36,6 +36,18 @@ final class FormsStep extends Step {
 	/** CL Store class that reads the "Paid membership only" mark (classified-listing-store 3.2.4.1+). */
 	const GATE_CLASS = '\RtclStore\Controllers\Hooks\MembershipFieldGate';
 
+	/** Option: form slugs whose details page layout this step wrote (never written again). */
+	const OPTION_LAYOUTS = 'spd_setup_form_layouts';
+
+	/** CL's sanitizer for Single Listing Layout rows (Classified Listing 6.0+). */
+	const LAYOUT_SANITIZER = '\Rtcl\Services\FormBuilder\Components\SingleLayoutRowSanitization';
+
+	/** Shortcodes the data file may place in the layout (child theme, src/Cl/ProfilePage.php). */
+	const LAYOUT_SHORTCODES = [ 'spd_profile_hero', 'spd_profile_gallery', 'spd_profile_claim' ];
+
+	/** CL layout-only elements the data file may place (no settings needed). */
+	const LAYOUT_ELEMENTS = [ 'listing_contact', 'contact_to_seller', 'author_info' ];
+
 	/** CL default image limit: max_images is applied to an existing form only while the field still has it. */
 	const CL_DEFAULT_MAX_IMAGES = 5;
 
@@ -109,6 +121,7 @@ final class FormsStep extends Step {
 				$marks  = $this->upgrade_existing( $existing, $slug, $label, isset( $def['sections'] ) ? (array) $def['sections'] : [], $write );
 				$rows[] = $this->row( self::OK, $label, __( 'Exists; left as it is (edit it in the form builder).', 'slimming-plus' ) );
 				$rows   = array_merge( $rows, $marks );
+				$rows   = array_merge( $rows, $this->apply_layout( $existing, $slug, $label, isset( $def['single_layout'] ) ? (array) $def['single_layout'] : [], $write ) );
 				continue;
 			}
 
@@ -161,6 +174,15 @@ final class FormsStep extends Step {
 				}
 			}
 			$rows[] = $this->row( self::CREATE, $label, $detail );
+			if ( ! empty( $def['single_layout'] ) ) {
+				// The new form exists only after a real run; a dry run just says the layout comes with it.
+				$rows = array_merge(
+					$rows,
+					$write
+						? $this->apply_layout( $form, $slug, $label, (array) $def['single_layout'], true )
+						: [ $this->row( self::CREATE, $label . ' › ' . __( 'Details page layout', 'slimming-plus' ), __( 'Added with the new form.', 'slimming-plus' ) ) ]
+				);
+			}
 		}
 
 		// After our forms exist: set the stock forms they replace to draft.
@@ -574,6 +596,273 @@ final class FormsStep extends Step {
 		}
 
 		return $rows;
+	}
+
+	/**
+	 * Write the listing details page layout (CL Single Listing Layout) from the data file to a form,
+	 * once. A form that already has a layout (built by an admin) is left alone, and after the first
+	 * write the layout belongs to the admin: turning it off or changing it is kept.
+	 *
+	 * @param object $form   CL form model.
+	 * @param string $slug   Form slug.
+	 * @param string $label  Row label.
+	 * @param array  $layout Layout definition from the data file.
+	 * @param bool   $write  Save (true) or dry run (false).
+	 *
+	 * @return array Rows.
+	 */
+	private function apply_layout( $form, $slug, $label, array $layout, $write ) {
+		if ( ! $layout || ! is_object( $form ) ) {
+			return [];
+		}
+		$label = $label . ' › ' . __( 'Details page layout', 'slimming-plus' );
+		if ( ! class_exists( self::LAYOUT_SANITIZER ) || ! method_exists( self::FIELDS_CLASS, 'singleLayoutFields' ) || ! method_exists( $form, 'getSingleLayoutRows' ) ) {
+			return [ $this->row( self::SKIP, $label, __( 'Needs Classified Listing 6.0+ (Single Listing Layout builder).', 'slimming-plus' ) ) ];
+		}
+
+		$done    = get_option( self::OPTION_LAYOUTS, [] );
+		$done    = is_array( $done ) ? array_map( 'strval', $done ) : [];
+		$current = $form->single_layout;
+		$active  = is_array( $current ) && ! empty( $current['settings']['active'] ) && $form->getSingleLayoutRows();
+		if ( in_array( $slug, $done, true ) ) {
+			return [
+				$active
+					? $this->row( self::OK, $label, __( 'Set (edit it in the form builder, Single Listing Layout).', 'slimming-plus' ) )
+					: $this->row( self::KEEP, $label, __( 'Turned off or cleared by an admin; kept.', 'slimming-plus' ) ),
+			];
+		}
+		if ( $form->getSingleLayoutRows() ) {
+			if ( $write ) {
+				update_option( self::OPTION_LAYOUTS, array_values( array_unique( array_merge( $done, [ $slug ] ) ) ), false );
+			}
+
+			return [ $this->row( self::KEEP, $label, __( 'The form already has a layout built in the form builder; kept.', 'slimming-plus' ) ) ];
+		}
+
+		list( $single_layout, $missing ) = $this->build_layout( $slug, is_array( $form->fields ) ? $form->fields : [], $layout );
+		if ( ! $single_layout ) {
+			return [ $this->row( self::SKIP, $label, __( 'No usable layout fields.', 'slimming-plus' ) ) ];
+		}
+		$detail = __( 'Hero, about, services, credentials, gallery, coverage; contact and claim at the side.', 'slimming-plus' );
+		if ( $missing ) {
+			/* translators: %s: comma-separated field names */
+			$detail .= ' ' . sprintf( __( 'Not in the form (left out): %s.', 'slimming-plus' ), implode( ', ', $missing ) );
+		}
+
+		if ( $write ) {
+			$form_id             = absint( $form->id );
+			$form->single_layout = $single_layout;
+			$form->update();
+			$form_class = self::FORM_CLASS;
+			$check      = $form_class::query()->find( $form_id );
+			if ( ! $check || ! is_array( $check->single_layout ) || empty( $check->single_layout['rows'] ) ) {
+				return [ $this->row( self::ERROR, $label, __( 'The layout could not be saved.', 'slimming-plus' ) ) ];
+			}
+			update_option( self::OPTION_LAYOUTS, array_values( array_unique( array_merge( $done, [ $slug ] ) ) ), false );
+		}
+
+		return [ $this->row( self::UPDATE, $label, $detail ) ];
+	}
+
+	/**
+	 * Build a CL single_layout array from the data definition: field names → the form's field uuids,
+	 * layout elements (allowlisted shortcodes / elements) get stable uuids. Rows go through CL's own
+	 * sanitizer, like a save in the form builder.
+	 *
+	 * @param string $slug   Form slug.
+	 * @param array  $fields The form's fields by uuid.
+	 * @param array  $layout Layout definition.
+	 *
+	 * @return array{0:array, 1:string[]} single_layout (empty when nothing usable), missing field names.
+	 */
+	private function build_layout( $slug, array $fields, array $layout ) {
+		$by_name = [];
+		foreach ( $fields as $uuid => $field ) {
+			if ( is_array( $field ) && ! empty( $field['name'] ) && ! isset( $by_name[ $field['name'] ] ) ) {
+				$by_name[ (string) $field['name'] ] = (string) $uuid;
+			}
+		}
+		$fields_class = self::FIELDS_CLASS;
+		$sl_defaults  = (array) $fields_class::singleLayoutFields();
+		$sl_fields    = [];
+		$missing      = [];
+		$used         = false;
+
+		// One field reference → uuid (or '' when not usable).
+		$resolve = function ( $ref ) use ( $slug, $by_name, $sl_defaults, &$sl_fields, &$missing ) {
+			$ref = is_string( $ref ) ? trim( $ref ) : '';
+			if ( 0 === strpos( $ref, 'shortcode:' ) ) {
+				$tag = sanitize_key( substr( $ref, 10 ) );
+				if ( ! in_array( $tag, self::LAYOUT_SHORTCODES, true ) || empty( $sl_defaults['shortcode'] ) ) {
+					return '';
+				}
+				$uuid               = $this->uuid( $slug, 'sl-' . $tag );
+				$sl_fields[ $uuid ] = [
+					'uuid'    => $uuid,
+					'element' => 'shortcode',
+					'value'   => '[' . $tag . ']',
+				];
+
+				return $uuid;
+			}
+			if ( 0 === strpos( $ref, 'element:' ) ) {
+				$element = sanitize_key( substr( $ref, 8 ) );
+				if ( ! in_array( $element, self::LAYOUT_ELEMENTS, true ) || empty( $sl_defaults[ $element ] ) || ! is_array( $sl_defaults[ $element ] ) ) {
+					return '';
+				}
+				$uuid  = $this->uuid( $slug, 'sl-' . $element );
+				$field = $sl_defaults[ $element ];
+				unset( $field['editor'] );
+				$field['uuid']      = $uuid;
+				$field['element']   = $element;
+				$sl_fields[ $uuid ] = $field;
+
+				return $uuid;
+			}
+			$name = sanitize_key( $ref );
+			if ( '' === $name ) {
+				return '';
+			}
+			if ( ! isset( $by_name[ $name ] ) ) {
+				$missing[] = $name;
+
+				return '';
+			}
+
+			return $by_name[ $name ];
+		};
+
+		// A list of references → uuids.
+		$uuids = static function ( $refs ) use ( $resolve ) {
+			$out = [];
+			foreach ( is_array( $refs ) ? $refs : [] as $ref ) {
+				$uuid = $resolve( $ref );
+				if ( '' !== $uuid && ! in_array( $uuid, $out, true ) ) {
+					$out[] = $uuid;
+				}
+			}
+
+			return $out;
+		};
+
+		$rows = [];
+		foreach ( isset( $layout['rows'] ) ? (array) $layout['rows'] : [] as $r => $row_def ) {
+			if ( ! is_array( $row_def ) ) {
+				continue;
+			}
+			$row_key = isset( $row_def['key'] ) ? sanitize_key( (string) $row_def['key'] ) : 'row' . $r;
+			// A row with 'sections' and no 'columns' is one full-width column.
+			$columns = isset( $row_def['columns'] ) ? (array) $row_def['columns'] : [ [ 'key' => 'col', 'sections' => isset( $row_def['sections'] ) ? $row_def['sections'] : [] ] ];
+			$row     = array_merge(
+				$this->layout_props( $row_def, [ 'direction', 'direction_md', 'direction_sm', 'row_gap', 'column_gap', 'css_class' ] ),
+				[
+					'uuid'    => $this->uuid( $slug, 'sl-row-' . $row_key ),
+					'columns' => [],
+				]
+			);
+			foreach ( $columns as $c => $col_def ) {
+				if ( ! is_array( $col_def ) ) {
+					continue;
+				}
+				$col_key = $row_key . '-' . ( isset( $col_def['key'] ) ? sanitize_key( (string) $col_def['key'] ) : 'col' . $c );
+				$column  = array_merge(
+					$this->layout_props( $col_def, [ 'width', 'width_md', 'width_sm', 'row_gap', 'column_gap', 'css_class' ] ),
+					[
+						'uuid'      => $this->uuid( $slug, 'sl-col-' . $col_key ),
+						'direction' => 'column',
+						'sections'  => [],
+					]
+				);
+				foreach ( isset( $col_def['sections'] ) ? (array) $col_def['sections'] : [] as $s => $sec_def ) {
+					if ( ! is_array( $sec_def ) ) {
+						continue;
+					}
+					$containers = [];
+					$ctn_defs   = isset( $sec_def['containers'] ) ? (array) $sec_def['containers'] : [ [ 'fields' => isset( $sec_def['fields'] ) ? $sec_def['fields'] : [] ] ];
+					foreach ( $ctn_defs as $ctn_def ) {
+						$ids = is_array( $ctn_def ) ? $uuids( isset( $ctn_def['fields'] ) ? $ctn_def['fields'] : [] ) : [];
+						if ( ! $ids ) {
+							continue;
+						}
+						$containers[] = array_merge(
+							$this->layout_props( $ctn_def, [ 'title', 'css_class' ] ),
+							[ 'fields' => $ids ]
+						);
+					}
+					if ( ! $containers ) {
+						continue;
+					}
+					$sec_key               = $col_key . '-' . ( isset( $sec_def['key'] ) ? sanitize_key( (string) $sec_def['key'] ) : 's' . $s );
+					$column['sections'][] = array_merge(
+						[
+							'uuid'      => $this->uuid( $slug, 'sl-sec-' . $sec_key ),
+							'element'   => 'section',
+							'title'     => '',
+							'id'        => '',
+							'icon'      => '',
+							'css_class' => '',
+						],
+						$this->layout_props( $sec_def, [ 'title', 'id', 'css_class' ] ),
+						[ 'containers' => $containers ]
+					);
+					$used = true;
+				}
+				if ( $column['sections'] ) {
+					$row['columns'][] = $column;
+				}
+			}
+			if ( $row['columns'] ) {
+				$rows[] = $row;
+			}
+		}
+		if ( ! $used ) {
+			return [ [], array_values( array_unique( $missing ) ) ];
+		}
+
+		$sanitizer = self::LAYOUT_SANITIZER;
+		$rows      = ( new $sanitizer( $rows, $fields ) )->get();
+
+		return [
+			[
+				'rows'     => array_values( $rows ),
+				'fields'   => $sl_fields ? $sl_fields : null,
+				'settings' => [ 'active' => 1 ],
+			],
+			array_values( array_unique( $missing ) ),
+		];
+	}
+
+	/**
+	 * Allowed layout properties of a row/column/section/container from the data file (CL's sanitizer re-checks them).
+	 *
+	 * @param array    $def  Definition.
+	 * @param string[] $keys Allowed keys.
+	 *
+	 * @return array
+	 */
+	private function layout_props( array $def, array $keys ) {
+		$out = [];
+		foreach ( $keys as $key ) {
+			if ( ! isset( $def[ $key ] ) || '' === $def[ $key ] ) {
+				continue;
+			}
+			if ( in_array( $key, [ 'width', 'width_md', 'width_sm', 'row_gap', 'column_gap' ], true ) ) {
+				$out[ $key ] = max( 0, min( 'row_gap' === $key || 'column_gap' === $key ? 200 : 100, absint( $def[ $key ] ) ) );
+			} elseif ( in_array( $key, [ 'direction', 'direction_md', 'direction_sm' ], true ) ) {
+				$value = sanitize_key( (string) $def[ $key ] );
+				if ( in_array( $value, [ 'row', 'column' ], true ) ) {
+					$out[ $key ] = $value;
+				}
+			} elseif ( 'css_class' === $key ) {
+				$out[ $key ] = implode( ' ', array_filter( array_map( 'sanitize_html_class', explode( ' ', (string) $def[ $key ] ) ) ) );
+			} elseif ( 'id' === $key ) {
+				$out[ $key ] = sanitize_html_class( (string) $def[ $key ] );
+			} else {
+				$out[ $key ] = $this->text( $def[ $key ] );
+			}
+		}
+
+		return $out;
 	}
 
 	/**
