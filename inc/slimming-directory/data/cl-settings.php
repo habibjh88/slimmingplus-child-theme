@@ -194,6 +194,15 @@ return [
 		'type'    => 'text',
 		'default' => [ '[{site_title}] Contact via {listing_title}', '[{site_title}] Contact via - {listing_title}', '' ],
 	],
+	// Order completed e-mail subject: CL shipped "[{site_title}] : #… Order is completed." (stray
+	// colon/full stop), stored by its installer. Fixed in CL free 6.3.3.1 for new installs only.
+	[
+		'option'  => 'rtcl_email_templates_settings',
+		'key'     => 'order_completed_subject',
+		'value'   => '[{site_title}] #{order_number} Order is completed',
+		'type'    => 'text',
+		'default' => [ '[{site_title}] : #{order_number} Order is completed.', '' ],
+	],
 	[
 		'option'  => 'rtcl_email_templates_settings',
 		'key'     => 'contact_heading',

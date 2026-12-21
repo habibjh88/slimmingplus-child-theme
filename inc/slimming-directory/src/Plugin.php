@@ -44,6 +44,7 @@ final class Plugin {
 		Users\ListingAccess::init();
 		Users\RegistrationGuard::init();
 		Users\ProfessionalJoin::init();
+		Users\PasswordNotice::init();
 
 		if ( is_admin() ) {
 			Cl\CsvImport::init();
