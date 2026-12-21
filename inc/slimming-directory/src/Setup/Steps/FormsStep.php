@@ -4,7 +4,8 @@
  *
  * A form is matched by slug. A missing form is built from CL's own field defaults
  * (AvailableFields) plus the overrides in the data file, and saved like CL's form import.
- * An existing form is never changed: the admin owns it once it exists.
+ * An existing form is never rebuilt: the admin owns it once it exists. Only the plan-gating marks
+ * (membership_only, max_images) are added to it, once per field (upgrade_existing()).
  *
  * @package SlimmingPlus\Directory
  */
@@ -28,6 +29,15 @@ final class FormsStep extends Step {
 
 	/** Option: slugs of stock forms this step set to draft (never touched again). */
 	const OPTION_DRAFTED = 'spd_setup_drafted_forms';
+
+	/** Option: "form-slug|field-uuid|mark" entries already applied to an existing form (never applied again). */
+	const OPTION_MARKS = 'spd_setup_form_marks';
+
+	/** CL Store class that reads the "Paid membership only" mark (classified-listing-store 3.2.4.1+). */
+	const GATE_CLASS = '\RtclStore\Controllers\Hooks\MembershipFieldGate';
+
+	/** CL default image limit: max_images is applied to an existing form only while the field still has it. */
+	const CL_DEFAULT_MAX_IMAGES = 5;
 
 	/** @var array|null CL field defaults, keyed by element. */
 	private $available = null;
@@ -96,7 +106,9 @@ final class FormsStep extends Step {
 			$form_class = self::FORM_CLASS;
 			$existing   = $form_class::query()->where( 'slug', $slug )->first();
 			if ( $existing ) {
+				$marks  = $this->upgrade_existing( $existing, $slug, $label, isset( $def['sections'] ) ? (array) $def['sections'] : [], $write );
 				$rows[] = $this->row( self::OK, $label, __( 'Exists; left as it is (edit it in the form builder).', 'slimming-plus' ) );
+				$rows   = array_merge( $rows, $marks );
 				continue;
 			}
 
@@ -419,6 +431,14 @@ final class FormsStep extends Step {
 		if ( isset( $def['rows'] ) ) {
 			$field['rows'] = max( 1, min( 20, absint( $def['rows'] ) ) );
 		}
+		if ( ! empty( $def['membership_only'] ) && $this->gate_available() ) {
+			$field['membership_only'] = true;
+		}
+		if ( isset( $def['max_images'] ) && 'images' === ( $field['element'] ?? '' ) ) {
+			$field['validation']                             = isset( $field['validation'] ) && is_array( $field['validation'] ) ? $field['validation'] : [];
+			$field['validation']['max_file_count']           = isset( $field['validation']['max_file_count'] ) && is_array( $field['validation']['max_file_count'] ) ? $field['validation']['max_file_count'] : [];
+			$field['validation']['max_file_count']['value']  = max( 1, min( 50, absint( $def['max_images'] ) ) );
+		}
 		if ( isset( $def['phone_default_country'] ) && array_key_exists( 'phone_default_country', $field ) ) {
 			$country = strtolower( (string) $def['phone_default_country'] );
 			if ( preg_match( '/^[a-z]{2}$/', $country ) ) {
@@ -445,6 +465,124 @@ final class FormsStep extends Step {
 				$field['options'] = $options;
 			}
 		}
+	}
+
+	/**
+	 * Add the plan-gating marks from the data file to a form that already exists: "Paid membership only"
+	 * (CL Store) and the free image limit. Each mark is applied once per field and remembered, so an admin
+	 * who changes it later in the form builder keeps the change. Fields are found by their stable uuid.
+	 *
+	 * @param object $form     Existing CL form model.
+	 * @param string $slug     Form slug.
+	 * @param string $label    Row label.
+	 * @param array  $sections Section definitions from the data file.
+	 * @param bool   $write    Save (true) or dry run (false).
+	 *
+	 * @return array Rows.
+	 */
+	private function upgrade_existing( $form, $slug, $label, array $sections, $write ) {
+		$rows   = [];
+		$fields = $form->fields;
+		if ( empty( $fields ) || ! is_array( $fields ) ) {
+			return $rows;
+		}
+		$done    = get_option( self::OPTION_MARKS, [] );
+		$done    = is_array( $done ) ? array_map( 'strval', $done ) : [];
+		$changed = false;
+		$new     = [];
+
+		foreach ( $sections as $section ) {
+			foreach ( ( is_array( $section ) && isset( $section['fields'] ) ? (array) $section['fields'] : [] ) as $def ) {
+				if ( ! is_array( $def ) || empty( $def['element'] ) ) {
+					continue;
+				}
+				$element = sanitize_key( (string) $def['element'] );
+				$name    = isset( $def['name'] ) ? sanitize_key( (string) $def['name'] ) : $element;
+				$field   = $this->field( $slug, $def );
+				$uuid    = $field ? $field['uuid'] : '';
+				if ( '' === $uuid || ! isset( $fields[ $uuid ] ) || ! is_array( $fields[ $uuid ] ) ) {
+					continue;
+				}
+				$field_label = $label . ' › ' . ( isset( $fields[ $uuid ]['label'] ) && '' !== $fields[ $uuid ]['label'] ? $this->text( $fields[ $uuid ]['label'] ) : $name );
+
+				if ( ! empty( $def['membership_only'] ) ) {
+					$key = $slug . '|' . $uuid . '|membership_only';
+					if ( ! $this->gate_available() ) {
+						$rows[] = $this->row( self::SKIP, $field_label, __( 'Paid membership only: needs Classified Listing Store 3.2.4.1+ and Classified Listing 6.3.3.1+.', 'slimming-plus' ) );
+					} elseif ( in_array( $key, $done, true ) ) {
+						$rows[] = ! empty( $fields[ $uuid ]['membership_only'] ) && in_array( $fields[ $uuid ]['membership_only'], [ true, 'true', 1, '1', 'yes' ], true )
+							? $this->row( self::OK, $field_label, __( 'Paid membership only.', 'slimming-plus' ) )
+							: $this->row( self::KEEP, $field_label, __( 'Paid membership only turned off by an admin; kept.', 'slimming-plus' ) );
+					} elseif ( array_key_exists( 'membership_only', $fields[ $uuid ] ) ) {
+						$new[]  = $key; // An admin already chose a value: remember it, change nothing.
+						$rows[] = $this->row( self::KEEP, $field_label, __( 'Paid membership only already set in the form builder; kept.', 'slimming-plus' ) );
+					} else {
+						$fields[ $uuid ]['membership_only'] = true;
+						$new[]   = $key;
+						$changed = true;
+						$rows[]  = $this->row( self::UPDATE, $field_label, __( 'Mark as Paid membership only.', 'slimming-plus' ) );
+					}
+				}
+
+				if ( isset( $def['max_images'] ) && 'images' === $element ) {
+					$key   = $slug . '|' . $uuid . '|max_images';
+					$want  = max( 1, min( 50, absint( $def['max_images'] ) ) );
+					$value = isset( $fields[ $uuid ]['validation']['max_file_count']['value'] ) ? (string) $fields[ $uuid ]['validation']['max_file_count']['value'] : '';
+					if ( (string) $want === $value ) {
+						$new[]  = $key;
+						$rows[] = $this->row( self::OK, $field_label, sprintf( /* translators: %d: image count */ __( 'Free listings: %d image(s).', 'slimming-plus' ), $want ) );
+					} elseif ( in_array( $key, $done, true ) || (string) self::CL_DEFAULT_MAX_IMAGES !== $value ) {
+						$new[]  = $key;
+						$rows[] = $this->row( self::KEEP, $field_label, __( 'Image limit changed by an admin; kept.', 'slimming-plus' ) );
+					} else {
+						$fields[ $uuid ]['validation']['max_file_count']['value'] = $want;
+						$new[]   = $key;
+						$changed = true;
+						$rows[]  = $this->row( self::UPDATE, $field_label, sprintf( /* translators: 1: old count, 2: new count */ __( 'Free listings: %1$s → %2$d image(s); members get their package count.', 'slimming-plus' ), $value, $want ) );
+					}
+				}
+			}
+		}
+
+		if ( $write ) {
+			if ( $changed ) {
+				$form_id      = absint( $form->id );
+				$form->fields = $fields;
+				$form->update();
+				$form_class = self::FORM_CLASS;
+				$check      = $form_class::query()->find( $form_id );
+				$saved      = $check ? $check->fields : null;
+				$ok         = is_array( $saved );
+				foreach ( $new as $entry ) {
+					list( , $uuid, $mark ) = explode( '|', $entry );
+					if ( ! $ok ) {
+						break;
+					}
+					if ( 'membership_only' === $mark ) {
+						$ok = ! empty( $saved[ $uuid ]['membership_only'] ) === ! empty( $fields[ $uuid ]['membership_only'] );
+					} else {
+						$ok = (string) ( $saved[ $uuid ]['validation']['max_file_count']['value'] ?? '' ) === (string) ( $fields[ $uuid ]['validation']['max_file_count']['value'] ?? '' );
+					}
+				}
+				if ( ! $ok ) {
+					return [ $this->row( self::ERROR, $label, __( 'The plan-gating marks could not be saved.', 'slimming-plus' ) ) ];
+				}
+			}
+			if ( $new ) {
+				update_option( self::OPTION_MARKS, array_values( array_unique( array_merge( $done, $new ) ) ), false );
+			}
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * Is CL Store's "Paid membership only" field gate loaded (with the CL free lock filter)?
+	 *
+	 * @return bool
+	 */
+	private function gate_available() {
+		return class_exists( self::GATE_CLASS ) && method_exists( self::HELPER_CLASS, 'isFieldLocked' );
 	}
 
 	/**

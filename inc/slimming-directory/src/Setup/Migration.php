@@ -19,7 +19,7 @@ final class Migration {
 	/**
 	 * Bump when steps or their data change, so admins see "setup has pending changes".
 	 */
-	const SETUP_VERSION = '1.5.0';
+	const SETUP_VERSION = '1.14.0';
 
 	const OPTION_VERSION = 'spd_setup_version';
 	const OPTION_LOG     = 'spd_setup_log';
@@ -38,6 +38,8 @@ final class Migration {
 			new Steps\TermsStep(),
 			new Steps\FormsStep(),
 			new Steps\PricingStep(),
+			new Steps\PagesStep(),
+			new Steps\ElementorTemplatesStep(),
 		];
 
 		/**

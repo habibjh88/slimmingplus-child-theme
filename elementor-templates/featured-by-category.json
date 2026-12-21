@@ -1,0 +1,674 @@
+{
+	"version": "0.4",
+	"title": "Slimming Plus: Featured by category",
+	"type": "section",
+	"page_settings": [],
+	"content": [
+		{
+			"id": "9aaddcc3",
+			"elType": "section",
+			"isInner": false,
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"padding": {
+					"unit": "px",
+					"top": "60",
+					"right": "20",
+					"bottom": "60",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "40",
+					"right": "15",
+					"bottom": "40",
+					"left": "15",
+					"isLinked": false
+				},
+				"css_classes": "spd-featured-by-category"
+			},
+			"elements": [
+				{
+					"id": "120140a7",
+					"elType": "column",
+					"isInner": false,
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": null
+					},
+					"elements": [
+						{
+							"id": "e66bdbfa",
+							"elType": "widget",
+							"widgetType": "heading",
+							"isInner": false,
+							"settings": {
+								"title": "Featured professionals by category",
+								"header_size": "h2",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "10",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "76e53bc8",
+							"elType": "widget",
+							"widgetType": "text-editor",
+							"isInner": false,
+							"settings": {
+								"editor": "<p>Find trusted experts in weight management, nutrition, fitness, health and wellbeing.</p>",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "20",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "c955e1b4",
+							"elType": "section",
+							"isInner": true,
+							"settings": {
+								"gap": "no",
+								"margin": {
+									"unit": "px",
+									"top": "30",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								},
+								"css_classes": "spd-featured-by-category__group"
+							},
+							"elements": [
+								{
+									"id": "4ee3ac46",
+									"elType": "column",
+									"isInner": true,
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": null
+									},
+									"elements": [
+										{
+											"id": "ad7c980c",
+											"elType": "widget",
+											"widgetType": "heading",
+											"isInner": false,
+											"settings": {
+												"title": "Weight Management",
+												"header_size": "h3",
+												"align": "left",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "15",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										},
+										{
+											"id": "154c480b",
+											"elType": "widget",
+											"widgetType": "rtcl-listing-items",
+											"isInner": false,
+											"settings": {
+												"rtcl_listings_view": "grid",
+												"rtcl_listings_grid_style": "style-1",
+												"rtcl_listings_column": "3",
+												"rtcl_listings_column_tablet": "2",
+												"rtcl_listings_column_mobile": "1",
+												"rtcl_listings_by_categories": [
+													"spd:term:rtcl_category:weight-management"
+												],
+												"rtcl_listings_categories_include_children": "yes",
+												"rtcl_listings_promotions": [
+													"featured"
+												],
+												"rtcl_listing_per_page": "3",
+												"rtcl_listing_pagination": "",
+												"rtcl_orderby": "rand",
+												"rtcl_order": "desc",
+												"rtcl_show_price": "",
+												"rtcl_show_price_unit": "",
+												"rtcl_show_price_type": "",
+												"rtcl_show_views": "",
+												"rtcl_show_types": "",
+												"rtcl_show_date": "",
+												"rtcl_show_location": "yes",
+												"rtcl_show_category": "yes",
+												"rtcl_show_labels": "yes",
+												"rtcl_badge_visibility": [
+													"featured",
+													"top"
+												],
+												"rtcl_show_details_button": "yes",
+												"rtcl_details_btn_label": "View profile",
+												"rtcl_no_listing_text": "Featured Weight Management professionals will appear here soon."
+											},
+											"elements": []
+										},
+										{
+											"id": "ef15b847",
+											"elType": "widget",
+											"widgetType": "button",
+											"isInner": false,
+											"settings": {
+												"text": "All Weight Management professionals",
+												"link": {
+													"url": "spd:term_url:rtcl_category:weight-management",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "left",
+												"size": "sm",
+												"_margin": {
+													"unit": "px",
+													"top": "15",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "dd8b0a1f",
+							"elType": "section",
+							"isInner": true,
+							"settings": {
+								"gap": "no",
+								"margin": {
+									"unit": "px",
+									"top": "30",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								},
+								"css_classes": "spd-featured-by-category__group"
+							},
+							"elements": [
+								{
+									"id": "94c2d89f",
+									"elType": "column",
+									"isInner": true,
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": null
+									},
+									"elements": [
+										{
+											"id": "f7f5e6a3",
+											"elType": "widget",
+											"widgetType": "heading",
+											"isInner": false,
+											"settings": {
+												"title": "Nutrition & Diet",
+												"header_size": "h3",
+												"align": "left",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "15",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										},
+										{
+											"id": "63f4dc7f",
+											"elType": "widget",
+											"widgetType": "rtcl-listing-items",
+											"isInner": false,
+											"settings": {
+												"rtcl_listings_view": "grid",
+												"rtcl_listings_grid_style": "style-1",
+												"rtcl_listings_column": "3",
+												"rtcl_listings_column_tablet": "2",
+												"rtcl_listings_column_mobile": "1",
+												"rtcl_listings_by_categories": [
+													"spd:term:rtcl_category:nutrition-diet"
+												],
+												"rtcl_listings_categories_include_children": "yes",
+												"rtcl_listings_promotions": [
+													"featured"
+												],
+												"rtcl_listing_per_page": "3",
+												"rtcl_listing_pagination": "",
+												"rtcl_orderby": "rand",
+												"rtcl_order": "desc",
+												"rtcl_show_price": "",
+												"rtcl_show_price_unit": "",
+												"rtcl_show_price_type": "",
+												"rtcl_show_views": "",
+												"rtcl_show_types": "",
+												"rtcl_show_date": "",
+												"rtcl_show_location": "yes",
+												"rtcl_show_category": "yes",
+												"rtcl_show_labels": "yes",
+												"rtcl_badge_visibility": [
+													"featured",
+													"top"
+												],
+												"rtcl_show_details_button": "yes",
+												"rtcl_details_btn_label": "View profile",
+												"rtcl_no_listing_text": "Featured Nutrition & Diet professionals will appear here soon."
+											},
+											"elements": []
+										},
+										{
+											"id": "0f2dad13",
+											"elType": "widget",
+											"widgetType": "button",
+											"isInner": false,
+											"settings": {
+												"text": "All Nutrition & Diet professionals",
+												"link": {
+													"url": "spd:term_url:rtcl_category:nutrition-diet",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "left",
+												"size": "sm",
+												"_margin": {
+													"unit": "px",
+													"top": "15",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "353f04f0",
+							"elType": "section",
+							"isInner": true,
+							"settings": {
+								"gap": "no",
+								"margin": {
+									"unit": "px",
+									"top": "30",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								},
+								"css_classes": "spd-featured-by-category__group"
+							},
+							"elements": [
+								{
+									"id": "3dbbe5b8",
+									"elType": "column",
+									"isInner": true,
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": null
+									},
+									"elements": [
+										{
+											"id": "b68db922",
+											"elType": "widget",
+											"widgetType": "heading",
+											"isInner": false,
+											"settings": {
+												"title": "Fitness",
+												"header_size": "h3",
+												"align": "left",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "15",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										},
+										{
+											"id": "6b9526be",
+											"elType": "widget",
+											"widgetType": "rtcl-listing-items",
+											"isInner": false,
+											"settings": {
+												"rtcl_listings_view": "grid",
+												"rtcl_listings_grid_style": "style-1",
+												"rtcl_listings_column": "3",
+												"rtcl_listings_column_tablet": "2",
+												"rtcl_listings_column_mobile": "1",
+												"rtcl_listings_by_categories": [
+													"spd:term:rtcl_category:fitness"
+												],
+												"rtcl_listings_categories_include_children": "yes",
+												"rtcl_listings_promotions": [
+													"featured"
+												],
+												"rtcl_listing_per_page": "3",
+												"rtcl_listing_pagination": "",
+												"rtcl_orderby": "rand",
+												"rtcl_order": "desc",
+												"rtcl_show_price": "",
+												"rtcl_show_price_unit": "",
+												"rtcl_show_price_type": "",
+												"rtcl_show_views": "",
+												"rtcl_show_types": "",
+												"rtcl_show_date": "",
+												"rtcl_show_location": "yes",
+												"rtcl_show_category": "yes",
+												"rtcl_show_labels": "yes",
+												"rtcl_badge_visibility": [
+													"featured",
+													"top"
+												],
+												"rtcl_show_details_button": "yes",
+												"rtcl_details_btn_label": "View profile",
+												"rtcl_no_listing_text": "Featured Fitness professionals will appear here soon."
+											},
+											"elements": []
+										},
+										{
+											"id": "c07d571e",
+											"elType": "widget",
+											"widgetType": "button",
+											"isInner": false,
+											"settings": {
+												"text": "All Fitness professionals",
+												"link": {
+													"url": "spd:term_url:rtcl_category:fitness",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "left",
+												"size": "sm",
+												"_margin": {
+													"unit": "px",
+													"top": "15",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "eb08b624",
+							"elType": "section",
+							"isInner": true,
+							"settings": {
+								"gap": "no",
+								"margin": {
+									"unit": "px",
+									"top": "30",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								},
+								"css_classes": "spd-featured-by-category__group"
+							},
+							"elements": [
+								{
+									"id": "b67f626d",
+									"elType": "column",
+									"isInner": true,
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": null
+									},
+									"elements": [
+										{
+											"id": "1ccaa8ee",
+											"elType": "widget",
+											"widgetType": "heading",
+											"isInner": false,
+											"settings": {
+												"title": "Health",
+												"header_size": "h3",
+												"align": "left",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "15",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										},
+										{
+											"id": "170f2110",
+											"elType": "widget",
+											"widgetType": "rtcl-listing-items",
+											"isInner": false,
+											"settings": {
+												"rtcl_listings_view": "grid",
+												"rtcl_listings_grid_style": "style-1",
+												"rtcl_listings_column": "3",
+												"rtcl_listings_column_tablet": "2",
+												"rtcl_listings_column_mobile": "1",
+												"rtcl_listings_by_categories": [
+													"spd:term:rtcl_category:health"
+												],
+												"rtcl_listings_categories_include_children": "yes",
+												"rtcl_listings_promotions": [
+													"featured"
+												],
+												"rtcl_listing_per_page": "3",
+												"rtcl_listing_pagination": "",
+												"rtcl_orderby": "rand",
+												"rtcl_order": "desc",
+												"rtcl_show_price": "",
+												"rtcl_show_price_unit": "",
+												"rtcl_show_price_type": "",
+												"rtcl_show_views": "",
+												"rtcl_show_types": "",
+												"rtcl_show_date": "",
+												"rtcl_show_location": "yes",
+												"rtcl_show_category": "yes",
+												"rtcl_show_labels": "yes",
+												"rtcl_badge_visibility": [
+													"featured",
+													"top"
+												],
+												"rtcl_show_details_button": "yes",
+												"rtcl_details_btn_label": "View profile",
+												"rtcl_no_listing_text": "Featured Health professionals will appear here soon."
+											},
+											"elements": []
+										},
+										{
+											"id": "ff6521a3",
+											"elType": "widget",
+											"widgetType": "button",
+											"isInner": false,
+											"settings": {
+												"text": "All Health professionals",
+												"link": {
+													"url": "spd:term_url:rtcl_category:health",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "left",
+												"size": "sm",
+												"_margin": {
+													"unit": "px",
+													"top": "15",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "918c8820",
+							"elType": "section",
+							"isInner": true,
+							"settings": {
+								"gap": "no",
+								"margin": {
+									"unit": "px",
+									"top": "30",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								},
+								"css_classes": "spd-featured-by-category__group"
+							},
+							"elements": [
+								{
+									"id": "b733b546",
+									"elType": "column",
+									"isInner": true,
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": null
+									},
+									"elements": [
+										{
+											"id": "599b6907",
+											"elType": "widget",
+											"widgetType": "heading",
+											"isInner": false,
+											"settings": {
+												"title": "Wellbeing",
+												"header_size": "h3",
+												"align": "left",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "15",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										},
+										{
+											"id": "93406779",
+											"elType": "widget",
+											"widgetType": "rtcl-listing-items",
+											"isInner": false,
+											"settings": {
+												"rtcl_listings_view": "grid",
+												"rtcl_listings_grid_style": "style-1",
+												"rtcl_listings_column": "3",
+												"rtcl_listings_column_tablet": "2",
+												"rtcl_listings_column_mobile": "1",
+												"rtcl_listings_by_categories": [
+													"spd:term:rtcl_category:wellbeing"
+												],
+												"rtcl_listings_categories_include_children": "yes",
+												"rtcl_listings_promotions": [
+													"featured"
+												],
+												"rtcl_listing_per_page": "3",
+												"rtcl_listing_pagination": "",
+												"rtcl_orderby": "rand",
+												"rtcl_order": "desc",
+												"rtcl_show_price": "",
+												"rtcl_show_price_unit": "",
+												"rtcl_show_price_type": "",
+												"rtcl_show_views": "",
+												"rtcl_show_types": "",
+												"rtcl_show_date": "",
+												"rtcl_show_location": "yes",
+												"rtcl_show_category": "yes",
+												"rtcl_show_labels": "yes",
+												"rtcl_badge_visibility": [
+													"featured",
+													"top"
+												],
+												"rtcl_show_details_button": "yes",
+												"rtcl_details_btn_label": "View profile",
+												"rtcl_no_listing_text": "Featured Wellbeing professionals will appear here soon."
+											},
+											"elements": []
+										},
+										{
+											"id": "9befc1b9",
+											"elType": "widget",
+											"widgetType": "button",
+											"isInner": false,
+											"settings": {
+												"text": "All Wellbeing professionals",
+												"link": {
+													"url": "spd:term_url:rtcl_category:wellbeing",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "left",
+												"size": "sm",
+												"_margin": {
+													"unit": "px",
+													"top": "15",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

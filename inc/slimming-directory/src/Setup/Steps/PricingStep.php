@@ -1,6 +1,7 @@
 <?php
 /**
- * Setup step: pricing packages (data/pricing.php) as CL Store membership plans.
+ * Setup step: pricing packages (data/pricing.php) as CL Store membership plans, and
+ * "Category sponsorship" plans (Store 3.2.4.1+, `RtclStore\Sponsorship\Sponsorship`).
  *
  * A package is matched by its setup key (post meta). A missing package is created once;
  * an existing one is never changed, and one an admin deleted is not created again.
@@ -24,6 +25,12 @@ final class PricingStep extends Step {
 	const OPTION_CREATED = 'spd_setup_packages';
 
 	const OPTIONS_CLASS = '\Rtcl\Resources\Options';
+
+	/** Store's category sponsorship feature (Store 3.2.4.1+). */
+	const SPONSORSHIP_CLASS = '\RtclStore\Sponsorship\Sponsorship';
+
+	/** Package types this step writes. */
+	const TYPES = [ 'membership', 'sponsorship' ];
 
 	const MAX_TITLE  = 100;
 	const MAX_DESC   = 1000;
@@ -98,6 +105,11 @@ final class PricingStep extends Step {
 			/* translators: %s: package title */
 			$label = sprintf( __( 'Package: %s', 'slimming-plus' ), $def['title'] );
 
+			if ( 'sponsorship' === $def['type'] && ! $this->sponsorship_available() ) {
+				$rows[] = $this->row( self::SKIP, $label, __( 'Needs Category Sponsorship switched on in Classified Listing Store (3.2.4.1+).', 'slimming-plus' ) );
+				continue;
+			}
+
 			$existing_id = $this->find( $def['key'] );
 			if ( $existing_id ) {
 				$rows[] = $this->row( self::OK, $label, __( 'Exists; left as it is (edit it in Listings → Pricing).', 'slimming-plus' ) );
@@ -162,17 +174,20 @@ final class PricingStep extends Step {
 	 */
 	private function create( array $def ) {
 		$meta = [
-			self::META_KEY   => $def['key'],
-			'pricing_type'   => 'membership',
-			'price'          => $def['price'],
-			'visible'        => $def['days'],
-			'description'    => $def['description'],
-			'regular_ads'    => $def['regular_ads'],
+			self::META_KEY => $def['key'],
+			'pricing_type' => $def['type'],
+			'price'        => $def['price'],
+			'visible'      => $def['days'],
+			'description'  => $def['description'],
 		];
-		if ( $def['image_count'] > 0 ) {
+		// Sponsorship plans: price + days (sponsorship length) only.
+		if ( 'membership' === $def['type'] ) {
+			$meta['regular_ads'] = $def['regular_ads'];
+		}
+		if ( 'membership' === $def['type'] && $def['image_count'] > 0 ) {
 			$meta['_rtcl_image_count'] = $def['image_count'];
 		}
-		if ( $def['promotions'] ) {
+		if ( 'membership' === $def['type'] && $def['promotions'] ) {
 			$meta['_rtcl_membership_promotions'] = $def['promotions'];
 		}
 		if ( '' !== $def['highlight'] ) {
@@ -203,6 +218,25 @@ final class PricingStep extends Step {
 	}
 
 	/**
+	 * Store's category sponsorship is installed and switched on (in the saved settings, so a
+	 * setting written earlier in this run counts) or its pricing type is already registered.
+	 *
+	 * @return bool
+	 */
+	private function sponsorship_available() {
+		if ( ! class_exists( self::SPONSORSHIP_CLASS ) || ! defined( self::SPONSORSHIP_CLASS . '::SETTING' ) ) {
+			return false;
+		}
+		if ( array_key_exists( 'sponsorship', (array) call_user_func( [ self::OPTIONS_CLASS, 'get_pricing_types' ] ) ) ) {
+			return true;
+		}
+		$settings = get_option( 'rtcl_membership_settings', [] );
+		$setting  = constant( self::SPONSORSHIP_CLASS . '::SETTING' );
+
+		return is_array( $settings ) && isset( $settings[ $setting ] ) && 'yes' === $settings[ $setting ];
+	}
+
+	/**
 	 * Validate and sanitize one package definition.
 	 *
 	 * @param mixed $raw Raw definition.
@@ -218,6 +252,12 @@ final class PricingStep extends Step {
 		$title = function_exists( 'mb_substr' ) ? mb_substr( $title, 0, self::MAX_TITLE ) : substr( $title, 0, self::MAX_TITLE );
 		if ( '' === $key || '' === $title ) {
 			return __( 'Package needs a key and a title.', 'slimming-plus' );
+		}
+
+		$type = isset( $raw['type'] ) ? (string) $raw['type'] : 'membership';
+		if ( ! in_array( $type, self::TYPES, true ) ) {
+			/* translators: %s: package key */
+			return sprintf( __( 'Package "%s": unknown type.', 'slimming-plus' ), $key );
 		}
 
 		$price = isset( $raw['price'] ) ? (string) $raw['price'] : '';
@@ -255,6 +295,7 @@ final class PricingStep extends Step {
 
 		return [
 			'key'         => $key,
+			'type'        => $type,
 			'title'       => $title,
 			'price'       => $price,
 			'days'        => $days,
@@ -275,6 +316,10 @@ final class PricingStep extends Step {
 	 * @return string
 	 */
 	private function summary( array $def ) {
+		if ( 'sponsorship' === $def['type'] ) {
+			/* translators: 1: price, 2: days */
+			return sprintf( __( 'Category sponsorship · £%1$s / %2$d days', 'slimming-plus' ), $def['price'], $def['days'] );
+		}
 		$parts = [
 			/* translators: 1: price, 2: days */
 			sprintf( __( '£%1$s / %2$d days', 'slimming-plus' ), $def['price'], $def['days'] ),

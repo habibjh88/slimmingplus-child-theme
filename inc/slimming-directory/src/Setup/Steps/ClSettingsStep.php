@@ -16,7 +16,15 @@ defined( 'ABSPATH' ) || exit;
 final class ClSettingsStep extends Step {
 
 	/** Value types this step can sanitize. */
-	const TYPES = [ 'text', 'key', 'code', 'int', 'choice', 'keys', 'latlng', 'color' ];
+	const TYPES = [ 'text', 'key', 'code', 'int', 'choice', 'keys', 'latlng', 'color', 'bool' ];
+
+	/**
+	 * Caches a plugin keeps of its own option: cleared after the option is saved.
+	 * rtcl-claim-listing reads rtcl_claim_settings through a 1-hour transient.
+	 */
+	const OPTION_CACHES = [
+		'rtcl_claim_settings' => 'rtcl_claim_options',
+	];
 
 	/**
 	 * @return string
@@ -103,6 +111,9 @@ final class ClSettingsStep extends Step {
 		if ( $write ) {
 			foreach ( array_keys( $changed ) as $option ) {
 				update_option( $option, $options[ $option ] );
+				if ( isset( self::OPTION_CACHES[ $option ] ) ) {
+					delete_transient( self::OPTION_CACHES[ $option ] );
+				}
 			}
 		}
 
@@ -125,9 +136,10 @@ final class ClSettingsStep extends Step {
 			/* translators: %s: option name. */
 			return sprintf( __( 'Option "%s" is not a Classified Listing settings option.', 'slimming-plus' ), sanitize_key( $option ) );
 		}
-		$key  = sanitize_key( (string) $entry['key'] );
+		// Letters, digits and _ only; case kept (rtcl_claim_settings uses camelCase keys).
+		$key  = (string) $entry['key'];
 		$type = isset( $entry['type'] ) ? (string) $entry['type'] : 'text';
-		if ( '' === $key || ! in_array( $type, self::TYPES, true ) ) {
+		if ( ! preg_match( '/^[A-Za-z0-9_]{1,64}$/', $key ) || ! in_array( $type, self::TYPES, true ) ) {
 			return __( 'Invalid key or type.', 'slimming-plus' );
 		}
 		$choices = isset( $entry['choices'] ) && is_array( $entry['choices'] ) ? array_map( 'strval', $entry['choices'] ) : [];
@@ -158,6 +170,9 @@ final class ClSettingsStep extends Step {
 		switch ( $type ) {
 			case 'int':
 				return is_numeric( $value ) ? (int) $value : null;
+			case 'bool':
+				// Real booleans, as saved by React settings screens (rtcl_claim_settings › claimEnable).
+				return is_bool( $value ) ? $value : null;
 			case 'key':
 				return sanitize_key( (string) $value );
 			case 'code':
@@ -275,6 +290,9 @@ final class ClSettingsStep extends Step {
 	 * @return string
 	 */
 	private function show( $value ) {
+		if ( is_bool( $value ) ) {
+			return $value ? 'true' : 'false';
+		}
 		if ( $this->is_assoc( $value ) ) {
 			$parts = [];
 			foreach ( $value as $key => $item ) {

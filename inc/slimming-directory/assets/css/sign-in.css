@@ -1,0 +1,44 @@
+/* Sign-in card that replaces CL's login forms (templates/sign-in.php). Scoped to .spd-sign-in. */
+.spd-sign-in {
+	max-width: 520px;
+	margin: 0 auto;
+}
+.spd-sign-in__card {
+	background: #fff;
+	border: 1px solid #e7e9ec;
+	border-radius: 8px;
+	padding: 28px;
+	text-align: center;
+}
+.spd-sign-in__title {
+	margin: 0 0 10px;
+	font-size: 22px;
+	line-height: 1.3;
+}
+.spd-sign-in__text {
+	margin: 0 0 20px;
+}
+.spd-sign-in__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 12px 20px;
+	margin: 0 0 16px;
+}
+.spd-sign-in .spd-sign-in__button {
+	min-width: 140px;
+}
+.spd-sign-in__muted {
+	margin: 0;
+	color: #6b7280;
+	font-size: 14px;
+}
+/* Inside CL's login popup the card needs no second frame. */
+#rtcl-login-popup .spd-sign-in__card {
+	border: 0;
+	padding: 8px 0 0;
+}
+#rtcl-login-popup .spd-sign-in__title {
+	display: none;
+}

@@ -32,7 +32,11 @@ final class Plugin {
 		// Directory features (user types, BuddyBoss glue, templates…) are registered here as they are built.
 		Cl\BaseLocation::init();
 		Cl\Emails::init();
+		Cl\PlanGatingSeo::init();
+		Cl\UpgradeCta::init();
 		Users\ListingAccess::init();
+		Users\RegistrationGuard::init();
+		Users\ProfessionalJoin::init();
 
 		if ( is_admin() ) {
 			Cl\CsvImport::init();
@@ -40,6 +44,7 @@ final class Plugin {
 
 		if ( function_exists( 'buddypress' ) ) {
 			BuddyBoss\PublicDirectory::init();
+			BuddyBoss\SingleLogin::init();
 		}
 	}
 

@@ -3,15 +3,18 @@
  * Setup data: Classified Listing form builder forms.
  *
  * PLACEHOLDER field list (R6, R8, R10) until the client confirms what free and paid listings show
- * (SlimmingPlus.md section 6). Plan gating (free vs upgrade sections) is Phase 3, not done here.
+ * (SlimmingPlus.md section 6). Plan gating (R4, R9, Phase 3): fields with 'membership_only' => true are
+ * shown in the form and on the listing only while the owner has an active paid membership (CL Store
+ * "Paid membership only" setting); free listings keep 'max_images' images (members get the package count).
  *
  * Form:  slug (match key, never renamed), title, make_default, replace_default (default-form slugs
  *        we may take over: CL's stock form), draft_forms (stock forms set to draft once,
  *        only when published, not default and unused), settings, sections.
  * Field: element (a CL form builder element; presets use their own meta name), and optional
  *        label, name (custom fields only), placeholder, help_message, required, options, fields (repeater), rows,
- *        phone_default_country (2-letter code).
- * A form that already exists (same slug) is never changed: edit it in the form builder.
+ *        phone_default_country (2-letter code), membership_only (bool), max_images (images field, int).
+ * A form that already exists (same slug) is never rebuilt: edit it in the form builder. Only membership_only
+ * and max_images are added to it once (FormsStep::upgrade_existing()); an admin change is kept after that.
  *
  * @package SlimmingPlus\Directory
  */
@@ -50,8 +53,10 @@ return [
 						'help_message' => 'One or two sentences shown on your listing card.',
 					],
 					[
-						'element' => 'images',
-						'label'   => 'Photo, logo and gallery',
+						'element'    => 'images',
+						'label'      => 'Photo, logo and gallery',
+						'help_message' => 'Free listings show one photo or logo; upgraded listings show a gallery.',
+						'max_images' => 1,
 					],
 				],
 			],
@@ -83,11 +88,12 @@ return [
 						],
 					],
 					[
-						'element'     => 'textarea',
-						'name'        => 'sp_coverage_areas',
-						'label'       => 'Coverage areas',
-						'placeholder' => 'Towns, counties or regions you cover',
-						'rows'        => 3,
+						'element'         => 'textarea',
+						'name'            => 'sp_coverage_areas',
+						'label'           => 'Coverage areas',
+						'placeholder'     => 'Towns, counties or regions you cover',
+						'rows'            => 3,
+						'membership_only' => true,
 					],
 				],
 			],
@@ -106,20 +112,23 @@ return [
 				'title'  => 'Full profile',
 				'fields' => [
 					[
-						'element'  => 'description',
-						'label'    => 'Full bio',
-						'required' => false,
+						'element'         => 'description',
+						'label'           => 'Full bio',
+						'required'        => false,
+						'membership_only' => true,
 					],
 					[
-						'element'     => 'textarea',
-						'name'        => 'sp_services',
-						'label'       => 'Services',
-						'placeholder' => 'One service per line',
-						'rows'        => 5,
+						'element'         => 'textarea',
+						'name'            => 'sp_services',
+						'label'           => 'Services',
+						'placeholder'     => 'One service per line',
+						'rows'            => 5,
+						'membership_only' => true,
 					],
 					[
-						'element' => 'repeater',
-						'name'    => 'sp_qualifications',
+						'element'         => 'repeater',
+						'name'            => 'sp_qualifications',
+						'membership_only' => true,
 						'label'   => 'Qualifications and certifications',
 						'fields'  => [
 							[ 'element' => 'text', 'name' => 'sp_qualification', 'label' => 'Qualification', 'placeholder' => 'e.g. BSc Nutrition' ],
@@ -128,8 +137,9 @@ return [
 						],
 					],
 					[
-						'element' => 'repeater',
-						'name'    => 'sp_memberships',
+						'element'         => 'repeater',
+						'name'            => 'sp_memberships',
+						'membership_only' => true,
 						'label'   => 'Association memberships',
 						'fields'  => [
 							[ 'element' => 'text', 'name' => 'sp_membership_body', 'label' => 'Association', 'placeholder' => 'e.g. British Dietetic Association' ],
@@ -137,8 +147,9 @@ return [
 						],
 					],
 					[
-						'element' => 'repeater',
-						'name'    => 'sp_registrations',
+						'element'         => 'repeater',
+						'name'            => 'sp_registrations',
+						'membership_only' => true,
 						'label'   => 'Regulatory registrations',
 						'fields'  => [
 							[ 'element' => 'text', 'name' => 'sp_registration_body', 'label' => 'Regulator', 'placeholder' => 'e.g. HCPC' ],
@@ -146,8 +157,9 @@ return [
 						],
 					],
 					[
-						'element' => 'social_profiles',
-						'label'   => 'Social links',
+						'element'         => 'social_profiles',
+						'label'           => 'Social links',
+						'membership_only' => true,
 					],
 				],
 			],

@@ -2,7 +2,7 @@
 /**
  * Setup data: Classified Listing settings.
  *
- * Entry: [ 'option' => 'rtcl_*_settings', 'key' => '…', 'value' => …, 'type' => text|key|code|int|choice|keys|latlng|color,
+ * Entry: [ 'option' => 'rtcl_*_settings', 'key' => '…', 'value' => …, 'type' => text|key|code|int|choice|keys|latlng|color|bool,
  *          'choices' => [ … ], 'default' => [ shipped default(s) ] ]
  * A value is written only when the key is missing or still equals one of its 'default' values.
  * Defaults come from classified-listing/app/Helpers/Installer.php.
@@ -176,6 +176,17 @@ return [
 		'type'    => 'text',
 		'default' => [ 'Thank you for mail', '' ],
 	],
+	// Phase 2: CL's own sign-up off. The community's sign-up is closed; CL's form/AJAX would open
+	// accounts (and the private community) to visitors. Professionals register through the child
+	// theme's route. Code guard as well: src/Users/RegistrationGuard.php.
+	[
+		'option'  => 'rtcl_account_settings',
+		'key'     => 'enable_myaccount_registration',
+		'value'   => 'no',
+		'type'    => 'choice',
+		'choices' => [ 'yes', 'no' ],
+		'default' => [ 'yes', '' ],
+	],
 	// Phase 2: CL account types. Seller = Professional (may list/claim), Buyer = Community member.
 	// The child theme treats an empty type as Community member (src/Users/AccountType.php).
 	[
@@ -200,4 +211,139 @@ return [
 		'type'    => 'text',
 		'default' => [ 'Buyer', '' ],
 	],
+	// Phase 3: claim listing (rtcl-claim-listing, React settings screen saves real booleans).
+	// Claims always wait for admin approval (status "pending", approved in Claim Listing admin).
+	// Placeholder until the client answers (section 6): free claim, no document upload, because
+	// the plugin stores claim PDFs (ID papers) in a public uploads folder. Defaults: Settings.jsx;
+	// a missing option means "claim off" in the plugin.
+	[
+		'option'  => 'rtcl_claim_settings',
+		'key'     => 'claimEnable',
+		'value'   => true,
+		'type'    => 'bool',
+		// No default: written only when missing; a saved "off" is the admin's choice.
+		'default' => [],
+	],
+	[
+		'option'  => 'rtcl_claim_settings',
+		'key'     => 'badgeEnable',
+		'value'   => true,
+		'type'    => 'bool',
+		// No default: written only when missing; a saved "off" is the admin's choice.
+		'default' => [],
+	],
+	[
+		'option'  => 'rtcl_claim_settings',
+		'key'     => 'enableAttachment',
+		'value'   => false,
+		'type'    => 'bool',
+		'default' => [ true ],
+	],
+	// Once claimed, no further claim form (stops a second claim on a professional's listing).
+	[
+		'option'  => 'rtcl_claim_settings',
+		'key'     => 'disableClaimedForm',
+		'value'   => true,
+		'type'    => 'bool',
+		'default' => [ false ],
+	],
+	[
+		'option'  => 'rtcl_claim_settings',
+		'key'     => 'claimTitle',
+		'value'   => 'Claim this listing',
+		'type'    => 'text',
+		'default' => [ 'Claim this listing!', '' ],
+	],
+	[
+		'option'  => 'rtcl_claim_settings',
+		'key'     => 'popupTitle',
+		'value'   => 'Claim your listing',
+		'type'    => 'text',
+		'default' => [ 'Claim Listing', '' ],
+	],
+	[
+		'option'  => 'rtcl_claim_settings',
+		'key'     => 'buttonText',
+		'value'   => 'Send claim request',
+		'type'    => 'text',
+		'default' => [ 'Submit', '' ],
+	],
+	// Phase 4 (R14): show the "Featured" badge on cards and the listing page. CL ships both lists
+	// without 'featured', so a paid Featured promotion was invisible. Other items stay as shipped
+	// (the professional card/details design in Phase 6 may trim them).
+	[
+		'option'  => 'rtcl_archive_listing_settings',
+		'key'     => 'display_options',
+		'value'   => [ 'date', 'user', 'views', 'category', 'location', 'price', 'featured', 'top' ],
+		'type'    => 'keys',
+		// Installer value, the settings-screen default, then the SETUP_VERSION 1.10.0 value.
+		'default' => [
+			[ 'date', 'user', 'views', 'category', 'location', 'price' ],
+			[ 'date', 'user', 'views', 'category', 'location', 'excerpt', 'price' ],
+			[ 'date', 'user', 'views', 'category', 'location', 'price', 'featured' ],
+		],
+	],
+	[
+		'option'  => 'rtcl_single_listing_settings',
+		'key'     => 'display_options_detail',
+		'value'   => [ 'date', 'user', 'views', 'category', 'location', 'price', 'featured', 'top' ],
+		'type'    => 'keys',
+		'default' => [
+			[ 'date', 'user', 'views', 'category', 'location', 'price' ],
+			[ 'date', 'user', 'views', 'category', 'location', 'tags', 'price' ],
+			[ 'date', 'user', 'views', 'category', 'location', 'price', 'featured' ],
+		],
+	],
+	// Phase 4 (R15): paid "Top" listings in a block above the listings on category, location and
+	// search pages (CL Pro feature, off on this site). Random order, so several Top professionals
+	// in one category share the spot. Bump-up needs no setting: Pro's daily cron refreshes the
+	// listing date and archives sort by date (newest first).
+	[
+		'option'  => 'rtcl_archive_listing_settings',
+		'key'     => 'listing_enable_top_listing',
+		'value'   => 'yes',
+		'type'    => 'choice',
+		'choices' => [ 'yes' ],
+		// No default: written only when missing; a saved "off" is the admin's choice.
+		'default' => [],
+	],
+	[
+		'option'  => 'rtcl_archive_listing_settings',
+		'key'     => 'listing_top_per_page',
+		'value'   => 3,
+		'type'    => 'int',
+		// Placeholder: 3 fills one row of the 3-column card grid.
+		'default' => [ 2, '' ],
+	],
+	// R15: every matching promoted listing first in search / filter results, and the
+	// Top block follows the radius search (Pro 4.4.2.1+, `TopListingsFirst`; ignored by older Pro).
+	[
+		'option'  => 'rtcl_archive_listing_settings',
+		'key'     => 'listing_top_first_in_results',
+		'value'   => 'yes',
+		'type'    => 'choice',
+		'choices' => [ 'yes' ],
+		// No default: written only when missing; a saved "off" is the admin's choice.
+		'default' => [],
+	],
+	// Paid placement is labelled for visitors: "Promoted" instead of Pro's "Top" (placeholder).
+	[
+		'option'  => 'rtcl_general_listing_label_settings',
+		'key'     => 'listing_top_label',
+		'value'   => 'Promoted',
+		'type'    => 'text',
+		'default' => [ 'Top', '' ],
+	],
+	// R16: Category sponsorship (Store 3.2.4.1+, `RtclStore\Sponsorship`; ignored by older Store).
+	// Adds the "Category sponsorship" pricing type, its checkout page and the Sponsorships admin list.
+	[
+		'option'  => 'rtcl_membership_settings',
+		'key'     => 'enable_category_sponsorship',
+		'value'   => 'yes',
+		'type'    => 'choice',
+		'choices' => [ 'yes' ],
+		// No default: written only when missing; a saved "off" is the admin's choice.
+		'default' => [],
+	],
 ];
+

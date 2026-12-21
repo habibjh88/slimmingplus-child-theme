@@ -1,0 +1,71 @@
+/* "Upgrade your listing" card + My listings row note (templates/upgrade-cta.php). Scoped to .spd-upgrade*. */
+.spd-upgrade {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin: 0 0 24px;
+	padding: 20px 24px;
+	background: #f2f8fd;
+	border: 1px solid #cfe4f5;
+	border-left: 4px solid #0078c8;
+	border-radius: 8px;
+}
+.spd-upgrade--expired {
+	background: #fff8f0;
+	border-color: #f5dcc0;
+	border-left-color: #d97706;
+}
+.spd-upgrade__body {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+.spd-upgrade__title {
+	margin: 0 0 6px;
+	font-size: 18px;
+	line-height: 1.3;
+}
+.spd-upgrade__text {
+	margin: 0;
+}
+.spd-upgrade__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.spd-upgrade__list li {
+	margin: 0;
+	padding: 3px 10px;
+	background: #fff;
+	border: 1px solid #dbe3ea;
+	border-radius: 999px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+.spd-upgrade__action {
+	flex: 0 0 auto;
+	margin: 0;
+}
+.spd-upgrade .spd-upgrade__button {
+	white-space: nowrap;
+}
+.spd-upgrade-note__plan {
+	color: #6b7280;
+}
+.spd-upgrade-note a {
+	font-weight: 600;
+}
+@media (max-width: 600px) {
+	.spd-upgrade {
+		padding: 16px;
+	}
+	.spd-upgrade__action,
+	.spd-upgrade .spd-upgrade__button {
+		width: 100%;
+		text-align: center;
+	}
+}

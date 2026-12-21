@@ -10,7 +10,9 @@
  *          days (membership length), description (short HTML), order (menu order),
  *          regular_ads (listings the plan allows), image_count (images per listing, 0 = site default),
  *          promotions ( promotion key => [ ads, days ] ; keys: featured, _top, _bump_up ),
- *          highlight (optional "Most popular" label on the pricing card).
+ *          highlight (optional "Most popular" label on the pricing card),
+ *          type (optional: 'membership' default, or 'sponsorship' = Category sponsorship plan,
+ *          where only price + days count; days = sponsorship length from admin approval).
  * A package that already exists (same key) is never changed: edit it in Listings → Pricing.
  * A package deleted by an admin is not created again.
  *
@@ -45,5 +47,24 @@ return [
 			'_top'     => [ 'ads' => 1, 'days' => 30 ],
 		],
 		'highlight'   => 'Most popular',
+	],
+	// Category sponsorship (R16, Phase 5). PLACEHOLDER prices until the client answers (section 6).
+	[
+		'key'         => 'sponsor-month',
+		'type'        => 'sponsorship',
+		'title'       => 'Category sponsorship – 1 month',
+		'price'       => '99.00',
+		'days'        => 30,
+		'description' => 'Your organisation shown as "Sponsored by" at the top of one category and its search results.',
+		'order'       => 100,
+	],
+	[
+		'key'         => 'sponsor-year',
+		'type'        => 'sponsorship',
+		'title'       => 'Category sponsorship – 1 year',
+		'price'       => '990.00',
+		'days'        => 365,
+		'description' => 'A full year as the sponsor of one category: "Sponsored by" banner and search results block.',
+		'order'       => 110,
 	],
 ];

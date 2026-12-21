@@ -1,0 +1,99 @@
+{
+	"version": "0.4",
+	"title": "Slimming Plus: Featured professionals",
+	"type": "section",
+	"page_settings": [],
+	"content": [
+		{
+			"id": "5f3a1c01",
+			"elType": "section",
+			"isInner": false,
+			"settings": {
+				"content_width": { "unit": "px", "size": 1200, "sizes": [] },
+				"padding": { "unit": "px", "top": "60", "right": "20", "bottom": "60", "left": "20", "isLinked": false },
+				"padding_mobile": { "unit": "px", "top": "40", "right": "15", "bottom": "40", "left": "15", "isLinked": false },
+				"css_classes": "spd-featured-professionals"
+			},
+			"elements": [
+				{
+					"id": "5f3a1c02",
+					"elType": "column",
+					"isInner": false,
+					"settings": { "_column_size": 100, "_inline_size": null },
+					"elements": [
+						{
+							"id": "5f3a1c03",
+							"elType": "widget",
+							"widgetType": "heading",
+							"isInner": false,
+							"settings": {
+								"title": "Featured professionals",
+								"header_size": "h2",
+								"align": "center",
+								"_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "10", "left": "0", "isLinked": false }
+							},
+							"elements": []
+						},
+						{
+							"id": "5f3a1c04",
+							"elType": "widget",
+							"widgetType": "text-editor",
+							"isInner": false,
+							"settings": {
+								"editor": "<p>Trusted health, fitness and wellbeing professionals across the UK.</p>",
+								"align": "center",
+								"_margin": { "unit": "px", "top": "0", "right": "0", "bottom": "30", "left": "0", "isLinked": false }
+							},
+							"elements": []
+						},
+						{
+							"id": "5f3a1c05",
+							"elType": "widget",
+							"widgetType": "rtcl-listing-items",
+							"isInner": false,
+							"settings": {
+								"rtcl_listings_view": "grid",
+								"rtcl_listings_grid_style": "style-1",
+								"rtcl_listings_column": "3",
+								"rtcl_listings_column_tablet": "2",
+								"rtcl_listings_column_mobile": "1",
+								"rtcl_listings_promotions": [ "featured" ],
+								"rtcl_listing_per_page": "6",
+								"rtcl_listing_pagination": "",
+								"rtcl_orderby": "rand",
+								"rtcl_order": "desc",
+								"rtcl_show_price": "",
+								"rtcl_show_price_unit": "",
+								"rtcl_show_price_type": "",
+								"rtcl_show_views": "",
+								"rtcl_show_types": "",
+								"rtcl_show_date": "",
+								"rtcl_show_location": "yes",
+								"rtcl_show_category": "yes",
+								"rtcl_show_labels": "yes",
+								"rtcl_badge_visibility": [ "featured", "top" ],
+								"rtcl_show_details_button": "yes",
+								"rtcl_details_btn_label": "View profile",
+								"rtcl_no_listing_text": "Featured professionals will appear here soon."
+							},
+							"elements": []
+						},
+						{
+							"id": "5f3a1c06",
+							"elType": "widget",
+							"widgetType": "button",
+							"isInner": false,
+							"settings": {
+								"text": "Find a professional",
+								"link": { "url": "/listings/", "is_external": "", "nofollow": "", "custom_attributes": "" },
+								"align": "center",
+								"_margin": { "unit": "px", "top": "30", "right": "0", "bottom": "0", "left": "0", "isLinked": false }
+							},
+							"elements": []
+						}
+					]
+				}
+			]
+		}
+	]
+}
