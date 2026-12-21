@@ -4,11 +4,15 @@
  *
  * A page is matched by its setup key (option spd_setup_pages) or by its slug. An existing
  * page is never changed. A page an admin deleted or trashed is not created again.
+ * A page with an "elementor" export file is built with Elementor (wp-page document) from that
+ * file; without Elementor it waits for a later run.
  *
  * @package SlimmingPlus\Directory
  */
 
 namespace SlimmingPlus\Directory\Setup\Steps;
+
+use SlimmingPlus\Directory\Setup\ElementorExport;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,6 +23,9 @@ final class PagesStep extends Step {
 
 	/** Shortcodes a page's content may hold (nothing else is accepted). */
 	const SHORTCODES = [ 'spd_professional_join' ];
+
+	/** Page settings from an export that must not overwrite the page itself. */
+	const LOCKED_SETTINGS = [ 'post_title', 'post_status', 'post_name', 'post_excerpt', 'post_featured_image', 'comment_status' ];
 
 	/**
 	 * @return string
@@ -63,6 +70,28 @@ final class PagesStep extends Step {
 	}
 
 	/**
+	 * Published page ids of the setup pages marked "public" in data/pages.php (open to
+	 * logged-out visitors on the BuddyBoss Private Network).
+	 *
+	 * @return int[]
+	 */
+	public static function public_page_ids() {
+		$file = SPD_PATH . 'data/pages.php';
+		$data = is_readable( $file ) ? include $file : [];
+		$ids  = [];
+		foreach ( is_array( $data ) ? $data : [] as $raw ) {
+			if ( is_array( $raw ) && ! empty( $raw['public'] ) && ! empty( $raw['key'] ) ) {
+				$id = self::page_id( sanitize_key( (string) $raw['key'] ) );
+				if ( $id ) {
+					$ids[] = $id;
+				}
+			}
+		}
+
+		return $ids;
+	}
+
+	/**
 	 * @param bool $write Create pages (true) or only report (false).
 	 *
 	 * @return array
@@ -104,6 +133,11 @@ final class PagesStep extends Step {
 				continue;
 			}
 
+			if ( '' !== $def['elementor'] ) {
+				$rows[] = $this->elementor_page( $def, $label, $write, $pages );
+				continue;
+			}
+
 			if ( $write ) {
 				$page_id = wp_insert_post(
 					[
@@ -132,6 +166,71 @@ final class PagesStep extends Step {
 	}
 
 	/**
+	 * Create (or plan) a page built with Elementor from its export file.
+	 *
+	 * @param array  $def   Clean page entry.
+	 * @param string $label Row label.
+	 * @param bool   $write Create the page (true) or only report (false).
+	 * @param array  $pages Known setup pages (updated when a page is created).
+	 *
+	 * @return array Result row.
+	 */
+	private function elementor_page( array $def, $label, $write, array &$pages ) {
+		if ( ! ElementorExport::available() ) {
+			return $this->row( self::SKIP, $label, __( 'Elementor is not active; this page is created on a later run.', 'slimming-plus' ) );
+		}
+		$export = ElementorExport::read( $def['elementor'], [ 'page' ] );
+		if ( is_string( $export ) ) {
+			return $this->row( self::ERROR, $label, $export );
+		}
+		$missing  = [];
+		$elements = ElementorExport::resolve( $export['content'], $missing );
+		if ( $missing ) {
+			/* translators: %s: comma-separated list of taxonomy:slug */
+			return $this->row( self::SKIP, $label, sprintf( __( 'Unknown terms: %s (run the terms step or fix the export).', 'slimming-plus' ), implode( ', ', array_unique( $missing ) ) ) );
+		}
+		/* translators: 1: page slug, 2: file name */
+		$detail = sprintf( __( '/%1$s/ (Elementor, from %2$s)', 'slimming-plus' ), $def['slug'], $def['elementor'] );
+		if ( ! $write ) {
+			return $this->row( self::CREATE, $label, $detail );
+		}
+
+		$document = \Elementor\Plugin::$instance->documents->create(
+			'wp-page',
+			[
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'post_title'     => $def['title'],
+				'post_name'      => $def['slug'],
+				'comment_status' => 'closed',
+				'ping_status'    => 'closed',
+				'post_author'    => get_current_user_id(),
+			]
+		);
+		if ( is_wp_error( $document ) || ! $document || ! $document->get_main_id() ) {
+			return $this->row( self::ERROR, $label, __( 'The page could not be saved.', 'slimming-plus' ) );
+		}
+		$page_id  = (int) $document->get_main_id();
+		$settings = array_diff_key( $export['page_settings'], array_flip( self::LOCKED_SETTINGS ) );
+		$saved    = $document->save(
+			[
+				'elements' => $elements,
+				'settings' => $settings,
+			]
+		);
+		if ( ! $saved ) {
+			// Never leave a half-built page behind (e.g. the user may not edit Elementor pages).
+			wp_delete_post( $page_id, true );
+
+			return $this->row( self::ERROR, $label, __( 'The page could not be saved.', 'slimming-plus' ) );
+		}
+		$pages[ $def['key'] ] = $page_id;
+		update_option( self::OPTION_PAGES, $pages, false );
+
+		return $this->row( self::CREATE, $label, $detail );
+	}
+
+	/**
 	 * @param mixed $raw Raw entry.
 	 *
 	 * @return array|string Clean entry or an error message.
@@ -146,6 +245,22 @@ final class PagesStep extends Step {
 			return __( 'Invalid key or slug.', 'slimming-plus' );
 		}
 
+		// Built with Elementor from an export file: no post content of its own.
+		$elementor = isset( $raw['elementor'] ) ? (string) $raw['elementor'] : '';
+		if ( '' !== $elementor ) {
+			if ( ! preg_match( '/^[a-z0-9-]+\.json$/', $elementor ) || '' !== (string) $raw['content'] ) {
+				return __( 'An Elementor page needs a valid export file name and empty content.', 'slimming-plus' );
+			}
+
+			return [
+				'key'       => $key,
+				'slug'      => $slug,
+				'title'     => sanitize_text_field( (string) $raw['title'] ),
+				'content'   => '',
+				'elementor' => $elementor,
+			];
+		}
+
 		// Content: block comments and allowed shortcodes only.
 		$content = (string) $raw['content'];
 		$check   = preg_replace( '/<!--\s*\/?wp:shortcode\s*-->/', '', $content );
@@ -156,10 +271,11 @@ final class PagesStep extends Step {
 		}
 
 		return [
-			'key'     => $key,
-			'slug'    => $slug,
-			'title'   => sanitize_text_field( (string) $raw['title'] ),
-			'content' => $content,
+			'key'       => $key,
+			'slug'      => $slug,
+			'title'     => sanitize_text_field( (string) $raw['title'] ),
+			'content'   => $content,
+			'elementor' => '',
 		];
 	}
 }

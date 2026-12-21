@@ -25,6 +25,9 @@ final class Plugin {
 			AdminPage::init();
 		}
 
+		// Partnerships enquiry form limits (no-op without Elementor Pro).
+		Elementor\EnquiryForm::init();
+
 		if ( ! self::cl_active() ) {
 			return;
 		}

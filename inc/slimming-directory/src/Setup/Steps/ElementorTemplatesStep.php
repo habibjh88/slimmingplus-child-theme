@@ -12,6 +12,8 @@
 
 namespace SlimmingPlus\Directory\Setup\Steps;
 
+use SlimmingPlus\Directory\Setup\ElementorExport;
+
 defined( 'ABSPATH' ) || exit;
 
 final class ElementorTemplatesStep extends Step {
@@ -21,12 +23,6 @@ final class ElementorTemplatesStep extends Step {
 
 	/** Template types this step may create. */
 	const TYPES = [ 'section', 'page' ];
-
-	/** Taxonomies a token may point to. */
-	const TAXONOMIES = [ 'rtcl_category', 'rtcl_location', 'rtcl_tag' ];
-
-	/** Largest template file read (bytes). */
-	const MAX_BYTES = 524288;
 
 	/**
 	 * @return string
@@ -46,7 +42,7 @@ final class ElementorTemplatesStep extends Step {
 	 * @return string
 	 */
 	public function unavailable_reason() {
-		if ( ! did_action( 'elementor/loaded' ) || ! class_exists( '\Elementor\Plugin' ) ) {
+		if ( ! ElementorExport::available() ) {
 			return __( 'Elementor is not active.', 'slimming-plus' );
 		}
 
@@ -110,7 +106,7 @@ final class ElementorTemplatesStep extends Step {
 			}
 
 			$missing = [];
-			$content = $this->resolve( $def['content'], $missing );
+			$content = ElementorExport::resolve( $def['content'], $missing );
 			if ( $missing ) {
 				/* translators: %s: comma-separated list of taxonomy:slug */
 				$rows[] = $this->row( self::SKIP, $label, sprintf( __( 'Unknown terms: %s (run the terms step or fix the template).', 'slimming-plus' ), implode( ', ', array_unique( $missing ) ) ) );
@@ -152,33 +148,16 @@ final class ElementorTemplatesStep extends Step {
 		if ( ! is_array( $raw ) || empty( $raw['key'] ) || empty( $raw['file'] ) ) {
 			return __( 'Entry needs key and file.', 'slimming-plus' );
 		}
-		$key  = sanitize_key( (string) $raw['key'] );
-		$file = (string) $raw['file'];
-		if ( '' === $key || ! preg_match( '/^[a-z0-9-]+\.json$/', $file ) ) {
+		$key = sanitize_key( (string) $raw['key'] );
+		if ( '' === $key ) {
 			return __( 'Invalid key or file name.', 'slimming-plus' );
 		}
-
-		$path = dirname( SPD_PATH, 2 ) . '/elementor-templates/' . $file;
-		if ( ! is_readable( $path ) || filesize( $path ) > self::MAX_BYTES ) {
-			/* translators: %s: file name */
-			return sprintf( __( 'File %s is missing or too large.', 'slimming-plus' ), $file );
-		}
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
-		$json = json_decode( (string) file_get_contents( $path ), true );
-		if ( ! is_array( $json ) || empty( $json['title'] ) || empty( $json['content'] ) || ! is_array( $json['content'] )
-			|| empty( $json['type'] ) || ! in_array( $json['type'], self::TYPES, true ) ) {
-			/* translators: %s: file name */
-			return sprintf( __( 'File %s is not a valid Elementor export.', 'slimming-plus' ), $file );
+		$export = ElementorExport::read( (string) $raw['file'], self::TYPES );
+		if ( is_string( $export ) ) {
+			return $export;
 		}
 
-		return [
-			'key'           => $key,
-			'file'          => $file,
-			'title'         => sanitize_text_field( (string) $json['title'] ),
-			'type'          => (string) $json['type'],
-			'content'       => $json['content'],
-			'page_settings' => isset( $json['page_settings'] ) && is_array( $json['page_settings'] ) ? $json['page_settings'] : [],
-		];
+		return [ 'key' => $key, 'file' => (string) $raw['file'] ] + $export;
 	}
 
 	/**
@@ -204,42 +183,5 @@ final class ElementorTemplatesStep extends Step {
 		);
 
 		return $query->posts ? (int) $query->posts[0] : 0;
-	}
-
-	/**
-	 * Replace term tokens anywhere in the template content.
-	 *
-	 * @param mixed $value   Content (or part of it).
-	 * @param array $missing Collects tokens whose term does not exist.
-	 *
-	 * @return mixed
-	 */
-	private function resolve( $value, array &$missing ) {
-		if ( is_array( $value ) ) {
-			foreach ( $value as $k => $item ) {
-				$value[ $k ] = $this->resolve( $item, $missing );
-			}
-
-			return $value;
-		}
-		if ( ! is_string( $value ) || 0 !== strpos( $value, 'spd:' ) ) {
-			return $value;
-		}
-		if ( ! preg_match( '/^spd:(term|term_url):([a-z_]+):([a-z0-9-]+)$/', $value, $m ) || ! in_array( $m[2], self::TAXONOMIES, true ) ) {
-			return $value;
-		}
-
-		$term = get_term_by( 'slug', $m[3], $m[2] );
-		if ( ! $term instanceof \WP_Term ) {
-			$missing[] = $m[2] . ':' . $m[3];
-
-			return '';
-		}
-		if ( 'term' === $m[1] ) {
-			return (string) $term->term_id;
-		}
-		$link = get_term_link( $term );
-
-		return is_wp_error( $link ) ? '' : wp_make_link_relative( $link );
 	}
 }

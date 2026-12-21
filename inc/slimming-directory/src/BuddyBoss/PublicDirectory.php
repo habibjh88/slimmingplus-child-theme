@@ -5,8 +5,8 @@
  * BuddyBoss sends logged-out visitors to the login page on every front-end request
  * unless 'bp_private_network_pre_check' returns true. We return true only when WordPress's
  * parsed main query is a directory page: the listings page, the listing archive, a single
- * listing, a listing category / location / tag archive, or the professional registration
- * page. No URL string matching, so
+ * listing, a listing category / location / tag archive, the professional registration
+ * page, or a setup page marked "public" in data/pages.php (e.g. Partnerships). No URL string matching, so
  * community URLs that merely contain a directory word stay private.
  *
  * Placeholder decision until the client answers (SlimmingPlus.md section 6): directory public.
@@ -72,6 +72,12 @@ final class PublicDirectory {
 
 		// The professional registration page (Phase 2).
 		if ( class_exists( '\SlimmingPlus\Directory\Users\ProfessionalJoin' ) && \SlimmingPlus\Directory\Users\ProfessionalJoin::is_join_page() ) {
+			return true;
+		}
+
+		// Setup pages marked "public" (Partnerships, Phase 7).
+		$public_pages = \SlimmingPlus\Directory\Setup\Steps\PagesStep::public_page_ids();
+		if ( $public_pages && is_page( $public_pages ) ) {
 			return true;
 		}
 
