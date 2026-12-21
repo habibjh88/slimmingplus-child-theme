@@ -59,6 +59,12 @@ final class PublicDirectory {
 		if ( ! function_exists( 'rtcl' ) || is_404() || is_feed() || is_search() ) {
 			return false;
 		}
+		// BuddyBoss picks its page from the URL path, WordPress from the query string: on a community URL
+		// with "?pagename=listings" both answer, and the community page would be shown. Never open those.
+		if ( ( function_exists( 'bp_current_component' ) && bp_current_component() )
+			|| ( function_exists( 'is_buddypress' ) && is_buddypress() ) ) {
+			return false;
+		}
 		$cl = rtcl();
 
 		if ( is_singular( $cl->post_type ) || is_post_type_archive( $cl->post_type ) ) {

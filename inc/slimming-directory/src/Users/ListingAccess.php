@@ -29,6 +29,7 @@ final class ListingAccess {
 		'rtcl_fb_gallery_image_upload', // Form builder image upload (can start a listing).
 		'rtcl_fb_file_upload',          // Form builder file upload.
 		'rtcl_gallery_upload',          // Classic gallery upload (creates a temp listing).
+		'rtcl_fb_write_with_ai',        // Form builder AI writer (uses the site's paid AI tokens).
 	];
 
 	/** admin-ajax action of the claim form (rtcl-claim-listing, logged-in only). */
