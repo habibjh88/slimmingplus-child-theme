@@ -21,6 +21,9 @@ final class AdminPage {
 	const NONCE      = 'spd_run_setup_nonce';
 	const RESULT_TTL = 600;
 
+	/** A step with more "Already OK" rows than this shows them as one summary row. */
+	const MAX_OK_ROWS = 20;
+
 	/**
 	 * @return void
 	 */
@@ -171,6 +174,22 @@ final class AdminPage {
 			echo '<th>' . esc_html__( 'Item', 'slimming-plus' ) . '</th>';
 			echo '<th>' . esc_html__( 'Detail', 'slimming-plus' ) . '</th>';
 			echo '</tr></thead><tbody>';
+			// Long steps (e.g. 700 locations): fold the "Already OK" rows into one summary row.
+			$ok_rows = array_filter(
+				$rows,
+				static function ( $row ) {
+					return isset( $row['status'] ) && Step::OK === $row['status'];
+				}
+			);
+			if ( count( $ok_rows ) > self::MAX_OK_ROWS ) {
+				$rows   = array_diff_key( $rows, $ok_rows );
+				$rows[] = [
+					'status' => Step::OK,
+					/* translators: %d: number of items. */
+					'target' => sprintf( _n( '%d item', '%d items', count( $ok_rows ), 'slimming-plus' ), count( $ok_rows ) ),
+					'detail' => __( 'Not listed one by one.', 'slimming-plus' ),
+				];
+			}
 			foreach ( $rows as $row ) {
 				$status = isset( $row['status'] ) ? (string) $row['status'] : '';
 				printf(

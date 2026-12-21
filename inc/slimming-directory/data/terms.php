@@ -4,11 +4,14 @@
  *
  * PLACEHOLDER until the client sends the real category / specialism list (SlimmingPlus.md section 6).
  * Terms are matched by slug: renaming a name here does not rename an existing term.
+ * Locations: data/locations-uk.php (real UK geography, not a placeholder).
  *
  * @package SlimmingPlus\Directory
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$uk_locations = include __DIR__ . '/locations-uk.php';
 
 return [
 	'rtcl_category' => [
@@ -56,10 +59,29 @@ return [
 			],
 		],
 	],
-	'rtcl_location' => [
-		[ 'name' => 'England', 'slug' => 'england' ],
-		[ 'name' => 'Scotland', 'slug' => 'scotland' ],
-		[ 'name' => 'Wales', 'slug' => 'wales' ],
-		[ 'name' => 'Northern Ireland', 'slug' => 'northern-ireland' ],
-	],
+	// UK nation → county / council area → town / city, from data/locations-uk.php (slugs from names).
+	'rtcl_location' => array_map(
+		static function ( $nation, $areas ) {
+			return [
+				'name'     => $nation,
+				'children' => array_map(
+					static function ( $area, $towns ) {
+						return [
+							'name'     => $area,
+							'children' => array_map(
+								static function ( $town ) {
+									return [ 'name' => $town ];
+								},
+								$towns
+							),
+						];
+					},
+					array_keys( $areas ),
+					$areas
+				),
+			];
+		},
+		array_keys( $uk_locations ),
+		$uk_locations
+	),
 ];
