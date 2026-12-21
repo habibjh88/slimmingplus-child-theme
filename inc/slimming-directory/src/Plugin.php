@@ -41,6 +41,7 @@ final class Plugin {
 		Cl\ListingCard::init();
 		Cl\VerifiedBadge::init();
 		Cl\PageLayout::init();
+		Cl\GuestSession::init();
 		Users\ListingAccess::init();
 		Users\RegistrationGuard::init();
 		Users\ProfessionalJoin::init();

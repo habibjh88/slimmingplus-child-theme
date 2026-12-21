@@ -382,17 +382,27 @@ final class ProfilePage {
 	 * @return array|null
 	 */
 	public static function form_field( $listing, $name ) {
-		$form = method_exists( $listing, 'getForm' ) ? $listing->getForm() : null;
-		if ( ! is_object( $form ) || ! method_exists( $form, 'getFields' ) ) {
-			return null;
-		}
-		foreach ( (array) $form->getFields() as $field ) {
-			if ( is_array( $field ) && isset( $field['name'] ) && $name === $field['name'] ) {
-				return $field;
+		// Fields by name, once per form per request: CL's getForm() runs a query on every call,
+		// and cards ask for two fields each (excerpt lock, wide coverage).
+		static $by_form = [];
+		$form_id = method_exists( $listing, 'get_form_id' ) ? absint( $listing->get_form_id() ) : 0;
+		if ( ! $form_id || ! isset( $by_form[ $form_id ] ) ) {
+			$fields = [];
+			$form   = method_exists( $listing, 'getForm' ) ? $listing->getForm() : null;
+			if ( is_object( $form ) && method_exists( $form, 'getFields' ) ) {
+				foreach ( (array) $form->getFields() as $field ) {
+					if ( is_array( $field ) && isset( $field['name'] ) && ! isset( $fields[ $field['name'] ] ) ) {
+						$fields[ $field['name'] ] = $field;
+					}
+				}
 			}
+			if ( ! $form_id ) {
+				return $fields[ $name ] ?? null;
+			}
+			$by_form[ $form_id ] = $fields;
 		}
 
-		return null;
+		return $by_form[ $form_id ][ $name ] ?? null;
 	}
 
 	/**
