@@ -160,25 +160,7 @@ final class ProfilePage {
 			}
 		}
 
-		$coverage = [];
-		$field    = self::form_field( $listing, 'sp_coverage' );
-		if ( $field && ! self::locked( $field, $listing ) ) {
-			// One meta row per ticked option (CL checkbox), or one array row: accept both.
-			$values = [];
-			foreach ( get_post_meta( $id, 'sp_coverage' ) as $value ) {
-				foreach ( (array) $value as $one ) {
-					if ( is_scalar( $one ) ) {
-						$values[] = (string) $one;
-					}
-				}
-			}
-			foreach ( isset( $field['options'] ) && is_array( $field['options'] ) ? $field['options'] : [] as $option ) {
-				if ( is_array( $option ) && isset( $option['value'], $option['label'] )
-					&& in_array( (string) $option['value'], self::WIDE_COVERAGE, true ) && in_array( (string) $option['value'], $values, true ) ) {
-					$coverage[] = (string) $option['label'];
-				}
-			}
-		}
+		$coverage = self::wide_coverage( $listing );
 
 		// Call button: only when CL itself would show the number (owner's privacy setting).
 		$phone = self::visible_meta( $listing, 'phone' );
@@ -359,6 +341,39 @@ final class ProfilePage {
 	}
 
 	/**
+	 * Labels of the "serves everywhere" coverage options the listing ticked (Nationwide, Online), in form
+	 * order; empty when the form has no coverage field or the field is locked. Used by the hero and cards.
+	 *
+	 * @param object $listing CL listing.
+	 *
+	 * @return string[]
+	 */
+	public static function wide_coverage( $listing ) {
+		$field = self::form_field( $listing, 'sp_coverage' );
+		if ( ! $field || self::locked( $field, $listing ) ) {
+			return [];
+		}
+		// One meta row per ticked option (CL checkbox), or one array row: accept both.
+		$values = [];
+		foreach ( get_post_meta( absint( $listing->get_id() ), 'sp_coverage' ) as $value ) {
+			foreach ( (array) $value as $one ) {
+				if ( is_scalar( $one ) ) {
+					$values[] = (string) $one;
+				}
+			}
+		}
+		$labels = [];
+		foreach ( isset( $field['options'] ) && is_array( $field['options'] ) ? $field['options'] : [] as $option ) {
+			if ( is_array( $option ) && isset( $option['value'], $option['label'] )
+				&& in_array( (string) $option['value'], self::WIDE_COVERAGE, true ) && in_array( (string) $option['value'], $values, true ) ) {
+				$labels[] = (string) $option['label'];
+			}
+		}
+
+		return $labels;
+	}
+
+	/**
 	 * The listing's form field with this meta name.
 	 *
 	 * @param object $listing CL listing.
@@ -366,7 +381,7 @@ final class ProfilePage {
 	 *
 	 * @return array|null
 	 */
-	private static function form_field( $listing, $name ) {
+	public static function form_field( $listing, $name ) {
 		$form = method_exists( $listing, 'getForm' ) ? $listing->getForm() : null;
 		if ( ! is_object( $form ) || ! method_exists( $form, 'getFields' ) ) {
 			return null;
@@ -388,7 +403,7 @@ final class ProfilePage {
 	 *
 	 * @return bool
 	 */
-	private static function locked( array $field, $listing ) {
+	public static function locked( array $field, $listing ) {
 		$helper = self::FB_HELPER;
 
 		return method_exists( $helper, 'isFieldLocked' ) && $helper::isFieldLocked( $field, $listing, 'view' );
@@ -508,7 +523,7 @@ final class ProfilePage {
 	 *
 	 * @return string
 	 */
-	private static function initials( $title ) {
+	public static function initials( $title ) {
 		$words = preg_split( '/\s+/u', trim( wp_strip_all_tags( (string) $title ) ), -1, PREG_SPLIT_NO_EMPTY );
 		$out   = '';
 		foreach ( array_slice( is_array( $words ) ? $words : [], 0, 2 ) as $word ) {

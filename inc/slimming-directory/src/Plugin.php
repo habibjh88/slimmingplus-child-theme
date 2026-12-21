@@ -35,6 +35,7 @@ final class Plugin {
 		Cl\PlanGatingSeo::init();
 		Cl\UpgradeCta::init();
 		Cl\ProfilePage::init();
+		Cl\ListingCard::init();
 		Users\ListingAccess::init();
 		Users\RegistrationGuard::init();
 		Users\ProfessionalJoin::init();

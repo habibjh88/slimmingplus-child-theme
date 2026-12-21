@@ -269,18 +269,21 @@ return [
 		'default' => [ 'Submit', '' ],
 	],
 	// Phase 4 (R14): show the "Featured" badge on cards and the listing page. CL ships both lists
-	// without 'featured', so a paid Featured promotion was invisible. Other items stay as shipped
-	// (the professional card/details design in Phase 6 may trim them).
+	// without 'featured', so a paid Featured promotion was invisible.
+	// Phase 6 (R20) professional cards: category, location, short description and the badges only.
+	// Date, views and price mean nothing for a professional, and "by <author>" named the admin on
+	// pre-filled listings. The excerpt is the Short description only (Cl/ListingCard.php).
 	[
 		'option'  => 'rtcl_archive_listing_settings',
 		'key'     => 'display_options',
-		'value'   => [ 'date', 'user', 'views', 'category', 'location', 'price', 'featured', 'top' ],
+		'value'   => [ 'category', 'location', 'excerpt', 'featured', 'top' ],
 		'type'    => 'keys',
-		// Installer value, the settings-screen default, then the SETUP_VERSION 1.10.0 value.
+		// Installer value, the settings-screen default, then the SETUP_VERSION 1.10.0 and 1.11.0 values.
 		'default' => [
 			[ 'date', 'user', 'views', 'category', 'location', 'price' ],
 			[ 'date', 'user', 'views', 'category', 'location', 'excerpt', 'price' ],
 			[ 'date', 'user', 'views', 'category', 'location', 'price', 'featured' ],
+			[ 'date', 'user', 'views', 'category', 'location', 'price', 'featured', 'top' ],
 		],
 	],
 	[
