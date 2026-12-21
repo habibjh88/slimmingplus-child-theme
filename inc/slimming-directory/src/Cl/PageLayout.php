@@ -1,0 +1,100 @@
+<?php
+/**
+ * Directory page layout fixes found in the responsive pass (Phase 6, 360 / 768 / 1024 / 1440).
+ *
+ * 1. Archive sidebar. When CL's "Listing archive" widget area (`rtcl-archive-sidebar`) is empty, CL
+ *    falls back to the theme sidebar (`get_sidebar( 'listing' )`). On BuddyBoss that is the blog
+ *    sidebar: Recent Posts, Recent Comments, Archives… next to the professionals, and on phones it
+ *    keeps 28 % of the width (CL sizes `#secondary` without a mobile rule), one word per line.
+ *    Only that fallback is removed, on directory archives (listings, category, location, tag and
+ *    author pages): the results use the full width. As soon as the admin puts a widget in the
+ *    Listing archive area (e.g. CL's Ajax filter), CL's own sidebar shows again: nothing to undo.
+ *    The details page is not touched (own layout).
+ *
+ * 2. My Account on phones (assets/css/account.css, CL account pages only). CL gives the My listings
+ *    title column `min-width: 220px`; with the 100 px photo the table is wider than a 360 px
+ *    screen and the row's action menu is cut off.
+ *
+ * Display only: no request input, no writes.
+ *
+ * Off switches: add_filter( 'spd_archive_hide_theme_sidebar', '__return_false' );
+ *               add_filter( 'spd_account_mobile_css', '__return_false' );
+ *
+ * @package SlimmingPlus\Directory
+ */
+
+namespace SlimmingPlus\Directory\Cl;
+
+defined( 'ABSPATH' ) || exit;
+
+final class PageLayout {
+
+	const FUNCTIONS = '\Rtcl\Helpers\Functions';
+
+	// No leading backslash: remove_action() matches the callback by its exact 'Class::method' string.
+	const HOOKS = 'Rtcl\Controllers\Hooks\TemplateHooks';
+
+	/**
+	 * @return void
+	 */
+	public static function init() {
+		/**
+		 * Whether directory archives drop the theme's (blog) sidebar while CL's archive sidebar is empty.
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		if ( apply_filters( 'spd_archive_hide_theme_sidebar', true ) ) {
+			add_action( 'template_redirect', [ __CLASS__, 'maybe_remove_fallback' ] );
+		}
+
+		/**
+		 * Whether CL account pages get the small-screen fixes (assets/css/account.css).
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		if ( apply_filters( 'spd_account_mobile_css', true ) ) {
+			add_action( 'wp_enqueue_scripts', [ __CLASS__, 'account_assets' ], 20 );
+		}
+	}
+
+	/**
+	 * Remove CL's sidebar output on directory archives when it would only print the theme sidebar.
+	 *
+	 * @return void
+	 */
+	public static function maybe_remove_fallback() {
+		$functions = self::FUNCTIONS;
+		$hooks     = self::HOOKS;
+		if ( ! class_exists( $functions ) || ! class_exists( $hooks ) || ! method_exists( $hooks, 'get_sidebar' ) ) {
+			return;
+		}
+
+		// The details page has its own layout and CL's single sidebar logic.
+		if ( method_exists( $functions, 'is_listing' ) && $functions::is_listing() ) {
+			return;
+		}
+
+		$is_archive = ( method_exists( $functions, 'is_listings' ) && $functions::is_listings() )
+			|| ( method_exists( $functions, 'is_listing_taxonomy' ) && $functions::is_listing_taxonomy() )
+			|| is_author(); // CL serves every author page with its author-rtcl_listing template.
+
+		if ( ! $is_archive || is_active_sidebar( 'rtcl-archive-sidebar' ) ) {
+			return;
+		}
+
+		remove_action( 'rtcl_sidebar', [ $hooks, 'get_sidebar' ], 10 );
+	}
+
+	/**
+	 * Load the account small-screen CSS on CL's My Account pages.
+	 *
+	 * @return void
+	 */
+	public static function account_assets() {
+		$functions = self::FUNCTIONS;
+		if ( ! class_exists( $functions ) || ! method_exists( $functions, 'is_account_page' ) || ! $functions::is_account_page() ) {
+			return;
+		}
+		wp_enqueue_style( 'spd-account', SPD_URL . 'assets/css/account.css', [], SPD_VERSION );
+	}
+}

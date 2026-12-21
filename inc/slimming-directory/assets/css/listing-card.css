@@ -197,3 +197,46 @@
 		font-size: 22px;
 	}
 }
+
+/* Verified badge (R11, Cl/VerifiedBadge.php): green chip with a CSS-drawn tick (no SVG, survives wp_kses). */
+.spd-card .spd-verified {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px 3px 26px;
+	border-radius: 999px;
+	background: #e7f6ec;
+	border: 1px solid #b7e2c4;
+	color: #136c2e;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	vertical-align: middle;
+	cursor: help;
+}
+
+.spd-card .spd-verified::before {
+	content: "";
+	position: absolute;
+	left: 7px;
+	top: 50%;
+	width: 14px;
+	height: 14px;
+	margin-top: -7px;
+	border-radius: 50%;
+	background: #1e8e3e;
+}
+
+.spd-card .spd-verified::after {
+	content: "";
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	width: 4px;
+	height: 7px;
+	margin-top: -5px;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}

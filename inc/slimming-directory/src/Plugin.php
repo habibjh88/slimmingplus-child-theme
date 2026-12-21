@@ -36,6 +36,8 @@ final class Plugin {
 		Cl\UpgradeCta::init();
 		Cl\ProfilePage::init();
 		Cl\ListingCard::init();
+		Cl\VerifiedBadge::init();
+		Cl\PageLayout::init();
 		Users\ListingAccess::init();
 		Users\RegistrationGuard::init();
 		Users\ProfessionalJoin::init();

@@ -125,6 +125,31 @@ return [
 		'type'    => 'text',
 		'default' => [ 'Town', '' ],
 	],
+	// R8: Nationwide / Online professionals match every location and radius search
+	// (CL free 6.3.3.1+, `WideCoverageQuery`; ignored by older CL). Field + values = data/forms.php › sp_coverage.
+	[
+		'option'  => 'rtcl_general_location_settings',
+		'key'     => 'wide_coverage',
+		'value'   => 'yes',
+		'type'    => 'choice',
+		'choices' => [ 'yes' ],
+		// No default: written only when missing; a saved "off" is the admin's choice.
+		'default' => [],
+	],
+	[
+		'option'  => 'rtcl_general_location_settings',
+		'key'     => 'wide_coverage_meta_key',
+		'value'   => 'sp_coverage',
+		'type'    => 'key',
+		'default' => [ '' ],
+	],
+	[
+		'option'  => 'rtcl_general_location_settings',
+		'key'     => 'wide_coverage_values',
+		'value'   => 'nationwide, online',
+		'type'    => 'text',
+		'default' => [ '' ],
+	],
 	// Map (OpenStreetMap, CL default) centred on the UK when a listing has no point yet.
 	// Radius search units are miles by CL default (Options::radius_search_options()); nothing to set.
 	[

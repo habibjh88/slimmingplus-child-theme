@@ -5,7 +5,8 @@
  * A form is matched by slug. A missing form is built from CL's own field defaults
  * (AvailableFields) plus the overrides in the data file, and saved like CL's form import.
  * An existing form is never rebuilt: the admin owns it once it exists. Only the plan-gating marks
- * (membership_only, max_images) are added to it, once per field (upgrade_existing()).
+ * (membership_only, max_images) and the Ajax filter mark (filterable) are added to it, once per field
+ * (upgrade_existing()).
  *
  * @package SlimmingPlus\Directory
  */
@@ -456,6 +457,9 @@ final class FormsStep extends Step {
 		if ( ! empty( $def['membership_only'] ) && $this->gate_available() ) {
 			$field['membership_only'] = true;
 		}
+		if ( ! empty( $def['filterable'] ) && array_key_exists( 'filterable', $field ) ) {
+			$field['filterable'] = true;
+		}
 		if ( isset( $def['max_images'] ) && 'images' === ( $field['element'] ?? '' ) ) {
 			$field['validation']                             = isset( $field['validation'] ) && is_array( $field['validation'] ) ? $field['validation'] : [];
 			$field['validation']['max_file_count']           = isset( $field['validation']['max_file_count'] ) && is_array( $field['validation']['max_file_count'] ) ? $field['validation']['max_file_count'] : [];
@@ -546,6 +550,23 @@ final class FormsStep extends Step {
 					}
 				}
 
+				// Ajax filter (CL Pro "Custom fields" item lists only fields marked filterable).
+				if ( ! empty( $def['filterable'] ) && array_key_exists( 'filterable', $fields[ $uuid ] ) ) {
+					$key = $slug . '|' . $uuid . '|filterable';
+					$on  = in_array( $fields[ $uuid ]['filterable'], [ true, 'true', 1, '1', 'yes' ], true );
+					if ( $on ) {
+						$new[]  = $key;
+						$rows[] = $this->row( self::OK, $field_label, __( 'Shown in the Ajax filter.', 'slimming-plus' ) );
+					} elseif ( in_array( $key, $done, true ) ) {
+						$rows[] = $this->row( self::KEEP, $field_label, __( 'Filterable turned off by an admin; kept.', 'slimming-plus' ) );
+					} else {
+						$fields[ $uuid ]['filterable'] = true;
+						$new[]   = $key;
+						$changed = true;
+						$rows[]  = $this->row( self::UPDATE, $field_label, __( 'Mark as filterable (Ajax filter).', 'slimming-plus' ) );
+					}
+				}
+
 				if ( isset( $def['max_images'] ) && 'images' === $element ) {
 					$key   = $slug . '|' . $uuid . '|max_images';
 					$want  = max( 1, min( 50, absint( $def['max_images'] ) ) );
@@ -582,12 +603,14 @@ final class FormsStep extends Step {
 					}
 					if ( 'membership_only' === $mark ) {
 						$ok = ! empty( $saved[ $uuid ]['membership_only'] ) === ! empty( $fields[ $uuid ]['membership_only'] );
+					} elseif ( 'filterable' === $mark ) {
+						$ok = ! empty( $saved[ $uuid ]['filterable'] ) === ! empty( $fields[ $uuid ]['filterable'] );
 					} else {
 						$ok = (string) ( $saved[ $uuid ]['validation']['max_file_count']['value'] ?? '' ) === (string) ( $fields[ $uuid ]['validation']['max_file_count']['value'] ?? '' );
 					}
 				}
 				if ( ! $ok ) {
-					return [ $this->row( self::ERROR, $label, __( 'The plan-gating marks could not be saved.', 'slimming-plus' ) ) ];
+					return [ $this->row( self::ERROR, $label, __( 'The form field marks could not be saved.', 'slimming-plus' ) ) ];
 				}
 			}
 			if ( $new ) {

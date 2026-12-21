@@ -1,0 +1,23 @@
+/**
+ * CL My Account on small screens (Cl/PageLayout.php, loaded on CL account pages only).
+ *
+ * CL's My listings table has a 220 px minimum title column next to a 100 px photo: wider than a
+ * phone, so the row's action menu was cut off. Below 480 px the title may shrink and the photo is smaller.
+ */
+
+@media (max-width: 480px) {
+	.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table th.title-cell,
+	.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table td.title-cell {
+		min-width: 0;
+	}
+
+	.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table .listing-thumb img {
+		width: 64px;
+		max-width: 64px;
+		height: auto;
+	}
+
+	.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table td .rtcl-ad-details .rtcl-meta {
+		flex-wrap: wrap;
+	}
+}

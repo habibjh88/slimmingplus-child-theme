@@ -80,6 +80,7 @@ return [
 						'name'         => 'sp_coverage',
 						'label'        => 'Coverage',
 						'help_message' => 'Choose every area you serve.',
+						'filterable'   => true, // Coverage filter in the archive sidebar (data/ajax-filter.php).
 						'options'      => [
 							[ 'label' => 'Local', 'value' => 'local' ],
 							[ 'label' => 'County / Region', 'value' => 'region' ],
