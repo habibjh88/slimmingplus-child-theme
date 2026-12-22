@@ -1,95 +1,873 @@
 {
 	"version": "0.4",
-	"title": "Slimming Plus: Welcome",
+	"title": "Welcome to Slimming Plus",
 	"type": "page",
 	"page_settings": {
-		"template": "elementor_header_footer"
+		"template": "elementor_header_footer",
+		"hide_title": "yes"
 	},
 	"content": [
 		{
-			"id": "6a1b000a",
+			"id": "5d00011",
 			"elType": "section",
-			"isInner": false,
 			"settings": {
 				"content_width": {
 					"unit": "px",
 					"size": 1200,
 					"sizes": []
 				},
+				"gap": "wider",
+				"background_background": "gradient",
+				"background_color": "#0B3A66",
+				"background_color_b": "#0078C8",
+				"background_gradient_angle": {
+					"unit": "deg",
+					"size": 135,
+					"sizes": []
+				},
+				"background_gradient_type": "linear",
 				"padding": {
 					"unit": "px",
-					"top": "100",
+					"top": "110",
 					"right": "20",
-					"bottom": "90",
+					"bottom": "110",
 					"left": "20",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "64",
+					"right": "24",
+					"bottom": "64",
+					"left": "24",
 					"isLinked": false
 				},
 				"padding_mobile": {
 					"unit": "px",
 					"top": "40",
 					"right": "15",
+					"bottom": "48",
+					"left": "15",
+					"isLinked": false
+				},
+				"reverse_order_tablet": "reverse-tablet",
+				"reverse_order_mobile": "reverse-mobile",
+				"structure": "20",
+				"css_classes": "spd-landing-hero",
+				"content_position": "middle"
+			},
+			"elements": [
+				{
+					"id": "5d0000a",
+					"elType": "column",
+					"settings": {
+						"_column_size": 58,
+						"_inline_size": 58,
+						"content_position": "center",
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "48",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": false
+						},
+						"padding_tablet": {
+							"unit": "px",
+							"top": "32",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": false
+						},
+						"padding_mobile": {
+							"unit": "px",
+							"top": "28",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": false
+						}
+					},
+					"elements": [
+						{
+							"id": "5d00001",
+							"elType": "widget",
+							"settings": {
+								"title": "The Slimming Plus community",
+								"header_size": "p",
+								"align": "left",
+								"title_color": "#9FD3FF",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 13,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.4,
+									"sizes": []
+								},
+								"typography_letter_spacing": {
+									"unit": "px",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_text_transform": "uppercase"
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d00002",
+							"elType": "widget",
+							"settings": {
+								"title": "Your health and wellbeing journey, supported every step of the way",
+								"header_size": "h1",
+								"align": "left",
+								"title_color": "#FFFFFF",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "20",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 50,
+									"sizes": []
+								},
+								"typography_font_weight": "800",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 32,
+									"sizes": []
+								},
+								"align_mobile": "left"
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d00003",
+							"elType": "widget",
+							"settings": {
+								"editor": "<p>Join a friendly UK community for healthy living, and find trusted nutrition, fitness and wellbeing professionals near you or online.</p>",
+								"text_color": "rgba(255,255,255,0.88)",
+								"align": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "32",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 19,
+									"sizes": []
+								},
+								"typography_font_weight": "400",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "text-editor"
+						},
+						{
+							"id": "5d00004",
+							"elType": "widget",
+							"settings": {
+								"text": "JOIN NOW",
+								"link": {
+									"url": "#spd-join",
+									"is_external": "",
+									"nofollow": "",
+									"custom_attributes": ""
+								},
+								"align": "left",
+								"size": "lg",
+								"border_radius": {
+									"unit": "px",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
+									"isLinked": true
+								},
+								"text_padding": {
+									"unit": "px",
+									"top": "16",
+									"right": "30",
+									"bottom": "16",
+									"left": "30",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"typography_font_weight": "600",
+								"background_background": "classic",
+								"background_color": "#FFFFFF",
+								"button_text_color": "#0078C8",
+								"button_background_hover_background": "classic",
+								"button_background_hover_color": "#F4F8FC",
+								"hover_color": "#0B3A66",
+								"selected_icon": {
+									"value": "fas fa-arrow-right",
+									"library": "fa-solid"
+								},
+								"icon_align": "row-reverse",
+								"icon_indent": {
+									"unit": "px",
+									"size": 10,
+									"sizes": []
+								},
+								"_element_width": "auto",
+								"_element_width_mobile": "inherit",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "12",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"_margin_mobile": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"align_mobile": "justify",
+								"_element_id": "spd-join-now"
+							},
+							"elements": [],
+							"widgetType": "button"
+						},
+						{
+							"id": "5d00005",
+							"elType": "widget",
+							"settings": {
+								"text": "Find a professional",
+								"link": {
+									"url": "/listings/",
+									"is_external": "",
+									"nofollow": "",
+									"custom_attributes": ""
+								},
+								"align": "left",
+								"size": "lg",
+								"border_radius": {
+									"unit": "px",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
+									"isLinked": true
+								},
+								"text_padding": {
+									"unit": "px",
+									"top": "16",
+									"right": "30",
+									"bottom": "16",
+									"left": "30",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"typography_font_weight": "600",
+								"background_background": "classic",
+								"background_color": "rgba(255,255,255,0)",
+								"button_text_color": "#FFFFFF",
+								"border_border": "solid",
+								"border_width": {
+									"unit": "px",
+									"top": "2",
+									"right": "2",
+									"bottom": "2",
+									"left": "2",
+									"isLinked": true
+								},
+								"border_color": "rgba(255,255,255,0.7)",
+								"button_background_hover_background": "classic",
+								"button_background_hover_color": "rgba(255,255,255,0.12)",
+								"hover_color": "#FFFFFF",
+								"button_hover_border_color": "#FFFFFF",
+								"_element_width": "auto",
+								"_element_width_mobile": "inherit",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "12",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"_margin_mobile": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"align_mobile": "justify"
+							},
+							"elements": [],
+							"widgetType": "button"
+						},
+						{
+							"id": "5d00009",
+							"elType": "widget",
+							"settings": {
+								"icon_list": [
+									{
+										"_id": "5d00006",
+										"text": "Free to join",
+										"selected_icon": {
+											"value": "fas fa-check-circle",
+											"library": "fa-solid"
+										}
+									},
+									{
+										"_id": "5d00007",
+										"text": "Verified professionals",
+										"selected_icon": {
+											"value": "fas fa-check-circle",
+											"library": "fa-solid"
+										}
+									},
+									{
+										"_id": "5d00008",
+										"text": "UK-wide and online",
+										"selected_icon": {
+											"value": "fas fa-check-circle",
+											"library": "fa-solid"
+										}
+									}
+								],
+								"space_between": {
+									"unit": "px",
+									"size": 28,
+									"sizes": []
+								},
+								"icon_color": "#7CE0B5",
+								"icon_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"text_indent": {
+									"unit": "px",
+									"size": 10,
+									"sizes": []
+								},
+								"text_color": "rgba(255,255,255,0.92)",
+								"icon_align": "left",
+								"icon_typography_typography": "custom",
+								"icon_typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"icon_typography_font_weight": "500",
+								"view": "inline",
+								"icon_align_mobile": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "28",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": [],
+							"widgetType": "icon-list"
+						}
+					],
+					"isInner": false
+				},
+				{
+					"id": "5d00010",
+					"elType": "column",
+					"settings": {
+						"_column_size": 42,
+						"_inline_size": 42,
+						"background_background": "classic",
+						"background_color": "#FFFFFF",
+						"padding": {
+							"unit": "px",
+							"top": "40",
+							"right": "36",
+							"bottom": "36",
+							"left": "36",
+							"isLinked": false
+						},
+						"padding_mobile": {
+							"unit": "px",
+							"top": "28",
+							"right": "22",
+							"bottom": "28",
+							"left": "22",
+							"isLinked": false
+						},
+						"border_radius": {
+							"unit": "px",
+							"top": "16",
+							"right": "16",
+							"bottom": "16",
+							"left": "16",
+							"isLinked": true
+						},
+						"margin": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"margin_mobile": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"box_shadow_box_shadow_type": "yes",
+						"box_shadow_box_shadow": {
+							"horizontal": 0,
+							"vertical": 10,
+							"blur": 30,
+							"spread": 0,
+							"color": "rgba(18,43,70,0.08)"
+						},
+						"_element_id": "spd-login"
+					},
+					"elements": [
+						{
+							"id": "5d0000b",
+							"elType": "widget",
+							"settings": {
+								"title": "Member login",
+								"header_size": "h2",
+								"align": "left",
+								"title_color": "#122B46",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "6",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 26,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 24,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d0000c",
+							"elType": "widget",
+							"settings": {
+								"editor": "<p>Welcome back. Log in to your Slimming Plus community.</p>",
+								"text_color": "#4A5A6B",
+								"align": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "22",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"typography_font_weight": "400",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "text-editor"
+						},
+						{
+							"id": "5d0000d",
+							"elType": "widget",
+							"settings": {
+								"show_labels": "yes",
+								"custom_labels": "yes",
+								"user_label": "Email or username",
+								"user_placeholder": "you@example.com",
+								"password_label": "Password",
+								"password_placeholder": "Your password",
+								"button_text": "Log in",
+								"button_size": "md",
+								"input_size": "md",
+								"show_lost_password": "yes",
+								"show_register": "",
+								"show_remember_me": "yes",
+								"show_logged_in_message": "yes",
+								"redirect_after_login": "",
+								"redirect_after_logout": "",
+								"row_gap": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"label_spacing": {
+									"unit": "px",
+									"size": 6,
+									"sizes": []
+								},
+								"label_color": "#122B46",
+								"field_text_color": "#122B46",
+								"field_background_color": "#FFFFFF",
+								"field_border_color": "#CBD5E1",
+								"field_border_width": {
+									"unit": "px",
+									"top": "1",
+									"right": "1",
+									"bottom": "1",
+									"left": "1",
+									"isLinked": true
+								},
+								"field_border_radius": {
+									"unit": "px",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
+									"isLinked": true
+								},
+								"button_background_background": "classic",
+								"button_background_color": "#0078C8",
+								"button_background_hover_background": "classic",
+								"button_background_hover_color": "#0B3A66",
+								"button_text_color": "#FFFFFF",
+								"button_hover_color": "#FFFFFF",
+								"button_border_radius": {
+									"unit": "px",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
+									"isLinked": true
+								},
+								"button_typography_typography": "custom",
+								"button_typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"button_typography_font_weight": "600",
+								"links_color": "#0078C8",
+								"links_hover_color": "#0B3A66"
+							},
+							"elements": [],
+							"widgetType": "login"
+						},
+						{
+							"id": "5d0000e",
+							"elType": "widget",
+							"settings": {
+								"look": "line_text",
+								"text": "New to Slimming Plus?",
+								"color": "#E3E8EE",
+								"text_color": "#7A8899",
+								"gap": {
+									"unit": "px",
+									"size": 18,
+									"sizes": []
+								},
+								"text_align": "center",
+								"html_tag": "span"
+							},
+							"elements": [],
+							"widgetType": "divider"
+						},
+						{
+							"id": "5d0000f",
+							"elType": "widget",
+							"settings": {
+								"text": "Join now – it's free",
+								"link": {
+									"url": "#spd-join",
+									"is_external": "",
+									"nofollow": "",
+									"custom_attributes": ""
+								},
+								"align": "justify",
+								"size": "md",
+								"border_radius": {
+									"unit": "px",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
+									"isLinked": true
+								},
+								"text_padding": {
+									"unit": "px",
+									"top": "16",
+									"right": "30",
+									"bottom": "16",
+									"left": "30",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"typography_font_weight": "600",
+								"background_background": "classic",
+								"background_color": "rgba(255,255,255,0)",
+								"button_text_color": "#0078C8",
+								"border_border": "solid",
+								"border_width": {
+									"unit": "px",
+									"top": "2",
+									"right": "2",
+									"bottom": "2",
+									"left": "2",
+									"isLinked": true
+								},
+								"border_color": "#0078C8",
+								"button_background_hover_background": "classic",
+								"button_background_hover_color": "#0078C8",
+								"hover_color": "#FFFFFF",
+								"button_hover_border_color": "#0078C8"
+							},
+							"elements": [],
+							"widgetType": "button"
+						}
+					],
+					"isInner": false
+				}
+			],
+			"isInner": false
+		},
+		{
+			"id": "5d00017",
+			"elType": "section",
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"gap": "extended",
+				"padding": {
+					"unit": "px",
+					"top": "80",
+					"right": "20",
 					"bottom": "40",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "15",
+					"bottom": "32",
 					"left": "15",
 					"isLinked": false
 				},
 				"background_background": "classic",
-				"background_color": "#F4F8FC",
-				"css_classes": "spd-landing-hero"
+				"background_color": "#FFFFFF"
 			},
 			"elements": [
 				{
-					"id": "6a1b0009",
+					"id": "5d00016",
 					"elType": "column",
-					"isInner": false,
 					"settings": {
 						"_column_size": 100,
-						"_inline_size": null
+						"_inline_size": 100
 					},
 					"elements": [
 						{
-							"id": "6a1b0001",
+							"id": "5d00012",
 							"elType": "widget",
-							"widgetType": "heading",
-							"isInner": false,
 							"settings": {
-								"title": "Find trusted health and wellbeing professionals",
-								"header_size": "h1",
+								"title": "Find a professional",
+								"header_size": "p",
+								"align": "center",
+								"title_color": "#0078C8",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 13,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.4,
+									"sizes": []
+								},
+								"typography_letter_spacing": {
+									"unit": "px",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_text_transform": "uppercase"
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d00013",
+							"elType": "widget",
+							"settings": {
+								"title": "Find trusted help near you",
+								"header_size": "h2",
+								"align": "center",
+								"title_color": "#122B46",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "16",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 38,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 28,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d00014",
+							"elType": "widget",
+							"settings": {
+								"editor": "<p>Search nutritionists, personal trainers, coaches, therapists and more. Many also work online across the UK.</p>",
+								"text_color": "#4A5A6B",
 								"align": "center",
 								"_margin": {
 									"unit": "px",
 									"top": "0",
 									"right": "0",
-									"bottom": "10",
+									"bottom": "48",
 									"left": "0",
 									"isLinked": false
-								}
-							},
-							"elements": []
-						},
-						{
-							"id": "6a1b0002",
-							"elType": "widget",
-							"widgetType": "text-editor",
-							"isInner": false,
-							"settings": {
-								"editor": "<p>Slimming Plus helps you find nutritionists, personal trainers, coaches, therapists and other weight management and wellbeing professionals across the UK, near you or online.</p>",
-								"align": "center",
-								"_margin": {
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
 									"unit": "px",
-									"top": "0",
-									"right": "0",
-									"bottom": "30",
-									"left": "0",
-									"isLinked": false
+									"size": 18,
+									"sizes": []
+								},
+								"typography_font_weight": "400",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
 								}
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "text-editor"
 						},
 						{
-							"id": "6a1b0003",
+							"id": "5d00015",
 							"elType": "widget",
-							"widgetType": "rtcl-listing-search-form",
-							"isInner": false,
 							"settings": {
 								"search_style": "dependency",
 								"search_oriantation": "inline",
@@ -98,206 +876,2001 @@
 								"location_field": "yes",
 								"category_field": "yes",
 								"types_field": "",
-								"price_field": "",
-								"_margin": {
-									"unit": "px",
-									"top": "0",
-									"right": "0",
-									"bottom": "30",
-									"left": "0",
-									"isLinked": false
-								}
+								"price_field": ""
 							},
-							"elements": []
-						},
-						{
-							"id": "6a1b0008",
-							"elType": "section",
-							"isInner": true,
-							"settings": {
-								"content_width": {
-									"unit": "px",
-									"size": 520,
-									"sizes": []
-								}
-							},
-							"elements": [
-								{
-									"id": "6a1b0005",
-									"elType": "column",
-									"isInner": true,
-									"settings": {
-										"_column_size": 50,
-										"_inline_size": null
-									},
-									"elements": [
-										{
-											"id": "6a1b0004",
-											"elType": "widget",
-											"widgetType": "button",
-											"isInner": false,
-											"settings": {
-												"text": "Find a professional",
-												"link": {
-													"url": "/listings/",
-													"is_external": "",
-													"nofollow": "",
-													"custom_attributes": ""
-												},
-												"align": "right",
-												"align_mobile": "justify",
-												"border_radius": {
-													"unit": "px",
-													"top": "6",
-													"right": "6",
-													"bottom": "6",
-													"left": "6",
-													"isLinked": true
-												},
-												"background_color": "#0078C8",
-												"button_text_color": "#FFFFFF"
-											},
-											"elements": []
-										}
-									]
-								},
-								{
-									"id": "6a1b0007",
-									"elType": "column",
-									"isInner": true,
-									"settings": {
-										"_column_size": 50,
-										"_inline_size": null
-									},
-									"elements": [
-										{
-											"id": "6a1b0006",
-											"elType": "widget",
-											"widgetType": "button",
-											"isInner": false,
-											"settings": {
-												"text": "Log in",
-												"link": {
-													"url": "/login/",
-													"is_external": "",
-													"nofollow": "",
-													"custom_attributes": ""
-												},
-												"align": "left",
-												"align_mobile": "justify",
-												"border_radius": {
-													"unit": "px",
-													"top": "6",
-													"right": "6",
-													"bottom": "6",
-													"left": "6",
-													"isLinked": true
-												},
-												"background_color": "#FFFFFF",
-												"button_text_color": "#0078C8",
-												"border_border": "solid",
-												"border_width": {
-													"unit": "px",
-													"top": "1",
-													"right": "1",
-													"bottom": "1",
-													"left": "1",
-													"isLinked": true
-												},
-												"border_color": "#0078C8"
-											},
-											"elements": []
-										}
-									]
-								}
-							]
+							"elements": [],
+							"widgetType": "rtcl-listing-search-form"
 						}
-					]
+					],
+					"isInner": false
 				}
-			]
+			],
+			"isInner": false
 		},
 		{
-			"id": "6a1b000f",
+			"id": "5d00027",
 			"elType": "section",
-			"isInner": false,
 			"settings": {
 				"content_width": {
 					"unit": "px",
 					"size": 1200,
 					"sizes": []
 				},
+				"gap": "extended",
 				"padding": {
 					"unit": "px",
-					"top": "70",
+					"top": "96",
 					"right": "20",
-					"bottom": "70",
+					"bottom": "96",
 					"left": "20",
 					"isLinked": false
 				},
 				"padding_mobile": {
 					"unit": "px",
-					"top": "40",
+					"top": "56",
 					"right": "15",
-					"bottom": "40",
+					"bottom": "56",
 					"left": "15",
 					"isLinked": false
 				},
-				"css_classes": "spd-landing-categories"
+				"background_background": "classic",
+				"background_color": "#F4F8FC"
 			},
 			"elements": [
 				{
-					"id": "6a1b000e",
+					"id": "5d00026",
 					"elType": "column",
-					"isInner": false,
 					"settings": {
 						"_column_size": 100,
-						"_inline_size": null
+						"_inline_size": 100
 					},
 					"elements": [
 						{
-							"id": "6a1b000b",
+							"id": "5d0001c",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 760,
+									"sizes": []
+								},
+								"gap": "extended",
+								"margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "5d0001b",
+									"elType": "column",
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": 100
+									},
+									"elements": [
+										{
+											"id": "5d00018",
+											"elType": "widget",
+											"settings": {
+												"title": "Why Slimming Plus",
+												"header_size": "p",
+												"align": "center",
+												"title_color": "#0078C8",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "12",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 13,
+													"sizes": []
+												},
+												"typography_font_weight": "700",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.4,
+													"sizes": []
+												},
+												"typography_letter_spacing": {
+													"unit": "px",
+													"size": 1.6,
+													"sizes": []
+												},
+												"typography_text_transform": "uppercase"
+											},
+											"elements": [],
+											"widgetType": "heading"
+										},
+										{
+											"id": "5d00019",
+											"elType": "widget",
+											"settings": {
+												"title": "Everything you need for a healthier you",
+												"header_size": "h2",
+												"align": "center",
+												"title_color": "#122B46",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "16",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 38,
+													"sizes": []
+												},
+												"typography_font_weight": "700",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.2,
+													"sizes": []
+												},
+												"typography_font_size_mobile": {
+													"unit": "px",
+													"size": 28,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "heading"
+										},
+										{
+											"id": "5d0001a",
+											"elType": "widget",
+											"settings": {
+												"editor": "<p>One account gives you the community and the professional directory.</p>",
+												"text_color": "#4A5A6B",
+												"align": "center",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "48",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"typography_font_weight": "400",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												},
+												"typography_font_size_mobile": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "text-editor"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						},
+						{
+							"id": "5d00025",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 1240,
+									"sizes": []
+								},
+								"gap": "no"
+							},
+							"elements": [
+								{
+									"id": "5d0001e",
+									"elType": "column",
+									"settings": {
+										"_column_size": 25,
+										"_inline_size": 25,
+										"background_background": "classic",
+										"background_color": "#FFFFFF",
+										"padding": {
+											"unit": "px",
+											"top": "32",
+											"right": "26",
+											"bottom": "32",
+											"left": "26",
+											"isLinked": false
+										},
+										"padding_mobile": {
+											"unit": "px",
+											"top": "28",
+											"right": "22",
+											"bottom": "28",
+											"left": "22",
+											"isLinked": false
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "16",
+											"right": "16",
+											"bottom": "16",
+											"left": "16",
+											"isLinked": true
+										},
+										"margin": {
+											"unit": "px",
+											"top": "12",
+											"right": "12",
+											"bottom": "12",
+											"left": "12",
+											"isLinked": true
+										},
+										"margin_mobile": {
+											"unit": "px",
+											"top": "8",
+											"right": "0",
+											"bottom": "8",
+											"left": "0",
+											"isLinked": false
+										},
+										"box_shadow_box_shadow_type": "yes",
+										"box_shadow_box_shadow": {
+											"horizontal": 0,
+											"vertical": 10,
+											"blur": 30,
+											"spread": 0,
+											"color": "rgba(18,43,70,0.08)"
+										}
+									},
+									"elements": [
+										{
+											"id": "5d0001d",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-users",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "A supportive community",
+												"description_text": "Share your progress, ask questions and get encouragement from people on the same journey.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "left",
+												"primary_color": "#E6F1FA",
+												"secondary_color": "#0078C8",
+												"icon_size": {
+													"unit": "px",
+													"size": 26,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										}
+									],
+									"isInner": true
+								},
+								{
+									"id": "5d00020",
+									"elType": "column",
+									"settings": {
+										"_column_size": 25,
+										"_inline_size": 25,
+										"background_background": "classic",
+										"background_color": "#FFFFFF",
+										"padding": {
+											"unit": "px",
+											"top": "32",
+											"right": "26",
+											"bottom": "32",
+											"left": "26",
+											"isLinked": false
+										},
+										"padding_mobile": {
+											"unit": "px",
+											"top": "28",
+											"right": "22",
+											"bottom": "28",
+											"left": "22",
+											"isLinked": false
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "16",
+											"right": "16",
+											"bottom": "16",
+											"left": "16",
+											"isLinked": true
+										},
+										"margin": {
+											"unit": "px",
+											"top": "12",
+											"right": "12",
+											"bottom": "12",
+											"left": "12",
+											"isLinked": true
+										},
+										"margin_mobile": {
+											"unit": "px",
+											"top": "8",
+											"right": "0",
+											"bottom": "8",
+											"left": "0",
+											"isLinked": false
+										},
+										"box_shadow_box_shadow_type": "yes",
+										"box_shadow_box_shadow": {
+											"horizontal": 0,
+											"vertical": 10,
+											"blur": 30,
+											"spread": 0,
+											"color": "rgba(18,43,70,0.08)"
+										}
+									},
+									"elements": [
+										{
+											"id": "5d0001f",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-layer-group",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "Groups and resources",
+												"description_text": "Join groups around your goals and follow helpful content at your own pace.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "left",
+												"primary_color": "#E6F1FA",
+												"secondary_color": "#0078C8",
+												"icon_size": {
+													"unit": "px",
+													"size": 26,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										}
+									],
+									"isInner": true
+								},
+								{
+									"id": "5d00022",
+									"elType": "column",
+									"settings": {
+										"_column_size": 25,
+										"_inline_size": 25,
+										"background_background": "classic",
+										"background_color": "#FFFFFF",
+										"padding": {
+											"unit": "px",
+											"top": "32",
+											"right": "26",
+											"bottom": "32",
+											"left": "26",
+											"isLinked": false
+										},
+										"padding_mobile": {
+											"unit": "px",
+											"top": "28",
+											"right": "22",
+											"bottom": "28",
+											"left": "22",
+											"isLinked": false
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "16",
+											"right": "16",
+											"bottom": "16",
+											"left": "16",
+											"isLinked": true
+										},
+										"margin": {
+											"unit": "px",
+											"top": "12",
+											"right": "12",
+											"bottom": "12",
+											"left": "12",
+											"isLinked": true
+										},
+										"margin_mobile": {
+											"unit": "px",
+											"top": "8",
+											"right": "0",
+											"bottom": "8",
+											"left": "0",
+											"isLinked": false
+										},
+										"box_shadow_box_shadow_type": "yes",
+										"box_shadow_box_shadow": {
+											"horizontal": 0,
+											"vertical": 10,
+											"blur": 30,
+											"spread": 0,
+											"color": "rgba(18,43,70,0.08)"
+										}
+									},
+									"elements": [
+										{
+											"id": "5d00021",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-user-md",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "Trusted professionals",
+												"description_text": "Find qualified experts and check their credentials, memberships and Verified badge.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "left",
+												"primary_color": "#E6F1FA",
+												"secondary_color": "#0078C8",
+												"icon_size": {
+													"unit": "px",
+													"size": 26,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										}
+									],
+									"isInner": true
+								},
+								{
+									"id": "5d00024",
+									"elType": "column",
+									"settings": {
+										"_column_size": 25,
+										"_inline_size": 25,
+										"background_background": "classic",
+										"background_color": "#FFFFFF",
+										"padding": {
+											"unit": "px",
+											"top": "32",
+											"right": "26",
+											"bottom": "32",
+											"left": "26",
+											"isLinked": false
+										},
+										"padding_mobile": {
+											"unit": "px",
+											"top": "28",
+											"right": "22",
+											"bottom": "28",
+											"left": "22",
+											"isLinked": false
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "16",
+											"right": "16",
+											"bottom": "16",
+											"left": "16",
+											"isLinked": true
+										},
+										"margin": {
+											"unit": "px",
+											"top": "12",
+											"right": "12",
+											"bottom": "12",
+											"left": "12",
+											"isLinked": true
+										},
+										"margin_mobile": {
+											"unit": "px",
+											"top": "8",
+											"right": "0",
+											"bottom": "8",
+											"left": "0",
+											"isLinked": false
+										},
+										"box_shadow_box_shadow_type": "yes",
+										"box_shadow_box_shadow": {
+											"horizontal": 0,
+											"vertical": 10,
+											"blur": 30,
+											"spread": 0,
+											"color": "rgba(18,43,70,0.08)"
+										}
+									},
+									"elements": [
+										{
+											"id": "5d00023",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-map-marked-alt",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "Local, UK-wide or online",
+												"description_text": "Search by town, county or distance, or choose professionals who work nationwide or online.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "left",
+												"primary_color": "#E6F1FA",
+												"secondary_color": "#0078C8",
+												"icon_size": {
+													"unit": "px",
+													"size": 26,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						}
+					],
+					"isInner": false
+				}
+			],
+			"isInner": false
+		},
+		{
+			"id": "5d00035",
+			"elType": "section",
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"gap": "extended",
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "20",
+					"bottom": "96",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "15",
+					"bottom": "56",
+					"left": "15",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#FFFFFF"
+			},
+			"elements": [
+				{
+					"id": "5d00034",
+					"elType": "column",
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": 100
+					},
+					"elements": [
+						{
+							"id": "5d0002c",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 760,
+									"sizes": []
+								},
+								"gap": "extended",
+								"margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "5d0002b",
+									"elType": "column",
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": 100
+									},
+									"elements": [
+										{
+											"id": "5d00028",
+											"elType": "widget",
+											"settings": {
+												"title": "How it works",
+												"header_size": "p",
+												"align": "center",
+												"title_color": "#0078C8",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "12",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 13,
+													"sizes": []
+												},
+												"typography_font_weight": "700",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.4,
+													"sizes": []
+												},
+												"typography_letter_spacing": {
+													"unit": "px",
+													"size": 1.6,
+													"sizes": []
+												},
+												"typography_text_transform": "uppercase"
+											},
+											"elements": [],
+											"widgetType": "heading"
+										},
+										{
+											"id": "5d00029",
+											"elType": "widget",
+											"settings": {
+												"title": "Getting started is easy",
+												"header_size": "h2",
+												"align": "center",
+												"title_color": "#122B46",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "16",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 38,
+													"sizes": []
+												},
+												"typography_font_weight": "700",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.2,
+													"sizes": []
+												},
+												"typography_font_size_mobile": {
+													"unit": "px",
+													"size": 28,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "heading"
+										},
+										{
+											"id": "5d0002a",
+											"elType": "widget",
+											"settings": {
+												"editor": "<p>Three simple steps to a healthier, happier you.</p>",
+												"text_color": "#4A5A6B",
+												"align": "center",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "48",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"typography_font_weight": "400",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												},
+												"typography_font_size_mobile": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "text-editor"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						},
+						{
+							"id": "5d00033",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 1200,
+									"sizes": []
+								},
+								"gap": "extended"
+							},
+							"elements": [
+								{
+									"id": "5d0002e",
+									"elType": "column",
+									"settings": {
+										"_column_size": 33,
+										"_inline_size": 33.333,
+										"padding": {
+											"unit": "px",
+											"top": "10",
+											"right": "24",
+											"bottom": "10",
+											"left": "24",
+											"isLinked": false
+										}
+									},
+									"elements": [
+										{
+											"id": "5d0002d",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-user-plus",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "1. Join for free",
+												"description_text": "Request your invitation, or join straight away as a professional.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "center",
+												"primary_color": "#0078C8",
+												"secondary_color": "#FFFFFF",
+												"icon_size": {
+													"unit": "px",
+													"size": 28,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										}
+									],
+									"isInner": true
+								},
+								{
+									"id": "5d00030",
+									"elType": "column",
+									"settings": {
+										"_column_size": 33,
+										"_inline_size": 33.333,
+										"padding": {
+											"unit": "px",
+											"top": "10",
+											"right": "24",
+											"bottom": "10",
+											"left": "24",
+											"isLinked": false
+										}
+									},
+									"elements": [
+										{
+											"id": "5d0002f",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-comments",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "2. Connect",
+												"description_text": "Meet the community, join groups and find the right professional.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "center",
+												"primary_color": "#0078C8",
+												"secondary_color": "#FFFFFF",
+												"icon_size": {
+													"unit": "px",
+													"size": 28,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										}
+									],
+									"isInner": true
+								},
+								{
+									"id": "5d00032",
+									"elType": "column",
+									"settings": {
+										"_column_size": 33,
+										"_inline_size": 33.333,
+										"padding": {
+											"unit": "px",
+											"top": "10",
+											"right": "24",
+											"bottom": "10",
+											"left": "24",
+											"isLinked": false
+										}
+									},
+									"elements": [
+										{
+											"id": "5d00031",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-heartbeat",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "3. Reach your goals",
+												"description_text": "Get support, track your progress and celebrate every step.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "center",
+												"primary_color": "#0078C8",
+												"secondary_color": "#FFFFFF",
+												"icon_size": {
+													"unit": "px",
+													"size": 28,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						}
+					],
+					"isInner": false
+				}
+			],
+			"isInner": false
+		},
+		{
+			"id": "5d0004b",
+			"elType": "section",
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"gap": "extended",
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "20",
+					"bottom": "96",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "15",
+					"bottom": "56",
+					"left": "15",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#F4F8FC",
+				"_element_id": "spd-join"
+			},
+			"elements": [
+				{
+					"id": "5d0004a",
+					"elType": "column",
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": 100
+					},
+					"elements": [
+						{
+							"id": "5d00048",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 760,
+									"sizes": []
+								},
+								"gap": "extended",
+								"margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "5d00047",
+									"elType": "column",
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": 100
+									},
+									"elements": [
+										{
+											"id": "5d00044",
+											"elType": "widget",
+											"settings": {
+												"title": "Join now",
+												"header_size": "p",
+												"align": "center",
+												"title_color": "#0078C8",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "12",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 13,
+													"sizes": []
+												},
+												"typography_font_weight": "700",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.4,
+													"sizes": []
+												},
+												"typography_letter_spacing": {
+													"unit": "px",
+													"size": 1.6,
+													"sizes": []
+												},
+												"typography_text_transform": "uppercase"
+											},
+											"elements": [],
+											"widgetType": "heading"
+										},
+										{
+											"id": "5d00045",
+											"elType": "widget",
+											"settings": {
+												"title": "Join Slimming Plus",
+												"header_size": "h2",
+												"align": "center",
+												"title_color": "#122B46",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "16",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 38,
+													"sizes": []
+												},
+												"typography_font_weight": "700",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.2,
+													"sizes": []
+												},
+												"typography_font_size_mobile": {
+													"unit": "px",
+													"size": 28,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "heading"
+										},
+										{
+											"id": "5d00046",
+											"elType": "widget",
+											"settings": {
+												"editor": "<p>Choose how you want to take part. You can always do both with the same account.</p>",
+												"text_color": "#4A5A6B",
+												"align": "center",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "48",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"typography_font_weight": "400",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												},
+												"typography_font_size_mobile": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "text-editor"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						},
+						{
+							"id": "5d00049",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 1000,
+									"sizes": []
+								},
+								"gap": "no"
+							},
+							"elements": [
+								{
+									"id": "5d0003c",
+									"elType": "column",
+									"settings": {
+										"_column_size": 50,
+										"_inline_size": 50,
+										"background_background": "classic",
+										"background_color": "#FFFFFF",
+										"padding": {
+											"unit": "px",
+											"top": "40",
+											"right": "36",
+											"bottom": "40",
+											"left": "36",
+											"isLinked": false
+										},
+										"padding_mobile": {
+											"unit": "px",
+											"top": "28",
+											"right": "22",
+											"bottom": "28",
+											"left": "22",
+											"isLinked": false
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "16",
+											"right": "16",
+											"bottom": "16",
+											"left": "16",
+											"isLinked": true
+										},
+										"margin": {
+											"unit": "px",
+											"top": "12",
+											"right": "12",
+											"bottom": "12",
+											"left": "12",
+											"isLinked": true
+										},
+										"margin_mobile": {
+											"unit": "px",
+											"top": "8",
+											"right": "0",
+											"bottom": "8",
+											"left": "0",
+											"isLinked": false
+										},
+										"box_shadow_box_shadow_type": "yes",
+										"box_shadow_box_shadow": {
+											"horizontal": 0,
+											"vertical": 10,
+											"blur": 30,
+											"spread": 0,
+											"color": "rgba(18,43,70,0.08)"
+										}
+									},
+									"elements": [
+										{
+											"id": "5d00036",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-users",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "Join the community",
+												"description_text": "For anyone who wants support with weight, fitness and wellbeing.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "left",
+												"primary_color": "#E6F1FA",
+												"secondary_color": "#0078C8",
+												"icon_size": {
+													"unit": "px",
+													"size": 26,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										},
+										{
+											"id": "5d0003a",
+											"elType": "widget",
+											"settings": {
+												"icon_list": [
+													{
+														"_id": "5d00037",
+														"text": "Share progress and get encouragement",
+														"selected_icon": {
+															"value": "fas fa-check",
+															"library": "fa-solid"
+														}
+													},
+													{
+														"_id": "5d00038",
+														"text": "Join groups and follow resources",
+														"selected_icon": {
+															"value": "fas fa-check",
+															"library": "fa-solid"
+														}
+													},
+													{
+														"_id": "5d00039",
+														"text": "Find trusted professionals near you",
+														"selected_icon": {
+															"value": "fas fa-check",
+															"library": "fa-solid"
+														}
+													}
+												],
+												"space_between": {
+													"unit": "px",
+													"size": 12,
+													"sizes": []
+												},
+												"icon_color": "#0078C8",
+												"icon_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"text_indent": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"text_color": "#4A5A6B",
+												"icon_align": "left",
+												"icon_typography_typography": "custom",
+												"icon_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"icon_typography_font_weight": "500",
+												"_margin": {
+													"unit": "px",
+													"top": "8",
+													"right": "0",
+													"bottom": "28",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-list"
+										},
+										{
+											"id": "5d0003b",
+											"elType": "widget",
+											"settings": {
+												"text": "Request to join",
+												"link": {
+													"url": "#spd-join-request",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "justify",
+												"size": "lg",
+												"border_radius": {
+													"unit": "px",
+													"top": "8",
+													"right": "8",
+													"bottom": "8",
+													"left": "8",
+													"isLinked": true
+												},
+												"text_padding": {
+													"unit": "px",
+													"top": "16",
+													"right": "30",
+													"bottom": "16",
+													"left": "30",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"typography_font_weight": "600",
+												"background_background": "classic",
+												"background_color": "#0078C8",
+												"button_text_color": "#FFFFFF",
+												"button_background_hover_background": "classic",
+												"button_background_hover_color": "#0B3A66",
+												"hover_color": "#FFFFFF"
+											},
+											"elements": [],
+											"widgetType": "button"
+										}
+									],
+									"isInner": true
+								},
+								{
+									"id": "5d00043",
+									"elType": "column",
+									"settings": {
+										"_column_size": 50,
+										"_inline_size": 50,
+										"background_background": "classic",
+										"background_color": "#FFFFFF",
+										"padding": {
+											"unit": "px",
+											"top": "40",
+											"right": "36",
+											"bottom": "40",
+											"left": "36",
+											"isLinked": false
+										},
+										"padding_mobile": {
+											"unit": "px",
+											"top": "28",
+											"right": "22",
+											"bottom": "28",
+											"left": "22",
+											"isLinked": false
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "16",
+											"right": "16",
+											"bottom": "16",
+											"left": "16",
+											"isLinked": true
+										},
+										"margin": {
+											"unit": "px",
+											"top": "12",
+											"right": "12",
+											"bottom": "12",
+											"left": "12",
+											"isLinked": true
+										},
+										"margin_mobile": {
+											"unit": "px",
+											"top": "8",
+											"right": "0",
+											"bottom": "8",
+											"left": "0",
+											"isLinked": false
+										},
+										"box_shadow_box_shadow_type": "yes",
+										"box_shadow_box_shadow": {
+											"horizontal": 0,
+											"vertical": 10,
+											"blur": 30,
+											"spread": 0,
+											"color": "rgba(18,43,70,0.08)"
+										},
+										"border_border": "solid",
+										"border_width": {
+											"unit": "px",
+											"top": "2",
+											"right": "2",
+											"bottom": "2",
+											"left": "2",
+											"isLinked": true
+										},
+										"border_color": "#0078C8"
+									},
+									"elements": [
+										{
+											"id": "5d0003d",
+											"elType": "widget",
+											"settings": {
+												"selected_icon": {
+													"value": "fas fa-briefcase",
+													"library": "fa-solid"
+												},
+												"view": "stacked",
+												"shape": "circle",
+												"title_text": "Join as a professional",
+												"description_text": "For nutritionists, trainers, coaches, therapists and other wellbeing experts.",
+												"title_size": "h3",
+												"position": "top",
+												"text_align": "left",
+												"primary_color": "#E6F1FA",
+												"secondary_color": "#0078C8",
+												"icon_size": {
+													"unit": "px",
+													"size": 26,
+													"sizes": []
+												},
+												"icon_padding": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"icon_space": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_bottom_space": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"title_color": "#122B46",
+												"description_color": "#4A5A6B",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 20,
+													"sizes": []
+												},
+												"title_typography_font_weight": "700",
+												"description_typography_typography": "custom",
+												"description_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"description_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-box"
+										},
+										{
+											"id": "5d00041",
+											"elType": "widget",
+											"settings": {
+												"icon_list": [
+													{
+														"_id": "5d0003e",
+														"text": "A free directory listing",
+														"selected_icon": {
+															"value": "fas fa-check",
+															"library": "fa-solid"
+														}
+													},
+													{
+														"_id": "5d0003f",
+														"text": "Claim your existing listing",
+														"selected_icon": {
+															"value": "fas fa-check",
+															"library": "fa-solid"
+														}
+													},
+													{
+														"_id": "5d00040",
+														"text": "Upgrade for photos, gallery, video and more visibility",
+														"selected_icon": {
+															"value": "fas fa-check",
+															"library": "fa-solid"
+														}
+													}
+												],
+												"space_between": {
+													"unit": "px",
+													"size": 12,
+													"sizes": []
+												},
+												"icon_color": "#0078C8",
+												"icon_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"text_indent": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"text_color": "#4A5A6B",
+												"icon_align": "left",
+												"icon_typography_typography": "custom",
+												"icon_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"icon_typography_font_weight": "500",
+												"_margin": {
+													"unit": "px",
+													"top": "8",
+													"right": "0",
+													"bottom": "28",
+													"left": "0",
+													"isLinked": false
+												}
+											},
+											"elements": [],
+											"widgetType": "icon-list"
+										},
+										{
+											"id": "5d00042",
+											"elType": "widget",
+											"settings": {
+												"text": "Join as a professional",
+												"link": {
+													"url": "/join-as-professional/",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "justify",
+												"size": "lg",
+												"border_radius": {
+													"unit": "px",
+													"top": "8",
+													"right": "8",
+													"bottom": "8",
+													"left": "8",
+													"isLinked": true
+												},
+												"text_padding": {
+													"unit": "px",
+													"top": "16",
+													"right": "30",
+													"bottom": "16",
+													"left": "30",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"typography_font_weight": "600",
+												"background_background": "classic",
+												"background_color": "rgba(255,255,255,0)",
+												"button_text_color": "#0078C8",
+												"border_border": "solid",
+												"border_width": {
+													"unit": "px",
+													"top": "2",
+													"right": "2",
+													"bottom": "2",
+													"left": "2",
+													"isLinked": true
+												},
+												"border_color": "#0078C8",
+												"button_background_hover_background": "classic",
+												"button_background_hover_color": "#0078C8",
+												"hover_color": "#FFFFFF",
+												"button_hover_border_color": "#0078C8"
+											},
+											"elements": [],
+											"widgetType": "button"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						}
+					],
+					"isInner": false
+				}
+			],
+			"isInner": false
+		},
+		{
+			"id": "5d00051",
+			"elType": "section",
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"gap": "extended",
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "20",
+					"bottom": "96",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "15",
+					"bottom": "56",
+					"left": "15",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#FFFFFF"
+			},
+			"elements": [
+				{
+					"id": "5d00050",
+					"elType": "column",
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": 100
+					},
+					"elements": [
+						{
+							"id": "5d0004c",
 							"elType": "widget",
-							"widgetType": "heading",
-							"isInner": false,
+							"settings": {
+								"title": "Browse",
+								"header_size": "p",
+								"align": "center",
+								"title_color": "#0078C8",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 13,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.4,
+									"sizes": []
+								},
+								"typography_letter_spacing": {
+									"unit": "px",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_text_transform": "uppercase"
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d0004d",
+							"elType": "widget",
 							"settings": {
 								"title": "Browse by category",
 								"header_size": "h2",
 								"align": "center",
+								"title_color": "#122B46",
 								"_margin": {
 									"unit": "px",
 									"top": "0",
 									"right": "0",
-									"bottom": "10",
+									"bottom": "16",
 									"left": "0",
 									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 38,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 28,
+									"sizes": []
 								}
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "heading"
 						},
 						{
-							"id": "6a1b000c",
+							"id": "5d0004e",
 							"elType": "widget",
-							"widgetType": "text-editor",
-							"isInner": false,
 							"settings": {
 								"editor": "<p>Choose an area to see the professionals who work in it.</p>",
+								"text_color": "#4A5A6B",
 								"align": "center",
 								"_margin": {
 									"unit": "px",
 									"top": "0",
 									"right": "0",
-									"bottom": "30",
+									"bottom": "48",
 									"left": "0",
 									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 18,
+									"sizes": []
+								},
+								"typography_font_weight": "400",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
 								}
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "text-editor"
 						},
 						{
-							"id": "6a1b000d",
+							"id": "5d0004f",
 							"elType": "widget",
-							"widgetType": "rtcl-listing-cat-box",
-							"isInner": false,
 							"settings": {
 								"rtcl_cats_style": "style-1",
 								"rtcl_columns": "4",
@@ -314,96 +2887,167 @@
 								"display_text_after_count_singular": "professional",
 								"rtcl_description": ""
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "rtcl-listing-cat-box"
 						}
-					]
+					],
+					"isInner": false
 				}
-			]
+			],
+			"isInner": false
 		},
 		{
-			"id": "6a1b0016",
+			"id": "5d00058",
 			"elType": "section",
-			"isInner": false,
 			"settings": {
 				"content_width": {
 					"unit": "px",
 					"size": 1200,
 					"sizes": []
 				},
+				"gap": "extended",
 				"padding": {
 					"unit": "px",
-					"top": "70",
+					"top": "96",
 					"right": "20",
-					"bottom": "70",
+					"bottom": "96",
 					"left": "20",
 					"isLinked": false
 				},
 				"padding_mobile": {
 					"unit": "px",
-					"top": "40",
+					"top": "56",
 					"right": "15",
-					"bottom": "40",
+					"bottom": "56",
 					"left": "15",
 					"isLinked": false
 				},
 				"background_background": "classic",
-				"background_color": "#F4F8FC",
-				"css_classes": "spd-landing-featured"
+				"background_color": "#F4F8FC"
 			},
 			"elements": [
 				{
-					"id": "6a1b0015",
+					"id": "5d00057",
 					"elType": "column",
-					"isInner": false,
 					"settings": {
 						"_column_size": 100,
-						"_inline_size": null
+						"_inline_size": 100
 					},
 					"elements": [
 						{
-							"id": "6a1b0010",
+							"id": "5d00052",
 							"elType": "widget",
-							"widgetType": "heading",
-							"isInner": false,
+							"settings": {
+								"title": "Featured",
+								"header_size": "p",
+								"align": "center",
+								"title_color": "#0078C8",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 13,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.4,
+									"sizes": []
+								},
+								"typography_letter_spacing": {
+									"unit": "px",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_text_transform": "uppercase"
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d00053",
+							"elType": "widget",
 							"settings": {
 								"title": "Featured professionals",
 								"header_size": "h2",
 								"align": "center",
+								"title_color": "#122B46",
 								"_margin": {
 									"unit": "px",
 									"top": "0",
 									"right": "0",
-									"bottom": "10",
+									"bottom": "16",
 									"left": "0",
 									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 38,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 28,
+									"sizes": []
 								}
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "heading"
 						},
 						{
-							"id": "6a1b0011",
+							"id": "5d00054",
 							"elType": "widget",
-							"widgetType": "text-editor",
-							"isInner": false,
 							"settings": {
 								"editor": "<p>Trusted health, fitness and wellbeing professionals across the UK.</p>",
+								"text_color": "#4A5A6B",
 								"align": "center",
 								"_margin": {
 									"unit": "px",
 									"top": "0",
 									"right": "0",
-									"bottom": "30",
+									"bottom": "48",
 									"left": "0",
 									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 18,
+									"sizes": []
+								},
+								"typography_font_weight": "400",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
 								}
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "text-editor"
 						},
 						{
-							"id": "6a1b0012",
+							"id": "5d00055",
 							"elType": "widget",
-							"widgetType": "rtcl-listing-items",
-							"isInner": false,
 							"settings": {
 								"rtcl_listings_view": "grid",
 								"rtcl_listings_grid_style": "style-1",
@@ -434,13 +3078,12 @@
 								"rtcl_details_btn_label": "View profile",
 								"rtcl_no_listing_text": "Featured professionals will appear here soon."
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "rtcl-listing-items"
 						},
 						{
-							"id": "6a1b0013",
+							"id": "5d00056",
 							"elType": "widget",
-							"widgetType": "button",
-							"isInner": false,
 							"settings": {
 								"text": "See all professionals",
 								"link": {
@@ -450,345 +3093,231 @@
 									"custom_attributes": ""
 								},
 								"align": "center",
-								"align_mobile": "justify",
+								"size": "md",
 								"border_radius": {
 									"unit": "px",
-									"top": "6",
-									"right": "6",
-									"bottom": "6",
-									"left": "6",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
 									"isLinked": true
 								},
-								"background_color": "#0078C8",
-								"button_text_color": "#FFFFFF",
+								"text_padding": {
+									"unit": "px",
+									"top": "16",
+									"right": "30",
+									"bottom": "16",
+									"left": "30",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"typography_font_weight": "600",
+								"background_background": "classic",
+								"background_color": "rgba(255,255,255,0)",
+								"button_text_color": "#0078C8",
+								"border_border": "solid",
+								"border_width": {
+									"unit": "px",
+									"top": "2",
+									"right": "2",
+									"bottom": "2",
+									"left": "2",
+									"isLinked": true
+								},
+								"border_color": "#0078C8",
+								"button_background_hover_background": "classic",
+								"button_background_hover_color": "#0078C8",
+								"hover_color": "#FFFFFF",
+								"button_hover_border_color": "#0078C8",
 								"_margin": {
 									"unit": "px",
-									"top": "30",
+									"top": "36",
 									"right": "0",
 									"bottom": "0",
 									"left": "0",
 									"isLinked": false
 								}
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "button"
 						}
-					]
+					],
+					"isInner": false
 				}
-			]
+			],
+			"isInner": false
 		},
 		{
-			"id": "6a1b001f",
+			"id": "5d0005f",
 			"elType": "section",
-			"isInner": false,
 			"settings": {
 				"content_width": {
 					"unit": "px",
 					"size": 1200,
 					"sizes": []
 				},
-				"padding": {
-					"unit": "px",
-					"top": "70",
-					"right": "20",
-					"bottom": "70",
-					"left": "20",
-					"isLinked": false
-				},
-				"padding_mobile": {
-					"unit": "px",
-					"top": "40",
-					"right": "15",
-					"bottom": "40",
-					"left": "15",
-					"isLinked": false
-				},
-				"css_classes": "spd-landing-audiences"
-			},
-			"elements": [
-				{
-					"id": "6a1b001a",
-					"elType": "column",
-					"isInner": false,
-					"settings": {
-						"_column_size": 50,
-						"_inline_size": null,
-						"padding": {
-							"unit": "px",
-							"top": "10",
-							"right": "30",
-							"bottom": "10",
-							"left": "0",
-							"isLinked": false
-						},
-						"padding_mobile": {
-							"unit": "px",
-							"top": "0",
-							"right": "0",
-							"bottom": "40",
-							"left": "0",
-							"isLinked": false
-						}
-					},
-					"elements": [
-						{
-							"id": "6a1b0017",
-							"elType": "widget",
-							"widgetType": "heading",
-							"isInner": false,
-							"settings": {
-								"title": "Are you a professional?",
-								"header_size": "h2",
-								"align": "left",
-								"_margin": {
-									"unit": "px",
-									"top": "0",
-									"right": "0",
-									"bottom": "10",
-									"left": "0",
-									"isLinked": false
-								}
-							},
-							"elements": []
-						},
-						{
-							"id": "6a1b0018",
-							"elType": "widget",
-							"widgetType": "text-editor",
-							"isInner": false,
-							"settings": {
-								"editor": "<p>List your practice in the Slimming Plus directory for free. If your business is already listed, claim it and keep your details up to date. Upgrade any time to show your credentials, gallery and services.</p>",
-								"align": "left",
-								"_margin": {
-									"unit": "px",
-									"top": "0",
-									"right": "0",
-									"bottom": "20",
-									"left": "0",
-									"isLinked": false
-								}
-							},
-							"elements": []
-						},
-						{
-							"id": "6a1b0019",
-							"elType": "widget",
-							"widgetType": "button",
-							"isInner": false,
-							"settings": {
-								"text": "Join as a professional",
-								"link": {
-									"url": "/join-as-professional/",
-									"is_external": "",
-									"nofollow": "",
-									"custom_attributes": ""
-								},
-								"align": "left",
-								"align_mobile": "justify",
-								"border_radius": {
-									"unit": "px",
-									"top": "6",
-									"right": "6",
-									"bottom": "6",
-									"left": "6",
-									"isLinked": true
-								},
-								"background_color": "#0078C8",
-								"button_text_color": "#FFFFFF"
-							},
-							"elements": []
-						}
-					]
-				},
-				{
-					"id": "6a1b001e",
-					"elType": "column",
-					"isInner": false,
-					"settings": {
-						"_column_size": 50,
-						"_inline_size": null,
-						"padding": {
-							"unit": "px",
-							"top": "10",
-							"right": "0",
-							"bottom": "10",
-							"left": "30",
-							"isLinked": false
-						},
-						"padding_mobile": {
-							"unit": "px",
-							"top": "0",
-							"right": "0",
-							"bottom": "0",
-							"left": "0",
-							"isLinked": false
-						}
-					},
-					"elements": [
-						{
-							"id": "6a1b001b",
-							"elType": "widget",
-							"widgetType": "heading",
-							"isInner": false,
-							"settings": {
-								"title": "Already a member?",
-								"header_size": "h2",
-								"align": "left",
-								"_margin": {
-									"unit": "px",
-									"top": "0",
-									"right": "0",
-									"bottom": "10",
-									"left": "0",
-									"isLinked": false
-								}
-							},
-							"elements": []
-						},
-						{
-							"id": "6a1b001c",
-							"elType": "widget",
-							"widgetType": "text-editor",
-							"isInner": false,
-							"settings": {
-								"editor": "<p>Log in to your Slimming Plus community: your news feed, groups, courses and your directory account all use the same login.</p>",
-								"align": "left",
-								"_margin": {
-									"unit": "px",
-									"top": "0",
-									"right": "0",
-									"bottom": "20",
-									"left": "0",
-									"isLinked": false
-								}
-							},
-							"elements": []
-						},
-						{
-							"id": "6a1b001d",
-							"elType": "widget",
-							"widgetType": "button",
-							"isInner": false,
-							"settings": {
-								"text": "Log in",
-								"link": {
-									"url": "/login/",
-									"is_external": "",
-									"nofollow": "",
-									"custom_attributes": ""
-								},
-								"align": "left",
-								"align_mobile": "justify",
-								"border_radius": {
-									"unit": "px",
-									"top": "6",
-									"right": "6",
-									"bottom": "6",
-									"left": "6",
-									"isLinked": true
-								},
-								"background_color": "#FFFFFF",
-								"button_text_color": "#0078C8",
-								"border_border": "solid",
-								"border_width": {
-									"unit": "px",
-									"top": "1",
-									"right": "1",
-									"bottom": "1",
-									"left": "1",
-									"isLinked": true
-								},
-								"border_color": "#0078C8"
-							},
-							"elements": []
-						}
-					]
-				}
-			]
-		},
-		{
-			"id": "6a1b0024",
-			"elType": "section",
-			"isInner": false,
-			"settings": {
-				"content_width": {
-					"unit": "px",
-					"size": 1200,
-					"sizes": []
-				},
-				"padding": {
-					"unit": "px",
-					"top": "70",
-					"right": "20",
-					"bottom": "70",
-					"left": "20",
-					"isLinked": false
-				},
-				"padding_mobile": {
-					"unit": "px",
-					"top": "40",
-					"right": "15",
-					"bottom": "40",
-					"left": "15",
-					"isLinked": false
-				},
+				"gap": "extended",
 				"background_background": "classic",
-				"background_color": "#F4F8FC",
-				"css_classes": "spd-landing-partnerships"
+				"background_color": "#122B46",
+				"padding": {
+					"unit": "px",
+					"top": "72",
+					"right": "20",
+					"bottom": "72",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "48",
+					"right": "15",
+					"bottom": "48",
+					"left": "15",
+					"isLinked": false
+				},
+				"structure": "20"
 			},
 			"elements": [
 				{
-					"id": "6a1b0023",
+					"id": "5d0005c",
 					"elType": "column",
-					"isInner": false,
 					"settings": {
-						"_column_size": 100,
-						"_inline_size": null
+						"_column_size": 66,
+						"_inline_size": 66,
+						"content_position": "center"
 					},
 					"elements": [
 						{
-							"id": "6a1b0020",
+							"id": "5d00059",
 							"elType": "widget",
-							"widgetType": "heading",
-							"isInner": false,
 							"settings": {
 								"title": "National partnerships",
-								"header_size": "h2",
-								"align": "center",
+								"header_size": "p",
+								"align": "left",
+								"title_color": "#9FD3FF",
 								"_margin": {
 									"unit": "px",
 									"top": "0",
 									"right": "0",
-									"bottom": "10",
+									"bottom": "12",
 									"left": "0",
 									"isLinked": false
-								}
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 13,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.4,
+									"sizes": []
+								},
+								"typography_letter_spacing": {
+									"unit": "px",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_text_transform": "uppercase"
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "heading"
 						},
 						{
-							"id": "6a1b0021",
+							"id": "5d0005a",
 							"elType": "widget",
-							"widgetType": "text-editor",
-							"isInner": false,
 							"settings": {
-								"editor": "<p>Organisations can sponsor a directory category and reach people across the UK who are looking for health and wellbeing support.</p>",
-								"align": "center",
+								"title": "Reach people across the UK",
+								"header_size": "h2",
+								"align": "left",
+								"title_color": "#FFFFFF",
 								"_margin": {
 									"unit": "px",
 									"top": "0",
 									"right": "0",
-									"bottom": "30",
+									"bottom": "12",
 									"left": "0",
 									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 32,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 26,
+									"sizes": []
 								}
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "heading"
 						},
 						{
-							"id": "6a1b0022",
+							"id": "5d0005b",
 							"elType": "widget",
-							"widgetType": "button",
-							"isInner": false,
+							"settings": {
+								"editor": "<p>National organisations can sponsor a directory category and show their brand to everyone looking for help in that area.</p>",
+								"text_color": "rgba(255,255,255,0.85)",
+								"align": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 17,
+									"sizes": []
+								},
+								"typography_font_weight": "400",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "text-editor"
+						}
+					],
+					"isInner": false
+				},
+				{
+					"id": "5d0005e",
+					"elType": "column",
+					"settings": {
+						"_column_size": 34,
+						"_inline_size": 34,
+						"content_position": "center"
+					},
+					"elements": [
+						{
+							"id": "5d0005d",
+							"elType": "widget",
 							"settings": {
 								"text": "About partnerships",
 								"link": {
@@ -797,34 +3326,1064 @@
 									"nofollow": "",
 									"custom_attributes": ""
 								},
-								"align": "center",
-								"align_mobile": "justify",
+								"align": "right",
+								"size": "lg",
 								"border_radius": {
 									"unit": "px",
-									"top": "6",
-									"right": "6",
-									"bottom": "6",
-									"left": "6",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
 									"isLinked": true
 								},
+								"text_padding": {
+									"unit": "px",
+									"top": "16",
+									"right": "30",
+									"bottom": "16",
+									"left": "30",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"typography_font_weight": "600",
+								"background_background": "classic",
 								"background_color": "#FFFFFF",
 								"button_text_color": "#0078C8",
-								"border_border": "solid",
-								"border_width": {
+								"button_background_hover_background": "classic",
+								"button_background_hover_color": "#F4F8FC",
+								"hover_color": "#0B3A66",
+								"align_mobile": "justify",
+								"_margin_mobile": {
 									"unit": "px",
-									"top": "1",
-									"right": "1",
-									"bottom": "1",
-									"left": "1",
+									"top": "24",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": [],
+							"widgetType": "button"
+						}
+					],
+					"isInner": false
+				}
+			],
+			"isInner": false
+		},
+		{
+			"id": "5d0006f",
+			"elType": "section",
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"gap": "extended",
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "20",
+					"bottom": "96",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "15",
+					"bottom": "56",
+					"left": "15",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#FFFFFF"
+			},
+			"elements": [
+				{
+					"id": "5d0006e",
+					"elType": "column",
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": 100
+					},
+					"elements": [
+						{
+							"id": "5d00064",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 760,
+									"sizes": []
+								},
+								"gap": "extended",
+								"margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "5d00063",
+									"elType": "column",
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": 100
+									},
+									"elements": [
+										{
+											"id": "5d00060",
+											"elType": "widget",
+											"settings": {
+												"title": "Questions",
+												"header_size": "p",
+												"align": "center",
+												"title_color": "#0078C8",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "12",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 13,
+													"sizes": []
+												},
+												"typography_font_weight": "700",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.4,
+													"sizes": []
+												},
+												"typography_letter_spacing": {
+													"unit": "px",
+													"size": 1.6,
+													"sizes": []
+												},
+												"typography_text_transform": "uppercase"
+											},
+											"elements": [],
+											"widgetType": "heading"
+										},
+										{
+											"id": "5d00061",
+											"elType": "widget",
+											"settings": {
+												"title": "Frequently asked questions",
+												"header_size": "h2",
+												"align": "center",
+												"title_color": "#122B46",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "16",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 38,
+													"sizes": []
+												},
+												"typography_font_weight": "700",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.2,
+													"sizes": []
+												},
+												"typography_font_size_mobile": {
+													"unit": "px",
+													"size": 28,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "heading"
+										},
+										{
+											"id": "5d00062",
+											"elType": "widget",
+											"settings": {
+												"editor": "<p>Everything you need to know before you join.</p>",
+												"text_color": "#4A5A6B",
+												"align": "center",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "48",
+													"left": "0",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"typography_font_weight": "400",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												},
+												"typography_font_size_mobile": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "text-editor"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						},
+						{
+							"id": "5d0006d",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 860,
+									"sizes": []
+								},
+								"gap": "extended"
+							},
+							"elements": [
+								{
+									"id": "5d0006c",
+									"elType": "column",
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": 100
+									},
+									"elements": [
+										{
+											"id": "5d0006b",
+											"elType": "widget",
+											"settings": {
+												"tabs": [
+													{
+														"_id": "5d00065",
+														"tab_title": "Is it free to join?",
+														"tab_content": "<p>Yes. Joining the community is free, and professionals get a free directory listing. Professionals can choose a paid upgrade for more features and visibility.</p>"
+													},
+													{
+														"_id": "5d00066",
+														"tab_title": "How do I log in?",
+														"tab_content": "<p>Use the member login at the top of this page with your email or username and password. If you forgot your password, choose \"Lost your password?\" under the login form.</p>"
+													},
+													{
+														"_id": "5d00067",
+														"tab_title": "How are professionals checked?",
+														"tab_content": "<p>Professionals add their qualifications, memberships and registration numbers. Our team checks them by hand, and checked profiles show a Verified badge.</p>"
+													},
+													{
+														"_id": "5d00068",
+														"tab_title": "I am a professional. How do I get listed?",
+														"tab_content": "<p>Choose \"Join as a professional\". If we already list you, search for your name and claim your listing; otherwise create a new one.</p>"
+													},
+													{
+														"_id": "5d00069",
+														"tab_title": "Can I see professionals who work online?",
+														"tab_content": "<p>Yes. Many professionals work nationwide or online, and they appear in every location search.</p>"
+													},
+													{
+														"_id": "5d0006a",
+														"tab_title": "Who can see my community posts?",
+														"tab_content": "<p>The community is private. Only signed-in members can see the news feed, groups and member profiles. The professional directory is public, so people can find professionals.</p>"
+													}
+												],
+												"faq_schema": "yes",
+												"title_html_tag": "h3",
+												"border_color": "#E3E8EE",
+												"border_width": {
+													"unit": "px",
+													"size": 1,
+													"sizes": []
+												},
+												"title_background": "#FFFFFF",
+												"title_color": "#122B46",
+												"tab_active_color": "#0078C8",
+												"title_padding": {
+													"unit": "px",
+													"top": "20",
+													"right": "24",
+													"bottom": "20",
+													"left": "24",
+													"isLinked": false
+												},
+												"content_padding": {
+													"unit": "px",
+													"top": "4",
+													"right": "24",
+													"bottom": "22",
+													"left": "24",
+													"isLinked": false
+												},
+												"content_color": "#4A5A6B",
+												"icon_color": "#0078C8",
+												"icon_active_color": "#0078C8",
+												"selected_icon": {
+													"value": "fas fa-plus",
+													"library": "fa-solid"
+												},
+												"selected_active_icon": {
+													"value": "fas fa-minus",
+													"library": "fa-solid"
+												},
+												"icon_align": "right",
+												"title_typography_typography": "custom",
+												"title_typography_font_size": {
+													"unit": "px",
+													"size": 17,
+													"sizes": []
+												},
+												"title_typography_font_weight": "600",
+												"content_typography_typography": "custom",
+												"content_typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"content_typography_line_height": {
+													"unit": "em",
+													"size": 1.6,
+													"sizes": []
+												}
+											},
+											"elements": [],
+											"widgetType": "accordion"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						}
+					],
+					"isInner": false
+				}
+			],
+			"isInner": false
+		},
+		{
+			"id": "5d0007a",
+			"elType": "section",
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"gap": "extended",
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "20",
+					"bottom": "96",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "15",
+					"bottom": "56",
+					"left": "15",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#F4F8FC",
+				"_element_id": "spd-join-request",
+				"structure": "20"
+			},
+			"elements": [
+				{
+					"id": "5d00078",
+					"elType": "column",
+					"settings": {
+						"_column_size": 45,
+						"_inline_size": 45,
+						"content_position": "center",
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "40",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": false
+						},
+						"padding_mobile": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "24",
+							"left": "0",
+							"isLinked": false
+						}
+					},
+					"elements": [
+						{
+							"id": "5d00071",
+							"elType": "widget",
+							"settings": {
+								"title": "Join the community",
+								"header_size": "p",
+								"align": "left",
+								"title_color": "#0078C8",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "12",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 13,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.4,
+									"sizes": []
+								},
+								"typography_letter_spacing": {
+									"unit": "px",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_text_transform": "uppercase"
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d00072",
+							"elType": "widget",
+							"settings": {
+								"title": "Request to join",
+								"header_size": "h2",
+								"align": "left",
+								"title_color": "#122B46",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "16",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 36,
+									"sizes": []
+								},
+								"typography_font_weight": "700",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 28,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d00073",
+							"elType": "widget",
+							"settings": {
+								"editor": "<p>Our community is private, so new members join by invitation. Send us your details and we will e-mail you a link to create your account.</p>",
+								"text_color": "#4A5A6B",
+								"align": "left",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "24",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 17,
+									"sizes": []
+								},
+								"typography_font_weight": "400",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "text-editor"
+						},
+						{
+							"id": "5d00077",
+							"elType": "widget",
+							"settings": {
+								"icon_list": [
+									{
+										"_id": "5d00074",
+										"text": "We reply within two working days",
+										"selected_icon": {
+											"value": "fas fa-envelope-open-text",
+											"library": "fa-solid"
+										}
+									},
+									{
+										"_id": "5d00075",
+										"text": "We use your details only for your request",
+										"selected_icon": {
+											"value": "fas fa-lock",
+											"library": "fa-solid"
+										}
+									},
+									{
+										"_id": "5d00076",
+										"text": "Professionals can join straight away",
+										"selected_icon": {
+											"value": "fas fa-briefcase",
+											"library": "fa-solid"
+										}
+									}
+								],
+								"space_between": {
+									"unit": "px",
+									"size": 12,
+									"sizes": []
+								},
+								"icon_color": "#0078C8",
+								"icon_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"text_indent": {
+									"unit": "px",
+									"size": 10,
+									"sizes": []
+								},
+								"text_color": "#4A5A6B",
+								"icon_align": "left",
+								"icon_typography_typography": "custom",
+								"icon_typography_font_size": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								},
+								"icon_typography_font_weight": "500"
+							},
+							"elements": [],
+							"widgetType": "icon-list"
+						}
+					],
+					"isInner": false
+				},
+				{
+					"id": "5d00079",
+					"elType": "column",
+					"settings": {
+						"_column_size": 55,
+						"_inline_size": 55,
+						"background_background": "classic",
+						"background_color": "#FFFFFF",
+						"padding": {
+							"unit": "px",
+							"top": "36",
+							"right": "32",
+							"bottom": "36",
+							"left": "32",
+							"isLinked": false
+						},
+						"padding_mobile": {
+							"unit": "px",
+							"top": "28",
+							"right": "22",
+							"bottom": "28",
+							"left": "22",
+							"isLinked": false
+						},
+						"border_radius": {
+							"unit": "px",
+							"top": "16",
+							"right": "16",
+							"bottom": "16",
+							"left": "16",
+							"isLinked": true
+						},
+						"margin": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"margin_mobile": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"box_shadow_box_shadow_type": "yes",
+						"box_shadow_box_shadow": {
+							"horizontal": 0,
+							"vertical": 10,
+							"blur": 30,
+							"spread": 0,
+							"color": "rgba(18,43,70,0.08)"
+						}
+					},
+					"elements": [
+						{
+							"id": "5d00070",
+							"elType": "widget",
+							"settings": {
+								"form_name": "Request to join",
+								"form_id": "spd-join-request",
+								"form_fields": [
+									{
+										"_id": "5r000001",
+										"custom_id": "name",
+										"field_type": "text",
+										"field_label": "Your name",
+										"placeholder": "",
+										"required": "true",
+										"width": "50"
+									},
+									{
+										"_id": "5r000002",
+										"custom_id": "email",
+										"field_type": "email",
+										"field_label": "Email",
+										"placeholder": "",
+										"required": "true",
+										"width": "50"
+									},
+									{
+										"_id": "5r000003",
+										"custom_id": "message",
+										"field_type": "textarea",
+										"field_label": "Tell us a little about your goals (optional)",
+										"placeholder": "",
+										"required": "",
+										"width": "100",
+										"rows": 4
+									},
+									{
+										"_id": "5r000004",
+										"custom_id": "consent",
+										"field_type": "acceptance",
+										"field_label": "",
+										"acceptance_text": "I agree that Slimming Plus may use my details to reply to this request.",
+										"required": "true",
+										"width": "100"
+									},
+									{
+										"_id": "5r000005",
+										"custom_id": "spd_hp",
+										"field_type": "honeypot",
+										"field_label": "",
+										"width": "100"
+									}
+								],
+								"show_labels": "yes",
+								"mark_required": "yes",
+								"button_text": "Send my request",
+								"button_width": "100",
+								"button_size": "md",
+								"submit_actions": [
+									"email",
+									"save-to-database"
+								],
+								"email_subject": "New request to join – Slimming Plus",
+								"email_content": "[all-fields]",
+								"email_from_name": "Slimming Plus",
+								"email_reply_to": "email",
+								"email_content_type": "html",
+								"custom_messages": "yes",
+								"success_message": "Thank you. We have your request and will e-mail you within two working days.",
+								"error_message": "Sorry, your request could not be sent. Please try again.",
+								"required_field_message": "This field is required.",
+								"invalid_message": "Please check the highlighted fields.",
+								"button_background_color": "#0078C8",
+								"button_background_hover_color": "#0B3A66",
+								"button_text_color": "#FFFFFF",
+								"button_border_radius": {
+									"unit": "px",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
 									"isLinked": true
 								},
-								"border_color": "#0078C8"
+								"field_border_radius": {
+									"unit": "px",
+									"top": "8",
+									"right": "8",
+									"bottom": "8",
+									"left": "8",
+									"isLinked": true
+								},
+								"label_color": "#122B46",
+								"row_gap": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								}
 							},
-							"elements": []
+							"elements": [],
+							"widgetType": "form"
 						}
-					]
+					],
+					"isInner": false
 				}
-			]
+			],
+			"isInner": false
+		},
+		{
+			"id": "5d00082",
+			"elType": "section",
+			"settings": {
+				"content_width": {
+					"unit": "px",
+					"size": 1200,
+					"sizes": []
+				},
+				"gap": "extended",
+				"background_background": "gradient",
+				"background_color": "#0B3A66",
+				"background_color_b": "#0078C8",
+				"background_gradient_angle": {
+					"unit": "deg",
+					"size": 135,
+					"sizes": []
+				},
+				"background_gradient_type": "linear",
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "20",
+					"bottom": "96",
+					"left": "20",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "15",
+					"bottom": "56",
+					"left": "15",
+					"isLinked": false
+				}
+			},
+			"elements": [
+				{
+					"id": "5d00081",
+					"elType": "column",
+					"settings": {
+						"_column_size": 100,
+						"_inline_size": 100
+					},
+					"elements": [
+						{
+							"id": "5d0007b",
+							"elType": "widget",
+							"settings": {
+								"title": "Ready to start your journey?",
+								"header_size": "h2",
+								"align": "center",
+								"title_color": "#FFFFFF",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "14",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 40,
+									"sizes": []
+								},
+								"typography_font_weight": "800",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 28,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "heading"
+						},
+						{
+							"id": "5d0007c",
+							"elType": "widget",
+							"settings": {
+								"editor": "<p>Join Slimming Plus today, or log in if you are already a member.</p>",
+								"text_color": "rgba(255,255,255,0.88)",
+								"align": "center",
+								"_margin": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "32",
+									"left": "0",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 18,
+									"sizes": []
+								},
+								"typography_font_weight": "400",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.6,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 16,
+									"sizes": []
+								}
+							},
+							"elements": [],
+							"widgetType": "text-editor"
+						},
+						{
+							"id": "5d00080",
+							"elType": "section",
+							"settings": {
+								"content_width": {
+									"unit": "px",
+									"size": 600,
+									"sizes": []
+								},
+								"gap": "extended"
+							},
+							"elements": [
+								{
+									"id": "5d0007f",
+									"elType": "column",
+									"settings": {
+										"_column_size": 100,
+										"_inline_size": 100,
+										"css_classes": "spd-landing-cta-buttons",
+										"align": "center"
+									},
+									"elements": [
+										{
+											"id": "5d0007d",
+											"elType": "widget",
+											"settings": {
+												"text": "JOIN NOW",
+												"link": {
+													"url": "#spd-join",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "center",
+												"size": "lg",
+												"border_radius": {
+													"unit": "px",
+													"top": "8",
+													"right": "8",
+													"bottom": "8",
+													"left": "8",
+													"isLinked": true
+												},
+												"text_padding": {
+													"unit": "px",
+													"top": "16",
+													"right": "30",
+													"bottom": "16",
+													"left": "30",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"typography_font_weight": "600",
+												"background_background": "classic",
+												"background_color": "#FFFFFF",
+												"button_text_color": "#0078C8",
+												"button_background_hover_background": "classic",
+												"button_background_hover_color": "#F4F8FC",
+												"hover_color": "#0B3A66",
+												"selected_icon": {
+													"value": "fas fa-arrow-right",
+													"library": "fa-solid"
+												},
+												"icon_align": "row-reverse",
+												"icon_indent": {
+													"unit": "px",
+													"size": 10,
+													"sizes": []
+												},
+												"_element_width": "auto",
+												"_element_width_mobile": "inherit",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "6",
+													"bottom": "12",
+													"left": "6",
+													"isLinked": false
+												},
+												"_margin_mobile": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "12",
+													"left": "0",
+													"isLinked": false
+												},
+												"align_mobile": "justify"
+											},
+											"elements": [],
+											"widgetType": "button"
+										},
+										{
+											"id": "5d0007e",
+											"elType": "widget",
+											"settings": {
+												"text": "Log in",
+												"link": {
+													"url": "#spd-login",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"align": "center",
+												"size": "lg",
+												"border_radius": {
+													"unit": "px",
+													"top": "8",
+													"right": "8",
+													"bottom": "8",
+													"left": "8",
+													"isLinked": true
+												},
+												"text_padding": {
+													"unit": "px",
+													"top": "16",
+													"right": "30",
+													"bottom": "16",
+													"left": "30",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 16,
+													"sizes": []
+												},
+												"typography_font_weight": "600",
+												"background_background": "classic",
+												"background_color": "rgba(255,255,255,0)",
+												"button_text_color": "#FFFFFF",
+												"border_border": "solid",
+												"border_width": {
+													"unit": "px",
+													"top": "2",
+													"right": "2",
+													"bottom": "2",
+													"left": "2",
+													"isLinked": true
+												},
+												"border_color": "rgba(255,255,255,0.7)",
+												"button_background_hover_background": "classic",
+												"button_background_hover_color": "rgba(255,255,255,0.12)",
+												"hover_color": "#FFFFFF",
+												"button_hover_border_color": "#FFFFFF",
+												"_element_width": "auto",
+												"_element_width_mobile": "inherit",
+												"_margin": {
+													"unit": "px",
+													"top": "0",
+													"right": "6",
+													"bottom": "12",
+													"left": "6",
+													"isLinked": false
+												},
+												"_margin_mobile": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "12",
+													"left": "0",
+													"isLinked": false
+												},
+												"align_mobile": "justify"
+											},
+											"elements": [],
+											"widgetType": "button"
+										}
+									],
+									"isInner": true
+								}
+							],
+							"isInner": true
+						}
+					],
+					"isInner": false
+				}
+			],
+			"isInner": false
 		}
 	]
 }

@@ -497,6 +497,8 @@ final class FormsStep extends Step {
 	 * Add the plan-gating marks from the data file to a form that already exists: "Paid membership only"
 	 * (CL Store) and the free image limit. Each mark is applied once per field and remembered, so an admin
 	 * who changes it later in the form builder keeps the change. Fields are found by their stable uuid.
+	 * Fields marked add_to_existing that the form lacks are added once, at the end of their section
+	 * (found by its stable uuid); one an admin removes later is not added again.
 	 *
 	 * @param object $form     Existing CL form model.
 	 * @param string $slug     Form slug.
@@ -516,8 +518,9 @@ final class FormsStep extends Step {
 		$done    = is_array( $done ) ? array_map( 'strval', $done ) : [];
 		$changed = false;
 		$new     = [];
+		$form_sections = is_array( $form->sections ) ? $form->sections : [];
 
-		foreach ( $sections as $section ) {
+		foreach ( $sections as $section_index => $section ) {
 			foreach ( ( is_array( $section ) && isset( $section['fields'] ) ? (array) $section['fields'] : [] ) as $def ) {
 				if ( ! is_array( $def ) || empty( $def['element'] ) ) {
 					continue;
@@ -526,8 +529,15 @@ final class FormsStep extends Step {
 				$name    = isset( $def['name'] ) ? sanitize_key( (string) $def['name'] ) : $element;
 				$field   = $this->field( $slug, $def );
 				$uuid    = $field ? $field['uuid'] : '';
+				if ( '' !== $uuid && ! empty( $def['add_to_existing'] ) && ! isset( $fields[ $uuid ] ) ) {
+					$rows = array_merge( $rows, $this->add_missing_field( $field, $slug, $label, $section_index, $done, $fields, $form_sections, $new, $changed ) );
+					continue;
+				}
 				if ( '' === $uuid || ! isset( $fields[ $uuid ] ) || ! is_array( $fields[ $uuid ] ) ) {
 					continue;
+				}
+				if ( ! empty( $def['add_to_existing'] ) && ! in_array( $slug . '|' . $uuid . '|added', $done, true ) ) {
+					$new[] = $slug . '|' . $uuid . '|added'; // In the form already: never add it back once removed.
 				}
 				$field_label = $label . ' › ' . ( isset( $fields[ $uuid ]['label'] ) && '' !== $fields[ $uuid ]['label'] ? $this->text( $fields[ $uuid ]['label'] ) : $name );
 
@@ -589,8 +599,9 @@ final class FormsStep extends Step {
 
 		if ( $write ) {
 			if ( $changed ) {
-				$form_id      = absint( $form->id );
-				$form->fields = $fields;
+				$form_id        = absint( $form->id );
+				$form->fields   = $fields;
+				$form->sections = $form_sections;
 				$form->update();
 				$form_class = self::FORM_CLASS;
 				$check      = $form_class::query()->find( $form_id );
@@ -601,7 +612,9 @@ final class FormsStep extends Step {
 					if ( ! $ok ) {
 						break;
 					}
-					if ( 'membership_only' === $mark ) {
+					if ( 'added' === $mark ) {
+						$ok = isset( $saved[ $uuid ] );
+					} elseif ( 'membership_only' === $mark ) {
 						$ok = ! empty( $saved[ $uuid ]['membership_only'] ) === ! empty( $fields[ $uuid ]['membership_only'] );
 					} elseif ( 'filterable' === $mark ) {
 						$ok = ! empty( $saved[ $uuid ]['filterable'] ) === ! empty( $fields[ $uuid ]['filterable'] );
@@ -619,6 +632,56 @@ final class FormsStep extends Step {
 		}
 
 		return $rows;
+	}
+
+	/**
+	 * Add a field (add_to_existing) to an existing form once: at the end of its section's first
+	 * container. Remembered in OPTION_MARKS, so a field an admin deletes is not added back.
+	 *
+	 * @param array $field         Built field (uuid, name…).
+	 * @param string $slug         Form slug.
+	 * @param string $label        Row label.
+	 * @param int    $section_index Index of the field's section in the data file.
+	 * @param array  $done          Marks already applied.
+	 * @param array  $fields        Form fields (by reference).
+	 * @param array  $form_sections Form sections (by reference).
+	 * @param array  $new           Marks to remember (by reference).
+	 * @param bool   $changed       Form changed (by reference).
+	 *
+	 * @return array Rows.
+	 */
+	private function add_missing_field( array $field, $slug, $label, $section_index, array $done, array &$fields, array &$form_sections, array &$new, &$changed ) {
+		$uuid        = $field['uuid'];
+		$key         = $slug . '|' . $uuid . '|added';
+		$field_label = $label . ' › ' . ( isset( $field['label'] ) && '' !== $field['label'] ? $field['label'] : $field['name'] );
+		if ( in_array( $key, $done, true ) ) {
+			return [ $this->row( self::KEEP, $field_label, __( 'Removed by an admin; not added again.', 'slimming-plus' ) ) ];
+		}
+		foreach ( $fields as $existing ) {
+			if ( is_array( $existing ) && isset( $existing['name'] ) && $existing['name'] === $field['name'] ) {
+				$new[] = $key; // An admin added the same field already: keep theirs.
+				return [ $this->row( self::KEEP, $field_label, __( 'Already in the form; kept.', 'slimming-plus' ) ) ];
+			}
+		}
+		$section_uuid = $this->uuid( $slug, 'section-' . absint( $section_index ) );
+		foreach ( $form_sections as $i => $section ) {
+			if ( ! is_array( $section ) || ( $section['uuid'] ?? '' ) !== $section_uuid || empty( $section['containers'][0] ) || ! is_array( $section['containers'][0] ) ) {
+				continue;
+			}
+			$list   = isset( $section['containers'][0]['fields'] ) && is_array( $section['containers'][0]['fields'] ) ? $section['containers'][0]['fields'] : [];
+			$list[] = $uuid;
+			$form_sections[ $i ]['containers'][0]['fields'] = $list;
+			$fields[ $uuid ] = $field;
+			$new[]           = $key;
+			if ( ! empty( $field['membership_only'] ) ) {
+				$new[] = $slug . '|' . $uuid . '|membership_only';
+			}
+			$changed = true;
+
+			return [ $this->row( self::UPDATE, $field_label, __( 'Add the field to the form.', 'slimming-plus' ) ) ];
+		}
+
+		return [ $this->row( self::SKIP, $field_label, __( 'Its section is no longer in the form: add the field in the form builder if needed.', 'slimming-plus' ) ) ];
 	}
 
 	/**

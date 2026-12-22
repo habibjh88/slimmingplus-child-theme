@@ -2,18 +2,37 @@
 /**
  * Professional profile gallery ([spd_profile_gallery], src/Cl/ProfilePage.php).
  *
- * Variables: $args = { items: [ { full (image URL), html (img HTML from wp_get_attachment_image) } ] }. Read from $args only.
+ * Variables: $args = {
+ *   videos: [ { src (YouTube/Vimeo player URL built by ProfilePage::videos()), title } ],
+ *   items:  [ { full (image URL), html (img HTML from wp_get_attachment_image) } ]
+ * }. Read from $args only.
  *
  * @package SlimmingPlus\Directory
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$spd_items = isset( $args['items'] ) && is_array( $args['items'] ) ? $args['items'] : [];
-if ( ! $spd_items ) {
+$spd_items  = isset( $args['items'] ) && is_array( $args['items'] ) ? $args['items'] : [];
+$spd_videos = isset( $args['videos'] ) && is_array( $args['videos'] ) ? $args['videos'] : [];
+if ( ! $spd_items && ! $spd_videos ) {
 	return;
 }
 ?>
+<?php if ( $spd_videos ) : ?>
+<div class="spd-videos">
+	<?php foreach ( $spd_videos as $spd_video ) : ?>
+		<?php
+		if ( ! is_array( $spd_video ) || empty( $spd_video['src'] ) ) {
+			continue;
+		}
+		?>
+		<div class="spd-video">
+			<iframe src="<?php echo esc_url( $spd_video['src'] ); ?>" title="<?php echo esc_attr( isset( $spd_video['title'] ) ? $spd_video['title'] : '' ); ?>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+		</div>
+	<?php endforeach; ?>
+</div>
+<?php endif; ?>
+<?php if ( $spd_items ) : ?>
 <ul class="spd-gallery">
 	<?php foreach ( $spd_items as $spd_item ) : ?>
 		<?php
@@ -26,3 +45,4 @@ if ( ! $spd_items ) {
 		</li>
 	<?php endforeach; ?>
 </ul>
+<?php endif; ?>

@@ -1,18 +1,24 @@
 <?php
 /**
- * Clean login address (Phase 7, R21; client 2026-12-21: "remove the extra query string").
+ * Clean login address (Phase 7, R21 + Phase 9, R21b).
  *
- * The BuddyBoss sign-in screen (wp-login.php, styled by the theme) stays the login page, but
- * visitors see it at plain wp-login.php instead of
+ * Visitors who must log in see one clean "login screen" address instead of
  * wp-login.php?redirect_to=…&bp-auth=1&action=bpnoaccess:
- * - a visitor's GET to wp-login.php carrying only redirect_to / bp-auth / action=bpnoaccess|login
- *   is sent once to the plain address; the page they wanted is kept in a short-lived cookie
- *   and opened after they log in. Every other wp-login.php URL (lost password, reset, register,
- *   logout, wp-admin re-auth, interim login, language switch…) is left alone;
- * - /login/ (setup page "login") → the plain login address (visitors), remembering redirect_to;
- *   signed-in users go to redirect_to or the site.
+ * - home mode (HomeLanding on, client 2026-12-22 "like facebook.com"): the site address /,
+ *   where the landing page holds the member login form;
+ * - plain mode (HomeLanding off): the BuddyBoss sign-in screen at plain wp-login.php.
  *
- * Off switch: add_filter( 'spd_clean_login', '__return_false' );
+ * - a visitor's GET to wp-login.php carrying only redirect_to / bp-auth / action=bpnoaccess|login
+ *   (home mode: also no query at all) is sent once to the login screen; the page they wanted is
+ *   kept in a short-lived cookie and opened after they log in. Every other wp-login.php URL
+ *   (lost password, reset, register, wp-admin re-auth, interim login, language switch…) is left
+ *   alone. A failed login still shows its error on wp-login.php (the form posts there);
+ * - /login/ (setup page "login") → the login screen (visitors), remembering redirect_to;
+ *   signed-in users go to redirect_to or the site;
+ * - home mode: front-end login links (wp_login_url(), not re-auth) point to / or
+ *   /login/?redirect_to=…, and a logout without its own target ends on /.
+ *
+ * Off switch: add_filter( 'spd_clean_login', '__return_false' ); (home mode alone: spd_home_landing).
  *
  * @package SlimmingPlus\Directory
  */
@@ -57,6 +63,69 @@ final class CleanLogin {
 		add_action( 'template_redirect', [ __CLASS__, 'login_page' ], 1 );
 		// Before ProfessionalJoin (100), whose welcome page wins on a first login.
 		add_filter( 'login_redirect', [ __CLASS__, 'login_redirect' ], 90, 3 );
+		add_filter( 'login_url', [ __CLASS__, 'login_url' ], 90, 3 );
+		add_filter( 'logout_redirect', [ __CLASS__, 'logout_redirect' ], 90, 2 );
+	}
+
+	/**
+	 * Is the login screen the landing page at / (HomeLanding on)?
+	 *
+	 * @return bool
+	 */
+	private static function home_mode() {
+		return HomeLanding::enabled();
+	}
+
+	/**
+	 * Address visitors see for the login screen: / (home mode) or plain wp-login.php.
+	 *
+	 * @return string
+	 */
+	private static function login_screen() {
+		if ( self::home_mode() ) {
+			return home_url( '/' );
+		}
+
+		return remove_query_arg( self::STRIP_KEYS, wp_login_url() );
+	}
+
+	/**
+	 * Home mode: front-end login links → / (or /login/?redirect_to=…, which remembers the page
+	 * and opens /). wp-admin, re-auth and wp-login.php's own screens keep the real address.
+	 *
+	 * @param string $url          Login URL.
+	 * @param string $redirect     Page to return to.
+	 * @param bool   $force_reauth Re-authentication asked.
+	 *
+	 * @return string
+	 */
+	public static function login_url( $url, $redirect = '', $force_reauth = false ) {
+		if ( $force_reauth || is_admin() || is_user_logged_in() || ! self::home_mode() ) {
+			return $url;
+		}
+		$target = self::local_target( is_string( $redirect ) ? $redirect : '' );
+		$page   = PagesStep::page_id( self::LOGIN_KEY );
+		if ( '' === $target || ! $page || 'publish' !== get_post_status( $page ) ) {
+			return home_url( '/' );
+		}
+
+		return add_query_arg( 'redirect_to', rawurlencode( $target ), get_permalink( $page ) );
+	}
+
+	/**
+	 * Home mode: a logout without its own target ends on / (not wp-login.php?loggedout=true).
+	 *
+	 * @param string $redirect_to Redirect URL.
+	 * @param string $requested   Requested redirect URL.
+	 *
+	 * @return string
+	 */
+	public static function logout_redirect( $redirect_to, $requested = '' ) {
+		if ( ( is_string( $requested ) && '' !== $requested ) || ! self::home_mode() ) {
+			return $redirect_to;
+		}
+
+		return home_url( '/' );
 	}
 
 	/**
@@ -67,7 +136,7 @@ final class CleanLogin {
 	public static function strip_query() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only redirect, no state change except the visitor's own cookie.
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : '';
-		if ( 'GET' !== $method || empty( $_GET ) || is_user_logged_in() ) {
+		if ( 'GET' !== $method || is_user_logged_in() || ( empty( $_GET ) && ! self::home_mode() ) ) {
 			return;
 		}
 		if ( array_diff( array_map( 'strval', array_keys( $_GET ) ), self::STRIP_KEYS ) ) {
@@ -81,14 +150,14 @@ final class CleanLogin {
 		$redirect = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ? wp_unslash( $_GET['redirect_to'] ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-		$plain = remove_query_arg( self::STRIP_KEYS, wp_login_url() );
-		if ( wp_parse_url( $plain, PHP_URL_QUERY ) ) {
+		$screen = self::login_screen();
+		if ( ! self::home_mode() && wp_parse_url( $screen, PHP_URL_QUERY ) ) {
 			return; // Some plugin needs its own query on the login URL: never loop.
 		}
 
 		self::remember_next( $redirect );
 		nocache_headers();
-		wp_safe_redirect( $plain );
+		wp_safe_redirect( $screen );
 		exit;
 	}
 
@@ -119,7 +188,7 @@ final class CleanLogin {
 		}
 
 		self::remember_next( $redirect );
-		wp_safe_redirect( remove_query_arg( self::STRIP_KEYS, wp_login_url() ) );
+		wp_safe_redirect( self::login_screen() );
 		exit;
 	}
 

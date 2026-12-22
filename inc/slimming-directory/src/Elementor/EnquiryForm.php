@@ -1,9 +1,11 @@
 <?php
 /**
- * Server-side limits for the Partnerships page enquiry form (Elementor Pro Form, R17).
+ * Server-side limits for our Elementor Pro Forms: the Partnerships page enquiry form (R17,
+ * elementor-templates/partnerships.json) and the landing page's "Request to join" form
+ * (Phase 9, elementor-templates/landing.json).
  *
- * The form lives in elementor-templates/partnerships.json. It is found by its Form ID setting
- * (FORM_ID), so other Elementor forms on the site are not touched. Elementor Pro already
+ * The forms are found by their Form ID setting (FORM_ID, FORM_JOIN), so other Elementor forms
+ * on the site are not touched. Elementor Pro already
  * checks required fields, the e-mail format and the honeypot field; this adds:
  * - a rate limit per visitor IP (every attempt counts, also invalid ones);
  * - a maximum length per field.
@@ -19,6 +21,9 @@ final class EnquiryForm {
 
 	/** Form ID setting of the enquiry form (Elementor → Form → Additional options). */
 	const FORM_ID = 'spd-partnership-enquiry';
+
+	/** Form ID setting of the landing page's community "Request to join" form. */
+	const FORM_JOIN = 'spd-join-request';
 
 	/** Attempts per IP per hour. */
 	const RATE_LIMIT = 5;
@@ -50,12 +55,17 @@ final class EnquiryForm {
 			|| ! method_exists( $ajax_handler, 'add_error_message' ) ) {
 			return;
 		}
-		if ( self::FORM_ID !== (string) $record->get_form_settings( 'form_id' ) ) {
+		$form = (string) $record->get_form_settings( 'form_id' );
+		if ( self::FORM_ID !== $form && self::FORM_JOIN !== $form ) {
 			return;
 		}
 
-		if ( ! self::rate_ok() ) {
-			$ajax_handler->add_error_message( __( 'Too many enquiries from your connection. Please try again later.', 'slimming-plus' ) );
+		if ( ! self::rate_ok( $form ) ) {
+			$ajax_handler->add_error_message(
+				self::FORM_JOIN === $form
+					? __( 'Too many requests from your connection. Please try again later.', 'slimming-plus' )
+					: __( 'Too many enquiries from your connection. Please try again later.', 'slimming-plus' )
+			);
 
 			return;
 		}
@@ -73,18 +83,31 @@ final class EnquiryForm {
 	}
 
 	/**
-	 * Count this attempt; false when the IP is over the limit.
+	 * Count this attempt; false when the IP is over the limit (counted per form).
+	 *
+	 * @param string $form Form ID setting (FORM_ID or FORM_JOIN).
 	 *
 	 * @return bool
 	 */
-	private static function rate_ok() {
-		/**
-		 * Partnership enquiries allowed per visitor IP per hour (0 = no limit).
-		 *
-		 * @param int $limit Default 5.
-		 */
-		$limit = absint( apply_filters( 'spd_partnership_enquiry_rate_limit', self::RATE_LIMIT ) );
-		$key   = 'spd_enquiry_ip_' . substr( hash_hmac( 'sha256', self::client_ip(), wp_salt( 'nonce' ) ), 0, 32 );
+	private static function rate_ok( $form ) {
+		if ( self::FORM_JOIN === $form ) {
+			/**
+			 * Community "Request to join" submissions allowed per visitor IP per hour (0 = no limit).
+			 *
+			 * @param int $limit Default 5.
+			 */
+			$limit  = absint( apply_filters( 'spd_join_request_rate_limit', self::RATE_LIMIT ) );
+			$prefix = 'spd_joinreq_ip_';
+		} else {
+			/**
+			 * Partnership enquiries allowed per visitor IP per hour (0 = no limit).
+			 *
+			 * @param int $limit Default 5.
+			 */
+			$limit  = absint( apply_filters( 'spd_partnership_enquiry_rate_limit', self::RATE_LIMIT ) );
+			$prefix = 'spd_enquiry_ip_';
+		}
+		$key   = $prefix . substr( hash_hmac( 'sha256', self::client_ip(), wp_salt( 'nonce' ) ), 0, 32 );
 		$count = absint( get_transient( $key ) );
 		if ( $limit && $count >= $limit ) {
 			return false;

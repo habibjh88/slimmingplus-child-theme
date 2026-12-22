@@ -12,8 +12,9 @@
  * revision  Optional (Elementor pages, default 1): raise it when the export changes. A page built
  *           from an older revision is rebuilt only while nobody has edited it.
  *
- * "landing" is a public intro page at /welcome/; "login" is the short /login/ link to the
- * BuddyBoss sign-in screen (src/BuddyBoss/CleanLogin.php).
+ * "landing" is the visitors' home page: served at / (src/BuddyBoss/HomeLanding.php), with the
+ * member login form; its own address is /welcome/. "login" is the short /login/ link to that
+ * login screen (src/BuddyBoss/CleanLogin.php).
  *
  * @package SlimmingPlus\Directory
  */
@@ -42,9 +43,9 @@ return [
 		'content'   => '',
 		'elementor' => 'landing.json',
 		'public'    => true,
-		// 3: same design as revision 1 again (revision 2 had a login form; the client wants the
-		// BuddyBoss sign-in screen back, 2026-12-21).
-		'revision'  => 3,
+		// 5: full landing page with the member login form; served at / for visitors
+		// (src/BuddyBoss/HomeLanding.php, client 2026-12-22 "like facebook.com").
+		'revision'  => 5,
 	],
 	[
 		'key'     => 'login',

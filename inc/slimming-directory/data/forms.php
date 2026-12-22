@@ -12,9 +12,11 @@
  *        only when published, not default and unused), settings, sections.
  * Field: element (a CL form builder element; presets use their own meta name), and optional
  *        label, name (custom fields only), placeholder, help_message, required, options, fields (repeater), rows,
- *        phone_default_country (2-letter code), membership_only (bool), max_images (images field, int).
- * A form that already exists (same slug) is never rebuilt: edit it in the form builder. Only membership_only
- * and max_images are added to it once (FormsStep::upgrade_existing()); an admin change is kept after that.
+ *        phone_default_country (2-letter code), membership_only (bool), max_images (images field, int),
+ *        add_to_existing (bool: added once to a form that already exists, at the end of its section).
+ * A form that already exists (same slug) is never rebuilt: edit it in the form builder. Only membership_only,
+ * max_images and add_to_existing fields are added to it once (FormsStep::upgrade_existing()); an admin change
+ * (or removing the added field) is kept after that.
  *
  * @package SlimmingPlus\Directory
  */
@@ -162,6 +164,16 @@ return [
 						'label'           => 'Social links',
 						'membership_only' => true,
 					],
+					// R22 (client 2026-12-22): intro / promo video, embedded at the top of the paid gallery
+					// ([spd_profile_gallery]). Links only, no video uploads.
+					[
+						'element'         => 'video_urls',
+						'label'           => 'Intro or promo video',
+						'placeholder'     => 'YouTube or Vimeo link',
+						'help_message'    => 'Paste a YouTube or Vimeo link, e.g. https://youtu.be/abc123. Shown on upgraded listings.',
+						'membership_only' => true,
+						'add_to_existing' => true,
+					],
 				],
 			],
 		],
@@ -199,6 +211,7 @@ return [
 										[ 'title' => 'Regulatory registrations', 'fields' => [ 'sp_registrations' ] ],
 									],
 								],
+								// Videos (R22) and photos, paid plans only.
 								[ 'key' => 'gallery', 'title' => 'Gallery', 'fields' => [ 'shortcode:spd_profile_gallery' ] ],
 								[ 'key' => 'coverage', 'title' => 'Location and coverage', 'fields' => [ 'sp_coverage', 'sp_coverage_areas', 'map' ] ],
 							],

@@ -8,7 +8,8 @@
  *
  *   [spd_profile_hero]    photo/logo, profession, name, badges, location + coverage, short description,
  *                         Enquire / Call / Website buttons, and an Upgrade link for the owner on the free plan.
- *   [spd_profile_gallery] the extra photos (all but the first), for listings on an active paid plan.
+ *   [spd_profile_gallery] intro/promo videos (YouTube/Vimeo links, R22) and the extra photos (all but the
+ *                         first), for listings on an active paid plan.
  *   [spd_profile_claim]   "Is this you? Claim this listing" on an unclaimed, staff-owned listing.
  *
  * Paid-plan fields are hidden by CL itself (FBHelper::isFieldLocked(), filled by Store's
@@ -47,6 +48,15 @@ final class ProfilePage {
 
 	/** Most gallery photos shown. */
 	const MAX_GALLERY = 30;
+
+	/** Video links field (CL preset "Video Url"). */
+	const VIDEO_FIELD = '_rtcl_video_urls';
+
+	/** Most videos shown. */
+	const MAX_VIDEOS = 3;
+
+	/** YouTube (watch, shorts, youtu.be) or Vimeo link: same pattern CL accepts when it saves the field. */
+	const VIDEO_PATTERN = '~^(?:https?://)?(?:www\.)?(?:(?:youtube\.com/(?:watch\?v=|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})|vimeo\.com/(\d+))$~';
 
 	/**
 	 * @return void
@@ -213,7 +223,8 @@ final class ProfilePage {
 	}
 
 	/**
-	 * [spd_profile_gallery]: photos after the first (the first is in the hero), on an active paid plan only.
+	 * [spd_profile_gallery]: videos, then the photos after the first (the first is in the hero), on an
+	 * active paid plan only.
 	 *
 	 * @return string
 	 */
@@ -222,6 +233,7 @@ final class ProfilePage {
 		if ( ! $listing || ! self::owner_has_plan( $listing ) ) {
 			return '';
 		}
+		$videos = self::videos( $listing );
 		$images = array_slice( self::images( $listing ), 1, self::MAX_GALLERY );
 		$items  = [];
 		foreach ( $images as $image_id ) {
@@ -234,11 +246,63 @@ final class ProfilePage {
 				];
 			}
 		}
-		if ( ! $items ) {
+		if ( ! $items && ! $videos ) {
 			return '';
 		}
 
-		return self::render( 'gallery', [ 'items' => $items ] );
+		return self::render(
+			'gallery',
+			[
+				'items'  => $items,
+				'videos' => $videos,
+			]
+		);
+	}
+
+	/**
+	 * Embeds for the listing's video links (form has the field, not locked, CL's video setting on).
+	 * Only YouTube / Vimeo ids are used: the player URL is built here, never taken from the link.
+	 *
+	 * @param object $listing CL listing.
+	 *
+	 * @return array[] [ { src, title } ]
+	 */
+	private static function videos( $listing ) {
+		if ( method_exists( '\Rtcl\Helpers\Functions', 'is_video_urls_disabled' ) && \Rtcl\Helpers\Functions::is_video_urls_disabled() ) {
+			return [];
+		}
+		$field = self::form_field( $listing, self::VIDEO_FIELD );
+		if ( ! $field || self::locked( $field, $listing ) ) {
+			return [];
+		}
+		$urls = get_post_meta( absint( $listing->get_id() ), self::VIDEO_FIELD, true );
+		$urls = is_array( $urls ) ? $urls : ( is_string( $urls ) && '' !== $urls ? [ $urls ] : [] );
+
+		/**
+		 * Most videos shown on a profile.
+		 *
+		 * @param int $max Default 3.
+		 */
+		$max    = max( 0, min( 10, absint( apply_filters( 'spd_profile_max_videos', self::MAX_VIDEOS ) ) ) );
+		$title  = wp_strip_all_tags( get_the_title( absint( $listing->get_id() ) ) );
+		$videos = [];
+		foreach ( $urls as $url ) {
+			if ( count( $videos ) >= $max ) {
+				break;
+			}
+			if ( ! is_string( $url ) || strlen( $url ) > 300 || ! preg_match( self::VIDEO_PATTERN, trim( $url ), $m ) ) {
+				continue;
+			}
+			$src = ! empty( $m[1] )
+				? 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?rel=0'
+				: 'https://player.vimeo.com/video/' . $m[2] . '?dnt=1';
+			if ( ! isset( $videos[ $src ] ) ) {
+				/* translators: %s: professional's name */
+				$videos[ $src ] = [ 'src' => $src, 'title' => sprintf( __( 'Video: %s', 'slimming-plus' ), $title ) ];
+			}
+		}
+
+		return array_values( $videos );
 	}
 
 	/**
