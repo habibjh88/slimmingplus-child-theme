@@ -183,7 +183,12 @@ return [
 		// Empty sections hide themselves, so a free listing shows a compact "business card" (paid fields locked).
 		// PLACEHOLDER copy: section titles until the client confirms.
 		'single_layout'   => [
-			'rows' => [
+			// Items of CL layout elements, in this order (CL's other items are left out).
+			'element_items' => [
+				// Flag instead of CL's bin icon for Report abuse.
+				'listing_actions' => [ 'favourite', 'share', 'report_abuse' => 'rtcl-icon-flag-empty' ],
+			],
+			'rows'          => [
 				[
 					'key'      => 'hero',
 					'sections' => [
@@ -223,6 +228,9 @@ return [
 							'row_gap'   => 24,
 							'css_class' => 'spd-sl-side',
 							'sections'  => [
+								// Harborly's actions row (Favourite, Share, Report abuse), no Print/Compare (element_items below).
+								// 'since': added to a layout an earlier setup already wrote (FormsStep::layout_additions()).
+								[ 'key' => 'actions', 'since' => '1.26.0', 'css_class' => 'spd-sl-actions', 'fields' => [ 'element:listing_actions' ] ],
 								[ 'key' => 'claim', 'css_class' => 'spd-sl-claim', 'fields' => [ 'shortcode:spd_profile_claim' ] ],
 								[ 'key' => 'contact', 'id' => 'spd-contact', 'css_class' => 'spd-sl-contact', 'fields' => [ 'element:listing_contact' ] ],
 								[ 'key' => 'social', 'title' => 'Follow', 'css_class' => 'spd-sl-social', 'fields' => [ '_rtcl_social_profiles' ] ],

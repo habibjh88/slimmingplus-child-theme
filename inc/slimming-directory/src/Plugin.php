@@ -38,6 +38,7 @@ final class Plugin {
 		Cl\PlanGatingSeo::init();
 		Cl\UpgradeCta::init();
 		Cl\ProfilePage::init();
+		Cl\Wording::init();
 		Cl\ListingCard::init();
 		Cl\VerifiedBadge::init();
 		Cl\PageLayout::init();

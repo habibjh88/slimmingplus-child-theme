@@ -47,7 +47,10 @@ final class FormsStep extends Step {
 	const LAYOUT_SHORTCODES = [ 'spd_profile_hero', 'spd_profile_gallery', 'spd_profile_claim' ];
 
 	/** CL layout-only elements the data file may place (no settings needed). */
-	const LAYOUT_ELEMENTS = [ 'listing_contact', 'contact_to_seller', 'author_info' ];
+	const LAYOUT_ELEMENTS = [ 'listing_contact', 'contact_to_seller', 'author_info', 'listing_actions' ];
+
+	/** Option: "form-slug|section-key" layout sections added to a layout written earlier (never added again). */
+	const OPTION_LAYOUT_ADDS = 'spd_setup_form_layout_adds';
 
 	/** CL default image limit: max_images is applied to an existing form only while the field still has it. */
 	const CL_DEFAULT_MAX_IMAGES = 5;
@@ -711,11 +714,14 @@ final class FormsStep extends Step {
 		$current = $form->single_layout;
 		$active  = is_array( $current ) && ! empty( $current['settings']['active'] ) && $form->getSingleLayoutRows();
 		if ( in_array( $slug, $done, true ) ) {
-			return [
-				$active
-					? $this->row( self::OK, $label, __( 'Set (edit it in the form builder, Single Listing Layout).', 'slimming-plus' ) )
-					: $this->row( self::KEEP, $label, __( 'Turned off or cleared by an admin; kept.', 'slimming-plus' ) ),
-			];
+			if ( ! $active ) {
+				return [ $this->row( self::KEEP, $label, __( 'Turned off or cleared by an admin; kept.', 'slimming-plus' ) ) ];
+			}
+
+			return array_merge(
+				[ $this->row( self::OK, $label, __( 'Set (edit it in the form builder, Single Listing Layout).', 'slimming-plus' ) ) ],
+				$this->layout_additions( $form, $slug, $label, $layout, $write )
+			);
 		}
 		if ( $form->getSingleLayoutRows() ) {
 			if ( $write ) {
@@ -729,7 +735,7 @@ final class FormsStep extends Step {
 		if ( ! $single_layout ) {
 			return [ $this->row( self::SKIP, $label, __( 'No usable layout fields.', 'slimming-plus' ) ) ];
 		}
-		$detail = __( 'Hero, about, services, credentials, gallery, coverage; contact and claim at the side.', 'slimming-plus' );
+		$detail = __( 'Hero, about, services, credentials, gallery, coverage; actions, claim and contact at the side.', 'slimming-plus' );
 		if ( $missing ) {
 			/* translators: %s: comma-separated field names */
 			$detail .= ' ' . sprintf( __( 'Not in the form (left out): %s.', 'slimming-plus' ), implode( ', ', $missing ) );
@@ -745,6 +751,8 @@ final class FormsStep extends Step {
 				return [ $this->row( self::ERROR, $label, __( 'The layout could not be saved.', 'slimming-plus' ) ) ];
 			}
 			update_option( self::OPTION_LAYOUTS, array_values( array_unique( array_merge( $done, [ $slug ] ) ) ), false );
+			// Sections that came later are part of this first write: never add them again.
+			$this->mark_additions( $slug, array_keys( $this->addition_defs( $slug, $layout ) ) );
 		}
 
 		return [ $this->row( self::UPDATE, $label, $detail ) ];
@@ -775,7 +783,10 @@ final class FormsStep extends Step {
 		$used         = false;
 
 		// One field reference → uuid (or '' when not usable).
-		$resolve = function ( $ref ) use ( $slug, $by_name, $sl_defaults, &$sl_fields, &$missing ) {
+		// Item lists for layout elements (e.g. listing_actions without Print), by element.
+		$element_items = isset( $layout['element_items'] ) && is_array( $layout['element_items'] ) ? $layout['element_items'] : [];
+
+		$resolve = function ( $ref ) use ( $slug, $by_name, $sl_defaults, $element_items, &$sl_fields, &$missing ) {
 			$ref = is_string( $ref ) ? trim( $ref ) : '';
 			if ( 0 === strpos( $ref, 'shortcode:' ) ) {
 				$tag = sanitize_key( substr( $ref, 10 ) );
@@ -799,6 +810,12 @@ final class FormsStep extends Step {
 				$uuid  = $this->uuid( $slug, 'sl-' . $element );
 				$field = $sl_defaults[ $element ];
 				unset( $field['editor'] );
+				if ( isset( $element_items[ $element ] ) && isset( $field['items'] ) && is_array( $field['items'] ) ) {
+					$field['items'] = $this->pick_items( $field['items'], (array) $element_items[ $element ] );
+					if ( ! $field['items'] ) {
+						return '';
+					}
+				}
 				$field['uuid']      = $uuid;
 				$field['element']   = $element;
 				$sl_fields[ $uuid ] = $field;
@@ -916,6 +933,197 @@ final class FormsStep extends Step {
 			],
 			array_values( array_unique( $missing ) ),
 		];
+	}
+
+	/**
+	 * Keep only the listed item types of a CL layout element, in the listed order.
+	 * Items are CL's defaults ([ 'type' => …, 'icon' => … ]) or plain keys (author_info).
+	 * A list entry is a type ('share') or type => icon class ('report_abuse' => 'rtcl-icon-flag-empty').
+	 *
+	 * @param array $defaults CL default items.
+	 * @param array $want     Wanted types.
+	 *
+	 * @return array
+	 */
+	private function pick_items( array $defaults, array $want ) {
+		$out = [];
+		foreach ( $want as $key => $value ) {
+			$type = sanitize_key( (string) ( is_string( $key ) ? $key : $value ) );
+			$icon = is_string( $key ) ? sanitize_html_class( (string) $value ) : '';
+			foreach ( $defaults as $item ) {
+				$item_type = is_array( $item ) ? ( isset( $item['type'] ) ? (string) $item['type'] : '' ) : (string) $item;
+				if ( '' !== $type && $item_type === $type ) {
+					if ( '' !== $icon && is_array( $item ) ) {
+						$item['icon'] = [ 'class' => $icon ];
+					}
+					$out[] = $item;
+					break;
+				}
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Sections marked 'since' in the data file (added after a layout may already have been written),
+	 * keyed "form-slug|section-key", each with the one-section layout that builds it.
+	 *
+	 * @param string $slug   Form slug.
+	 * @param array  $layout Layout definition.
+	 *
+	 * @return array<string, array{col_uuid:string, sec_uuid:string, position:int, layout:array}>
+	 */
+	private function addition_defs( $slug, array $layout ) {
+		$out = [];
+		foreach ( isset( $layout['rows'] ) ? (array) $layout['rows'] : [] as $r => $row_def ) {
+			if ( ! is_array( $row_def ) ) {
+				continue;
+			}
+			$row_key = isset( $row_def['key'] ) ? sanitize_key( (string) $row_def['key'] ) : 'row' . $r;
+			$columns = isset( $row_def['columns'] ) ? (array) $row_def['columns'] : [ [ 'key' => 'col', 'sections' => isset( $row_def['sections'] ) ? $row_def['sections'] : [] ] ];
+			foreach ( $columns as $c => $col_def ) {
+				if ( ! is_array( $col_def ) ) {
+					continue;
+				}
+				$col_key  = $row_key . '-' . ( isset( $col_def['key'] ) ? sanitize_key( (string) $col_def['key'] ) : 'col' . $c );
+				$sections = isset( $col_def['sections'] ) ? array_values( (array) $col_def['sections'] ) : [];
+				foreach ( $sections as $s => $sec_def ) {
+					if ( ! is_array( $sec_def ) || empty( $sec_def['since'] ) || empty( $sec_def['key'] ) ) {
+						continue;
+					}
+					$sec_key = sanitize_key( (string) $sec_def['key'] );
+					// Same keys as the full layout, so the uuids match build_layout().
+					$one_col             = array_merge( $col_def, [ 'sections' => [ $sec_def ] ] );
+					$one_row             = array_merge( $row_def, [ 'columns' => [ $one_col ] ] );
+					unset( $one_row['sections'] );
+					$out[ $slug . '|' . $sec_key ] = [
+						'col_uuid' => $this->uuid( $slug, 'sl-col-' . $col_key ),
+						'sec_uuid' => $this->uuid( $slug, 'sl-sec-' . $col_key . '-' . $sec_key ),
+						'position' => (int) $s,
+						'layout'   => [
+							'rows'          => [ $one_row ],
+							'element_items' => isset( $layout['element_items'] ) ? $layout['element_items'] : [],
+						],
+					];
+				}
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * @param string   $slug Form slug (unused; keys carry it).
+	 * @param string[] $keys "form-slug|section-key" entries.
+	 *
+	 * @return void
+	 */
+	private function mark_additions( $slug, array $keys ) {
+		if ( ! $keys ) {
+			return;
+		}
+		$adds = get_option( self::OPTION_LAYOUT_ADDS, [] );
+		$adds = is_array( $adds ) ? array_map( 'strval', $adds ) : [];
+		update_option( self::OPTION_LAYOUT_ADDS, array_values( array_unique( array_merge( $adds, $keys ) ) ), false );
+	}
+
+	/**
+	 * Add sections that came after the first write (marked 'since' in the data file) to a layout
+	 * this step wrote earlier, once each. Goes into the same column at the data file's position;
+	 * a column the admin removed, or a section already there, is left alone. After that the
+	 * section belongs to the admin like the rest of the layout (removed → stays removed).
+	 *
+	 * @param object $form   CL form model.
+	 * @param string $slug   Form slug.
+	 * @param string $label  Row label (with the layout part).
+	 * @param array  $layout Layout definition.
+	 * @param bool   $write  Save (true) or dry run (false).
+	 *
+	 * @return array Rows.
+	 */
+	private function layout_additions( $form, $slug, $label, array $layout, $write ) {
+		$defs = $this->addition_defs( $slug, $layout );
+		if ( ! $defs ) {
+			return [];
+		}
+		$adds    = get_option( self::OPTION_LAYOUT_ADDS, [] );
+		$adds    = is_array( $adds ) ? array_map( 'strval', $adds ) : [];
+		$current = is_array( $form->single_layout ) ? $form->single_layout : [];
+		$rows    = isset( $current['rows'] ) && is_array( $current['rows'] ) ? $current['rows'] : [];
+		$fields  = is_array( $form->fields ) ? $form->fields : [];
+		$out     = [];
+		$changed = false;
+		$marks   = [];
+
+		foreach ( $defs as $key => $def ) {
+			$sec_label = $label . ' › ' . substr( $key, strlen( $slug ) + 1 );
+			if ( in_array( $key, $adds, true ) ) {
+				continue;
+			}
+			// Where is the column, and is the section already in the layout?
+			$at    = null;
+			$there = false;
+			foreach ( $rows as $ri => $row ) {
+				foreach ( isset( $row['columns'] ) && is_array( $row['columns'] ) ? $row['columns'] : [] as $ci => $col ) {
+					if ( isset( $col['uuid'] ) && $col['uuid'] === $def['col_uuid'] ) {
+						$at = [ $ri, $ci ];
+					}
+					foreach ( isset( $col['sections'] ) && is_array( $col['sections'] ) ? $col['sections'] : [] as $sec ) {
+						if ( isset( $sec['uuid'] ) && $sec['uuid'] === $def['sec_uuid'] ) {
+							$there = true;
+						}
+					}
+				}
+			}
+			if ( $there ) {
+				$marks[] = $key;
+				$out[]   = $this->row( self::OK, $sec_label, __( 'Already in the layout.', 'slimming-plus' ) );
+				continue;
+			}
+			if ( null === $at ) {
+				$out[] = $this->row( self::SKIP, $sec_label, __( 'Its column is no longer in the layout: add it in the form builder if needed.', 'slimming-plus' ) );
+				continue;
+			}
+			list( $built ) = $this->build_layout( $slug, $fields, $def['layout'] );
+			$new_sec       = isset( $built['rows'][0]['columns'][0]['sections'][0] ) ? $built['rows'][0]['columns'][0]['sections'][0] : null;
+			if ( ! is_array( $new_sec ) ) {
+				$out[] = $this->row( self::SKIP, $sec_label, __( 'No usable layout fields.', 'slimming-plus' ) );
+				continue;
+			}
+			list( $ri, $ci ) = $at;
+			$sections        = isset( $rows[ $ri ]['columns'][ $ci ]['sections'] ) && is_array( $rows[ $ri ]['columns'][ $ci ]['sections'] ) ? array_values( $rows[ $ri ]['columns'][ $ci ]['sections'] ) : [];
+			array_splice( $sections, min( $def['position'], count( $sections ) ), 0, [ $new_sec ] );
+			$rows[ $ri ]['columns'][ $ci ]['sections'] = $sections;
+			$sl_fields = isset( $current['fields'] ) && is_array( $current['fields'] ) ? $current['fields'] : [];
+			foreach ( isset( $built['fields'] ) && is_array( $built['fields'] ) ? $built['fields'] : [] as $uuid => $field ) {
+				if ( ! isset( $sl_fields[ $uuid ] ) ) {
+					$sl_fields[ $uuid ] = $field;
+				}
+			}
+			$current['fields'] = $sl_fields;
+			$changed           = true;
+			$marks[]           = $key;
+			$out[]             = $this->row( self::UPDATE, $sec_label, __( 'Add the section to the layout.', 'slimming-plus' ) );
+		}
+
+		if ( $write ) {
+			if ( $changed ) {
+				$sanitizer       = self::LAYOUT_SANITIZER;
+				$current['rows'] = array_values( ( new $sanitizer( $rows, $fields ) )->get() );
+				$form_id         = absint( $form->id );
+				$form->single_layout = $current;
+				$form->update();
+				$form_class = self::FORM_CLASS;
+				$check      = $form_class::query()->find( $form_id );
+				if ( ! $check || ! is_array( $check->single_layout ) || empty( $check->single_layout['rows'] ) ) {
+					return [ $this->row( self::ERROR, $label, __( 'The layout could not be saved.', 'slimming-plus' ) ) ];
+				}
+			}
+			$this->mark_additions( $slug, $marks );
+		}
+
+		return $out;
 	}
 
 	/**

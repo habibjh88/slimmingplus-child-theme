@@ -465,3 +465,24 @@
 	border-width: 0 2px 2px 0;
 	transform: rotate(45deg);
 }
+
+/* Actions row (Favourite, Share, Report abuse): compact, wrapping row at the top of the sidebar. */
+.spd-profile-page .spd-sl-actions .rtcl-single-listing-action {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.spd-profile-page .spd-sl-actions .rtcl-single-listing-action > li {
+	flex: 0 0 auto;
+	width: auto;
+	margin: 0;
+}
+
+.spd-profile-page .spd-sl-actions .rtcl-single-listing-action > li.rtcl-sidebar-social {
+	flex-basis: auto;
+}
