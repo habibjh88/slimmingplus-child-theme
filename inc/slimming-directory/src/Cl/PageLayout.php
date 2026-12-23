@@ -15,6 +15,10 @@
  *    title column `min-width: 220px`; with the 100 px photo the table is wider than a 360 px
  *    screen and the row's action menu is cut off.
  *
+ * 3. Membership report styles (assets/css/membership-report.css) for the child-theme override
+ *    classified-listing/myaccount/membership-statistic.php. Registered everywhere, enqueued in the
+ *    head on CL account pages and the BuddyBoss profile Listings tab (the template also enqueues it).
+ *
  * Display only: no request input, no writes.
  *
  * Off switches: add_filter( 'spd_archive_hide_theme_sidebar', '__return_false' );
@@ -54,6 +58,27 @@ final class PageLayout {
 		 */
 		if ( apply_filters( 'spd_account_mobile_css', true ) ) {
 			add_action( 'wp_enqueue_scripts', [ __CLASS__, 'account_assets' ], 20 );
+		}
+
+		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'membership_report_assets' ], 20 );
+	}
+
+	/**
+	 * Register the membership report CSS; load it early where the report can show.
+	 *
+	 * @return void
+	 */
+	public static function membership_report_assets() {
+		$file = SPD_PATH . 'assets/css/membership-report.css';
+		$ver  = file_exists( $file ) ? SPD_VERSION . '.' . filemtime( $file ) : SPD_VERSION;
+		wp_register_style( 'spd-membership-report', SPD_URL . 'assets/css/membership-report.css', [], $ver );
+
+		$functions  = self::FUNCTIONS;
+		$on_account = class_exists( $functions ) && method_exists( $functions, 'is_account_page' ) && $functions::is_account_page();
+		$on_bp_tab  = function_exists( 'bp_is_user' ) && function_exists( 'bp_is_current_component' )
+			&& bp_is_user() && bp_is_current_component( 'listings' );
+		if ( $on_account || $on_bp_tab ) {
+			wp_enqueue_style( 'spd-membership-report' );
 		}
 	}
 

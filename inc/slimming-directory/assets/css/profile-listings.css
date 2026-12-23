@@ -1,0 +1,382 @@
+/**
+ * BuddyBoss profile → Listings tab (rtcl-buddyboss renders CL's My Account content there).
+ * Loaded by BuddyBoss/ProfileListingsTab.php on that tab only. Off: spd_bp_listings_css.
+ *
+ * CL sizes this area for its own full-width /my-account/ page and switches layout by *window*
+ * width. Inside the BuddyBoss profile the column is much narrower (profile sidebar, side panel),
+ * so the table overflowed off the page. Here the layout follows the *content* width instead
+ * (container query): a compact table when there is room, one card per listing when not.
+ */
+
+/* ---------- Frame: fit the BuddyBoss column, BuddyBoss-style card ---------- */
+
+body.bp-user .rtcl-MyAccount-wrap {
+	min-width: 0;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-MyAccount-content {
+	min-width: 0;
+	max-width: 100%;
+	padding: 20px;
+	background-color: #fff;
+	border: 1px solid var(--bb-content-border-color, #e7e9ec);
+	border-radius: var(--bb-block-radius, 10px);
+	container-type: inline-size;
+	container-name: spd-listings;
+}
+
+/* The card is the wrapper above; CL's inner boxes go flat so there is no box in a box. */
+body.bp-user .rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-manage-my-listings,
+body.bp-user .rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-favourite-listings {
+	background-color: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0;
+	max-width: 100%;
+	overflow: visible;
+}
+
+@media (max-width: 480px) {
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-MyAccount-content {
+		padding: 14px;
+	}
+}
+
+/* ---------- Filters: wrap instead of running off the edge ---------- */
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-action-wrap {
+	margin-bottom: 8px;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listings-search-form form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listings-search-form form > select {
+	flex: 1 1 170px !important;
+	width: auto;
+	max-width: 100%;
+	min-width: 0;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listings-search-form .rtcl-my-listings-search-keyword {
+	position: relative;
+	flex: 2 1 220px !important;
+	min-width: 0;
+	margin-left: 0;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listings-search-form .rtcl-form-control {
+	height: 44px;
+	min-height: 44px;
+	font-size: 14px;
+}
+
+/* ---------- Listing row content ---------- */
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table {
+	width: 100%;
+	table-layout: auto;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table th {
+	font-size: 12px;
+	letter-spacing: .04em;
+	color: #6b7280;
+	white-space: nowrap;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table th.title-cell,
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table td.title-cell {
+	min-width: 0;
+	max-width: none;
+	width: 100%;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .listing-thumb {
+	width: 72px;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .listing-thumb img {
+	display: block;
+	width: 72px;
+	max-width: 72px;
+	height: 72px;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table td a.listing-title {
+	display: block;
+	margin-right: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table td .rtcl-ad-details .rtcl-meta {
+	flex-wrap: wrap;
+	row-gap: 6px;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table td .rtcl-ad-details .rtcl-meta li {
+	min-width: 0;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-meta-categories-list {
+	overflow-wrap: anywhere;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-listing-analytics-meta {
+	margin-top: 10px;
+}
+
+/* BuddyBoss gives every <button> 10 px × 20 px padding and a solid fill, which crushed CL's 24 px button. */
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table button.rtcl-listing-analytics-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: auto;
+	min-height: 30px;
+	padding: 5px 12px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.2;
+	color: var(--rtcl-primary-color, #0078c8);
+	background-color: rgba(var(--rtcl-primary-rgb, 0, 120, 200), .08);
+	border: 1px solid rgba(var(--rtcl-primary-rgb, 0, 120, 200), .22);
+	border-radius: 999px;
+	box-shadow: none;
+	white-space: nowrap;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table button.rtcl-listing-analytics-btn:hover,
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table button.rtcl-listing-analytics-btn:focus-visible {
+	color: #fff;
+	background-color: var(--rtcl-primary-color, #0078c8);
+	border-color: var(--rtcl-primary-color, #0078c8);
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table td.status-cell span {
+	padding: 5px 10px;
+	font-size: 12px;
+}
+
+/* Row actions: always CL's desktop dropdown (CL turns it into an inline list by window width). */
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-actions-wrap {
+	position: relative;
+	width: auto;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-actions-wrap .rtcl-actions {
+	position: absolute !important;
+	top: 40px;
+	right: 0;
+	width: 190px;
+	flex-direction: column;
+	padding: 8px !important;
+	background-color: #fff;
+	border: 1px solid #eceef3;
+	border-radius: 12px;
+	box-shadow: 0 8px 28px rgba(16, 24, 40, .12) !important;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-actions-wrap .actions-dot {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-actions-wrap .rtcl-actions:not(.opened) {
+	display: none !important;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-actions-wrap .rtcl-actions.opened {
+	display: flex !important;
+	z-index: 30;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-actions-wrap .rtcl-actions:before {
+	content: none;
+}
+
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-actions-wrap .rtcl-actions a {
+	padding: 9px 10px !important;
+}
+
+/* The window-width toggle / mobile status line are replaced by the layouts below. */
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-my-listings-table-toggle-info,
+body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .listing-status-mobile {
+	display: none !important;
+}
+
+/* ---------- Wide column: compact table ---------- */
+
+@container spd-listings (min-width: 640px) {
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tr th,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tr td,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tr th.list-on-responsive,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tr td.list-on-responsive,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tr td.title-cell,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table td.status-cell {
+		display: table-cell !important;
+		min-width: 0;
+		margin: 0 !important;
+		padding: 14px 10px !important;
+		border: 0;
+		border-bottom: 1px solid #eef0f3;
+		vertical-align: middle;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tr > *:first-child {
+		padding-left: 0 !important;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tr > *:last-child {
+		padding-right: 0 !important;
+		text-align: right;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table td.list-on-responsive {
+		font-size: 14px;
+		white-space: nowrap;
+	}
+}
+
+/* ---------- Narrow column (profile sidebar, tablet, phone): one card per listing ---------- */
+
+@container spd-listings (max-width: 639.98px) {
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody {
+		display: block;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table thead {
+		display: none;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 6px 14px;
+		padding: 16px 0;
+		border-bottom: 1px solid #eef0f3;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr:last-child {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr:first-child {
+		padding-top: 8px;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.list-on-responsive,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.title-cell,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.status-cell {
+		display: block !important;
+		width: auto;
+		min-width: 0 !important;
+		max-width: none;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		background: none !important;
+		text-align: left;
+	}
+
+	/* Line 1: photo · title/meta · actions. */
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td:first-child {
+		order: 1;
+		flex: 0 0 auto;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.title-cell {
+		order: 2;
+		flex: 1 1 0;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td:last-child {
+		order: 3;
+		flex: 0 0 auto;
+		font-size: 0; /* hide the "Action:" label space */
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td:last-child::before {
+		content: none;
+	}
+
+	/* Line 2: price · expiry · status as a light info strip. */
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr::after {
+		content: "";
+		order: 4;
+		flex: 0 0 100%;
+		height: 0;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.price-cell,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.list-on-responsive:not(:last-child) {
+		order: 5;
+		flex: 1 1 auto;
+		padding: 8px 12px !important;
+		background-color: #f6f7f9 !important;
+		border-radius: 8px !important;
+		font-size: 14px;
+		line-height: 1.3;
+		color: #111827;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.list-on-responsive:not(:last-child)::before {
+		content: attr(data-column);
+		display: block;
+		margin-bottom: 3px;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: .04em;
+		text-transform: uppercase;
+		color: #6b7280;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .rtcl-meta-categories-list {
+		white-space: normal;
+		text-overflow: clip;
+		overflow: visible;
+	}
+
+	/* No price set (professional listings): drop the empty box. */
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.price-cell:not(:has(*)) {
+		display: none !important;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table tbody tr td.status-cell span {
+		display: inline-block;
+	}
+}
+
+@container spd-listings (max-width: 380px) {
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .listing-thumb,
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table .listing-thumb img {
+		width: 56px;
+		max-width: 56px;
+		height: 56px;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-manage-my-listings .rtcl-my-listing-table td a.listing-title {
+		font-size: 15px;
+	}
+}

@@ -62,6 +62,7 @@ final class Plugin {
 			BuddyBoss\SingleLogin::init();
 			BuddyBoss\HomeLanding::init();
 			BuddyBoss\CleanLogin::init();
+			BuddyBoss\ProfileListingsTab::init();
 		}
 	}
 
