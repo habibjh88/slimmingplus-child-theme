@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF4FC"/><stop offset="1" stop-color="#D7EAF8"/></linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0A2540" flood-opacity=".13"/></filter>
+    <pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#0078C8" fill-opacity=".12"/></pattern>
+  </defs>
+  <rect width="720" height="420" fill="url(#bg)"/>
+  <rect x="470" y="0" width="250" height="420" fill="url(#d)"/>
+  <circle cx="610" cy="70" r="120" fill="#0078C8" fill-opacity=".06"/>
+  <!-- post 1 -->
+  <g filter="url(#s)"><rect x="70" y="64" width="400" height="150" rx="20" fill="#fff"/></g>
+  <circle cx="114" cy="106" r="22" fill="#FFB199"/><circle cx="114" cy="100" r="7" fill="#fff" fill-opacity=".9"/><path d="M101 118a13 10 0 0 1 26 0z" fill="#fff" fill-opacity=".9"/>
+  <rect x="148" y="94" width="130" height="11" rx="5.5" fill="#0F1F33" fill-opacity=".85"/>
+  <rect x="148" y="113" width="84" height="9" rx="4.5" fill="#9AA8B8"/>
+  <rect x="380" y="93" width="70" height="24" rx="12" fill="#E8F2FB"/><text x="415" y="109" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#0078C8">Group</text>
+  <rect x="94" y="144" width="340" height="10" rx="5" fill="#D9E1EA"/>
+  <rect x="94" y="162" width="270" height="10" rx="5" fill="#D9E1EA"/>
+  <path d="M104 192c-3.5-4.5-10-2-10 3 0 4.5 10 10 10 10s10-5.5 10-10c0-5-6.5-7.5-10-3z" fill="#FF7A59"/>
+  <rect x="122" y="191" width="28" height="9" rx="4.5" fill="#9AA8B8"/>
+  <path d="M170 188h18a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-10l-6 5v-5h-2a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill="none" stroke="#9AA8B8" stroke-width="2.4"/>
+  <rect x="200" y="191" width="22" height="9" rx="4.5" fill="#9AA8B8"/>
+  <!-- post 2 -->
+  <g filter="url(#s)"><rect x="150" y="238" width="400" height="130" rx="20" fill="#fff"/></g>
+  <circle cx="194" cy="280" r="22" fill="#7FDDBE"/><circle cx="194" cy="274" r="7" fill="#fff" fill-opacity=".9"/><path d="M181 292a13 10 0 0 1 26 0z" fill="#fff" fill-opacity=".9"/>
+  <rect x="228" y="268" width="110" height="11" rx="5.5" fill="#0F1F33" fill-opacity=".85"/>
+  <rect x="228" y="287" width="70" height="9" rx="4.5" fill="#9AA8B8"/>
+  <rect x="174" y="318" width="330" height="10" rx="5" fill="#D9E1EA"/>
+  <rect x="174" y="336" width="220" height="10" rx="5" fill="#D9E1EA"/>
+  <!-- goal ring -->
+  <g filter="url(#s)"><rect x="500" y="96" width="170" height="176" rx="20" fill="#fff"/></g>
+  <circle cx="585" cy="168" r="42" fill="none" stroke="#E8F2FB" stroke-width="12"/>
+  <circle cx="585" cy="168" r="42" fill="none" stroke="#19B88A" stroke-width="12" stroke-linecap="round" stroke-dasharray="190 264" transform="rotate(-90 585 168)"/>
+  <path d="M574 168l8 8 15-16" fill="none" stroke="#0F1F33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="585" y="240" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#0F1F33">Weekly goal</text>
+  <text x="585" y="258" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#5B6B80">On track</text>
+</svg>

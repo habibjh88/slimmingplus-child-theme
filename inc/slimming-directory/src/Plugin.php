@@ -28,6 +28,9 @@ final class Plugin {
 		// Partnerships enquiry form limits (no-op without Elementor Pro).
 		Elementor\EnquiryForm::init();
 
+		// Landing page: no empty "Featured professionals" band (no-op without Elementor).
+		Elementor\LandingSections::init();
+
 		if ( ! self::cl_active() ) {
 			return;
 		}
@@ -37,9 +40,11 @@ final class Plugin {
 		Cl\Emails::init();
 		Cl\PlanGatingSeo::init();
 		Cl\UpgradeCta::init();
+		Cl\LockedSectionNote::init();
 		Cl\ProfilePage::init();
 		Cl\Wording::init();
 		Cl\ListingCard::init();
+		Cl\SearchForm::init();
 		Cl\VerifiedBadge::init();
 		Cl\PageLayout::init();
 		Cl\GuestSession::init();

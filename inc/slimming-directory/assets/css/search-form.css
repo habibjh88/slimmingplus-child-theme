@@ -1,0 +1,334 @@
+/**
+ * Listing Search widget (src/Cl/SearchForm.php): one search bar with icons and dividers.
+ * Every selector is scoped to .spd-search (the widget root).
+ */
+
+.spd-search {
+	--spd-s-brand: #0078c8;
+	--spd-s-brand-dark: #0065a9;
+	--spd-s-text: #0f172a;
+	--spd-s-muted: #64748b;
+	--spd-s-line: #e2e8f0;
+	--spd-s-height: 50px;
+}
+
+/* The bar */
+.spd-search .rtcl-widget-search-form > .rtcl-row {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	margin: 0;
+	padding: 6px;
+	background: #fff;
+	border: 1px solid #d9e2ec;
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -16px rgba(15, 23, 42, 0.22);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.spd-search .rtcl-widget-search-form > .rtcl-row:focus-within {
+	border-color: rgba(0, 120, 200, 0.55);
+	box-shadow: 0 0 0 4px rgba(0, 120, 200, 0.1), 0 10px 28px -16px rgba(15, 23, 42, 0.22);
+}
+
+/* Fields */
+.spd-search .rtcl-row > .ws-item {
+	position: relative;
+	flex: 1 1 0;
+	width: auto;
+	max-width: none;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.spd-search .rtcl-row > .ws-text {
+	flex-grow: 1.25;
+}
+
+/* CL gives the keyword field a 260px minimum; the bar sizes its fields itself. */
+.spd-search .rtcl-widget-search-form > .rtcl-row > .ws-item {
+	min-width: 0;
+}
+
+.spd-search .rtcl-row > .ws-item + .ws-item:not(.ws-button)::before {
+	content: "";
+	position: absolute;
+	top: 12px;
+	bottom: 12px;
+	left: 0;
+	z-index: 1;
+	width: 1px;
+	background: var(--spd-s-line);
+	pointer-events: none;
+}
+
+.spd-search .location-field-wrapper,
+.spd-search .rt-autocomplete-wrapper,
+.spd-search .keywords-field-wrapper {
+	position: relative;
+	height: 100%;
+}
+
+.spd-search .rtcl-row .rtcl-form-control {
+	display: block;
+	width: 100%;
+	height: var(--spd-s-height);
+	min-height: 0;
+	margin: 0;
+	padding: 0 14px 0 44px;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: var(--spd-s-height);
+	color: var(--spd-s-text);
+	background-color: transparent;
+	background-repeat: no-repeat;
+	background-position: 15px center;
+	background-size: 18px 18px;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: none;
+	text-overflow: ellipsis;
+	transition: background-color 0.15s ease;
+}
+
+.spd-search .rtcl-row .rtcl-form-control::placeholder {
+	color: var(--spd-s-muted);
+	opacity: 1;
+}
+
+.spd-search .rtcl-row .rtcl-form-control:hover {
+	background-color: #f6f8fb;
+}
+
+.spd-search .rtcl-row .rtcl-form-control:focus {
+	background-color: #f1f6fb;
+	border: 0;
+	outline: none;
+	box-shadow: none;
+}
+
+.spd-search .rtcl-row .rtcl-form-control:focus-visible {
+	box-shadow: inset 0 0 0 2px rgba(0, 120, 200, 0.45);
+}
+
+/* Field icons */
+.spd-search .ws-location .rtcl-form-control {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E");
+}
+
+.spd-search .ws-text .rtcl-form-control {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+/* Category list: own chevron, category icon */
+.spd-search .ws-category select.rtcl-form-control {
+	padding-right: 38px;
+	cursor: pointer;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-position: 15px center, right 14px center;
+	background-size: 18px 18px, 16px 16px;
+}
+
+.spd-search .ws-category select.rtcl-form-control.spd-is-empty {
+	color: var(--spd-s-muted);
+}
+
+.spd-search .ws-category select.rtcl-form-control option {
+	color: var(--spd-s-text);
+}
+
+.spd-search .ws-category select.rtcl-form-control::-ms-expand {
+	display: none;
+}
+
+/* Search button */
+.spd-search .rtcl-row > .ws-button {
+	flex: 0 0 auto;
+	margin-left: 6px;
+}
+
+.spd-search .ws-button .rtcl-action-buttons {
+	height: 100%;
+}
+
+.spd-search .ws-button .rtcl-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	height: var(--spd-s-height);
+	margin: 0;
+	padding: 0 26px;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0;
+	text-transform: none;
+	color: #fff;
+	background: var(--spd-s-brand);
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 6px 16px -8px rgba(0, 120, 200, 0.8);
+	cursor: pointer;
+	transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.spd-search .ws-button .rtcl-btn::before {
+	content: "";
+	flex: 0 0 18px;
+	width: 18px;
+	height: 18px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.spd-search .ws-button .rtcl-btn:hover,
+.spd-search .ws-button .rtcl-btn:focus {
+	color: #fff;
+	background: var(--spd-s-brand-dark);
+}
+
+.spd-search .ws-button .rtcl-btn:focus-visible {
+	outline: 2px solid var(--spd-s-brand);
+	outline-offset: 2px;
+}
+
+.spd-search .ws-button .rtcl-btn:active {
+	transform: translateY(1px);
+}
+
+/* Loading spinner: inside the field, not under it */
+.spd-search .rtcl-icon-spinner {
+	position: absolute;
+	top: 50%;
+	right: 14px;
+	margin-top: -8px;
+	font-size: 16px;
+	line-height: 16px;
+	color: #94a3b8;
+}
+
+/* Suggestions (search-form.js moves the list into the field wrapper) */
+.spd-search .spd-search-menu.ui-autocomplete {
+	position: absolute;
+	z-index: 60;
+	box-sizing: border-box;
+	min-width: 100%;
+	max-width: 360px;
+	max-height: 300px;
+	margin: 8px 0 0;
+	padding: 6px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	list-style: none;
+	background: #fff;
+	border: 1px solid var(--spd-s-line);
+	border-radius: 12px;
+	box-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.28);
+}
+
+.spd-search .spd-search-menu .ui-menu-item {
+	margin: 0;
+	padding: 9px 12px;
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--spd-s-text);
+	background: none;
+	border: 0;
+	border-radius: 8px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.spd-search .spd-search-menu .ui-menu-item .ui-menu-item-wrapper,
+.spd-search .spd-search-menu .ui-menu-item .ui-state-active {
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	background: none;
+	border: 0;
+}
+
+.spd-search .spd-search-menu .ui-menu-item:hover,
+.spd-search .spd-search-menu .ui-menu-item.spd-is-active,
+.spd-search .spd-search-menu .ui-menu-item:has(.ui-state-active) {
+	color: var(--spd-s-brand-dark);
+	background: #eef5fb;
+}
+
+/* Tablet: location + category, then keyword + button */
+@media (max-width: 1024px) {
+	.spd-search .rtcl-widget-search-form > .rtcl-row {
+		flex-wrap: wrap;
+		row-gap: 6px;
+	}
+
+	.spd-search .rtcl-row > .ws-location,
+	.spd-search .rtcl-row > .ws-category {
+		flex: 1 1 50%;
+	}
+
+	.spd-search .rtcl-row > .ws-text {
+		flex: 1 1 0;
+	}
+
+	.spd-search .rtcl-row > .ws-text::before {
+		display: none;
+	}
+
+	.spd-search .rtcl-row > .ws-text {
+		border-top: 1px solid var(--spd-s-line);
+		padding-top: 6px;
+	}
+
+	.spd-search .rtcl-row > .ws-button {
+		border-top: 1px solid var(--spd-s-line);
+		padding-top: 6px;
+	}
+}
+
+/* Phone: one field per row */
+@media (max-width: 767px) {
+	.spd-search .rtcl-widget-search-form > .rtcl-row {
+		flex-direction: column;
+		row-gap: 0;
+	}
+
+	.spd-search .rtcl-row > .ws-item,
+	.spd-search .rtcl-row > .ws-location,
+	.spd-search .rtcl-row > .ws-category,
+	.spd-search .rtcl-row > .ws-text {
+		flex: 0 0 auto;
+		width: 100%;
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.spd-search .rtcl-row > .ws-item + .ws-item:not(.ws-button)::before {
+		display: block;
+		top: 0;
+		right: 12px;
+		bottom: auto;
+		left: 12px;
+		width: auto;
+		height: 1px;
+	}
+
+	.spd-search .rtcl-row > .ws-button {
+		margin: 6px 0 0;
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.spd-search .spd-search-menu.ui-autocomplete {
+		max-width: none;
+	}
+}

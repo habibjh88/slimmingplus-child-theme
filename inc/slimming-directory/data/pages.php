@@ -45,7 +45,11 @@ return [
 		'public'    => true,
 		// 5: full landing page with the member login form; served at / for visitors
 		// (src/BuddyBoss/HomeLanding.php, client 2026-12-22 "like facebook.com").
-		'revision'  => 5,
+		// 6: redesign (illustrations in elementor-templates/assets/, Animated Headline, Call to Action).
+		// 7: card columns used the widget animation key and stayed invisible; featured band hidden while empty.
+		// 8: partnerships banner no longer zooms on hover.
+		// 9: search form uses the Auto Suggestion style (one location field, one category list).
+		'revision'  => 9,
 	],
 	[
 		'key'     => 'login',

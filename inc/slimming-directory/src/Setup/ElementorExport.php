@@ -6,6 +6,8 @@
  * token that is resolved on the site at import time (see data/elementor-templates.php):
  *   "spd:term:rtcl_category:fitness"      → the term id
  *   "spd:term_url:rtcl_category:fitness"  → the term archive URL (relative)
+ *   "spd:asset:hero-bg.svg"               → URL of elementor-templates/assets/hero-bg.svg in
+ *                                            this child theme (decorative images of the exports)
  *
  * @package SlimmingPlus\Directory
  */
@@ -18,6 +20,9 @@ final class ElementorExport {
 
 	/** Taxonomies a token may point to. */
 	const TAXONOMIES = [ 'rtcl_category', 'rtcl_location', 'rtcl_tag' ];
+
+	/** Image types an asset token may point to. */
+	const ASSET_PATTERN = '/^spd:asset:([a-z0-9-]+\\.(?:svg|png|jpe?g|webp))$/';
 
 	/** Largest export file read (bytes). */
 	const MAX_BYTES = 524288;
@@ -85,6 +90,9 @@ final class ElementorExport {
 		if ( ! is_string( $value ) || 0 !== strpos( $value, 'spd:' ) ) {
 			return $value;
 		}
+		if ( preg_match( self::ASSET_PATTERN, $value, $m ) ) {
+			return self::asset_url( $m[1], $missing );
+		}
 		if ( ! preg_match( '/^spd:(term|term_url):([a-z_]+):([a-z0-9-]+)$/', $value, $m ) || ! in_array( $m[2], self::TAXONOMIES, true ) ) {
 			return $value;
 		}
@@ -101,5 +109,24 @@ final class ElementorExport {
 		$link = get_term_link( $term );
 
 		return is_wp_error( $link ) ? '' : wp_make_link_relative( $link );
+	}
+
+	/**
+	 * URL of an image in the child theme's elementor-templates/assets/ folder.
+	 *
+	 * @param string $file    File name (already matched against ASSET_PATTERN).
+	 * @param array  $missing Collects "asset:<file>" when the file does not exist.
+	 *
+	 * @return string
+	 */
+	private static function asset_url( $file, array &$missing ) {
+		$dir = '/elementor-templates/assets/' . $file;
+		if ( ! is_readable( dirname( SPD_PATH, 2 ) . $dir ) ) {
+			$missing[] = 'asset:' . $file;
+
+			return '';
+		}
+
+		return get_stylesheet_directory_uri() . $dir;
 	}
 }

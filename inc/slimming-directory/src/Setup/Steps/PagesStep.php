@@ -280,8 +280,8 @@ final class PagesStep extends Step {
 		$missing  = [];
 		$elements = ElementorExport::resolve( $export['content'], $missing );
 		if ( $missing ) {
-			/* translators: %s: comma-separated list of taxonomy:slug */
-			return $this->row( self::SKIP, $label, sprintf( __( 'Unknown terms: %s (run the terms step or fix the export).', 'slimming-plus' ), implode( ', ', array_unique( $missing ) ) ) );
+			/* translators: %s: comma-separated list of taxonomy:slug or asset:file */
+			return $this->row( self::SKIP, $label, sprintf( __( 'Unknown terms or missing images: %s (run the terms step or fix the export).', 'slimming-plus' ), implode( ', ', array_unique( $missing ) ) ) );
 		}
 
 		return [

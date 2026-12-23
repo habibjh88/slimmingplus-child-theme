@@ -31,6 +31,7 @@ final class AdminPage {
 		add_action( 'admin_menu', [ __CLASS__, 'menu' ] );
 		add_action( 'admin_post_' . self::ACTION, [ __CLASS__, 'handle_run' ] );
 		add_action( 'admin_notices', [ __CLASS__, 'pending_notice' ] );
+		DemoContent::init();
 	}
 
 	/**
@@ -144,6 +145,7 @@ final class AdminPage {
 
 		if ( Plugin::cl_active() ) {
 			CsvImport::render_help();
+			DemoContent::render_box();
 		}
 
 		self::render_log();

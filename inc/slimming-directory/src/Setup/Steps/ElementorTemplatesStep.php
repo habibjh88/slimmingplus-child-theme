@@ -108,8 +108,8 @@ final class ElementorTemplatesStep extends Step {
 			$missing = [];
 			$content = ElementorExport::resolve( $def['content'], $missing );
 			if ( $missing ) {
-				/* translators: %s: comma-separated list of taxonomy:slug */
-				$rows[] = $this->row( self::SKIP, $label, sprintf( __( 'Unknown terms: %s (run the terms step or fix the template).', 'slimming-plus' ), implode( ', ', array_unique( $missing ) ) ) );
+				/* translators: %s: comma-separated list of taxonomy:slug or asset:file */
+				$rows[] = $this->row( self::SKIP, $label, sprintf( __( 'Unknown terms or missing images: %s (run the terms step or fix the template).', 'slimming-plus' ), implode( ', ', array_unique( $missing ) ) ) );
 				continue;
 			}
 
