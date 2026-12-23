@@ -399,7 +399,7 @@
 							"settings": {
 								"text": "Find a professional",
 								"link": {
-									"url": "/listings/",
+									"url": "spd:url:/listings/",
 									"is_external": "",
 									"nofollow": "",
 									"custom_attributes": ""
@@ -1780,7 +1780,7 @@
 												"description": "For nutritionists, trainers, coaches, therapists and other wellbeing experts. Get a free listing, claim your profile and upgrade for more.",
 												"button": "Join as a professional",
 												"link": {
-													"url": "/join-as-professional/",
+													"url": "spd:url:/join-as-professional/",
 													"is_external": "",
 													"nofollow": "",
 													"custom_attributes": ""
@@ -4101,7 +4101,7 @@
 											"settings": {
 												"text": "See all professionals",
 												"link": {
-													"url": "/listings/",
+													"url": "spd:url:/listings/",
 													"is_external": "",
 													"nofollow": "",
 													"custom_attributes": ""
@@ -4481,7 +4481,7 @@
 											"settings": {
 												"text": "See all professionals",
 												"link": {
-													"url": "/listings/",
+													"url": "spd:url:/listings/",
 													"is_external": "",
 													"nofollow": "",
 													"custom_attributes": ""
@@ -4712,7 +4712,7 @@
 								"description": "National organisations can sponsor a directory category and show their brand to everyone looking for help in that area.",
 								"button": "About partnerships",
 								"link": {
-									"url": "/partnerships/",
+									"url": "spd:url:/partnerships/",
 									"is_external": "",
 									"nofollow": "",
 									"custom_attributes": ""
@@ -5801,7 +5801,7 @@
 									"sizes": []
 								},
 								"link": {
-									"url": "/join-as-professional/",
+									"url": "spd:url:/join-as-professional/",
 									"is_external": "",
 									"nofollow": "",
 									"custom_attributes": ""

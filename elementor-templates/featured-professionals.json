@@ -85,7 +85,7 @@
 							"isInner": false,
 							"settings": {
 								"text": "Find a professional",
-								"link": { "url": "/listings/", "is_external": "", "nofollow": "", "custom_attributes": "" },
+								"link": { "url": "spd:url:/listings/", "is_external": "", "nofollow": "", "custom_attributes": "" },
 								"align": "center",
 								"_margin": { "unit": "px", "top": "30", "right": "0", "bottom": "0", "left": "0", "isLinked": false }
 							},

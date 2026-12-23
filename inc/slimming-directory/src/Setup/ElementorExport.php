@@ -8,6 +8,8 @@
  *   "spd:term_url:rtcl_category:fitness"  → the term archive URL (relative)
  *   "spd:asset:hero-bg.svg"               → URL of elementor-templates/assets/hero-bg.svg in
  *                                            this child theme (decorative images of the exports)
+ *   "spd:url:/listings/"                  → home_url( '/listings/' ), relative (works when
+ *                                            WordPress lives in a subfolder; never "/listings/")
  *
  * @package SlimmingPlus\Directory
  */
@@ -23,6 +25,9 @@ final class ElementorExport {
 
 	/** Image types an asset token may point to. */
 	const ASSET_PATTERN = '/^spd:asset:([a-z0-9-]+\\.(?:svg|png|jpe?g|webp))$/';
+
+	/** Site paths a url token may point to (lower-case slugs, no "..", no query). */
+	const URL_PATTERN = '#^spd:url:(/(?:[a-z0-9-]+/)*)$#';
 
 	/** Largest export file read (bytes). */
 	const MAX_BYTES = 524288;
@@ -92,6 +97,9 @@ final class ElementorExport {
 		}
 		if ( preg_match( self::ASSET_PATTERN, $value, $m ) ) {
 			return self::asset_url( $m[1], $missing );
+		}
+		if ( preg_match( self::URL_PATTERN, $value, $m ) ) {
+			return wp_make_link_relative( home_url( $m[1] ) );
 		}
 		if ( ! preg_match( '/^spd:(term|term_url):([a-z_]+):([a-z0-9-]+)$/', $value, $m ) || ! in_array( $m[2], self::TAXONOMIES, true ) ) {
 			return $value;

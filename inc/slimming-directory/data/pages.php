@@ -49,7 +49,8 @@ return [
 		// 7: card columns used the widget animation key and stayed invisible; featured band hidden while empty.
 		// 8: partnerships banner no longer zooms on hover.
 		// 9: search form uses the Auto Suggestion style (one location field, one category list).
-		'revision'  => 9,
+		// 10: links are spd:url: tokens, so they work when WordPress lives in a subfolder.
+		'revision'  => 10,
 	],
 	[
 		'key'     => 'login',
