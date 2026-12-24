@@ -140,11 +140,11 @@ $spd_link = static function ( $key ) use ( $spd_links ) {
 							printf(
 								/* translators: %s: link to the terms page */
 								esc_html__( 'I accept the %s.', 'slimming-plus' ),
-								'<a href="' . esc_url( $spd_link( 'terms' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'terms of service', 'slimming-plus' ) . '</a>'
+								'<a href="' . esc_url( $spd_link( 'terms' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Terms and Conditions', 'slimming-plus' ) . '</a>'
 							);
 							?>
 						<?php else : ?>
-							<?php esc_html_e( 'I accept the terms of service.', 'slimming-plus' ); ?>
+							<?php esc_html_e( 'I accept the Terms and Conditions.', 'slimming-plus' ); ?>
 						<?php endif; ?>
 						<?php if ( $spd_link( 'privacy' ) ) : ?>
 							<a href="<?php echo esc_url( $spd_link( 'privacy' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'slimming-plus' ); ?></a>

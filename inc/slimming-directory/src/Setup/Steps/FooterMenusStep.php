@@ -8,7 +8,8 @@
  * this step creates a new menu (or adopts one with the same name) and puts it in the area as
  * one Navigation Menu widget. The old widgets go to Inactive Widgets and the old menus stay,
  * so an admin can switch back. Each area is set once: an area an admin has changed (also back
- * to the old menus), or a menu an admin deleted, is kept as it is. Items of a menu that already exists are never changed.
+ * to the old menus), or a menu an admin deleted, is kept as it is. Items of a menu that already exists
+ * are never changed; an item marked "added" is appended to it once.
  *
  * @package SlimmingPlus\Directory
  */
@@ -21,6 +22,9 @@ final class FooterMenusStep extends Step {
 
 	/** Option: setup key => menu term id of the menus this step created or adopted. */
 	const OPTION_MENUS = 'spd_setup_footer_menus';
+
+	/** Option: "column|page slug" of the "added" items already handled (one an admin removes stays removed). */
+	const OPTION_ADDED = 'spd_setup_footer_menu_adds';
 
 	/** BuddyBoss nav slug format (letters, digits, dash, underscore). */
 	const BP_SLUG = '/^[a-z0-9_-]{1,40}$/';
@@ -91,6 +95,7 @@ final class FooterMenusStep extends Step {
 			$state = $this->area_state( $def, $own_id );
 			if ( 'ours' === $state ) {
 				$rows[] = $this->row( self::OK, $label, $def['menu'] );
+				$rows   = array_merge( $rows, $this->add_items( $def, $own_id, $label, $write ) );
 				continue;
 			}
 			if ( 'original' !== $state || $own_id ) {
@@ -123,6 +128,7 @@ final class FooterMenusStep extends Step {
 				continue;
 			}
 			$rows[] = $this->row( self::CREATE, $label, $def['menu'] );
+			$rows   = array_merge( $rows, $this->add_items( $def, $menu_id, $label, true ) );
 		}
 
 		if ( $write && $changed ) {
@@ -213,6 +219,57 @@ final class FooterMenusStep extends Step {
 		}
 
 		return (int) $menu_id;
+	}
+
+	/**
+	 * Append the "added" items to a menu of this step, once each. An item whose page the menu already
+	 * links to (a menu just created, or an admin's own link) is only marked as handled.
+	 *
+	 * @param array  $def     Column definition.
+	 * @param int    $menu_id Menu id.
+	 * @param string $label   Row label.
+	 * @param bool   $write   Apply changes (false = dry run).
+	 * @return array Result rows.
+	 */
+	private function add_items( array $def, $menu_id, $label, $write ) {
+		$rows   = [];
+		$done   = get_option( self::OPTION_ADDED, [] );
+		$done   = is_array( $done ) ? $done : [];
+		$linked = [];
+		foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $menu_item ) {
+			if ( isset( $menu_item->type, $menu_item->object_id ) && 'post_type' === $menu_item->type ) {
+				$linked[] = (int) $menu_item->object_id;
+			}
+		}
+
+		foreach ( $def['items'] as $item ) {
+			$mark = $def['key'] . '|' . $item['slug'];
+			if ( empty( $item['added'] ) || in_array( $mark, $done, true ) ) {
+				continue;
+			}
+			$args = $this->item_args( $item );
+			if ( ! $args ) {
+				continue; // Page missing: tried again on the next run.
+			}
+			if ( ! in_array( $args['menu-item-object-id'], $linked, true ) ) {
+				if ( $write ) {
+					$args['menu-item-status'] = 'publish'; // No position: goes last.
+					$item_id                  = wp_update_nav_menu_item( (int) $menu_id, 0, $args );
+					if ( is_wp_error( $item_id ) || ! $item_id ) {
+						$rows[] = $this->row( self::ERROR, $label, __( 'Could not add a menu link.', 'slimming-plus' ) );
+						continue;
+					}
+				}
+				/* translators: %s: menu item title. */
+				$rows[] = $this->row( self::CREATE, $label, sprintf( __( 'Link "%s"', 'slimming-plus' ), $item['title'] ) );
+			}
+			$done[] = $mark;
+		}
+		if ( $write ) {
+			update_option( self::OPTION_ADDED, $done, false );
+		}
+
+		return $rows;
 	}
 
 	/**
@@ -309,7 +366,7 @@ final class FooterMenusStep extends Step {
 			}
 			$type = $item['type'] ?? '';
 			if ( 'page' === $type && sanitize_title( $item['slug'] ) === $item['slug'] ) {
-				$items[] = [ 'type' => 'page', 'slug' => $item['slug'], 'title' => sanitize_text_field( $item['title'] ) ];
+				$items[] = [ 'type' => 'page', 'slug' => $item['slug'], 'title' => sanitize_text_field( $item['title'] ), 'added' => ! empty( $item['added'] ) ];
 			} elseif ( 'bp' === $type && preg_match( self::BP_SLUG, $item['slug'] ) ) {
 				$items[] = [ 'type' => 'bp', 'slug' => $item['slug'], 'title' => sanitize_text_field( $item['title'] ) ];
 			} else {

@@ -9,6 +9,8 @@
  * page, or a setup page marked "public" in data/pages.php (e.g. Partnerships). No URL string matching, so
  * community URLs that merely contain a directory word stay private.
  *
+ * The Privacy Policy and Terms pages are always open: visitors must read them before they join.
+ *
  * Placeholder decision until the client answers (SlimmingPlus.md section 6): directory public.
  * Turn it off with: add_filter( 'spd_public_directory', '__return_false' );
  *
@@ -38,6 +40,10 @@ final class PublicDirectory {
 			return $allow;
 		}
 
+		if ( self::is_legal_request() ) {
+			return true;
+		}
+
 		/**
 		 * Whether logged-out visitors may see the directory on a Private Network.
 		 *
@@ -51,6 +57,31 @@ final class PublicDirectory {
 	}
 
 	/**
+	 * Is the current main query the Privacy Policy or Terms page (LegalPagesStep)?
+	 *
+	 * @return bool
+	 */
+	private static function is_legal_request() {
+		if ( is_404() || is_feed() || is_search() || self::is_community_request() ) {
+			return false;
+		}
+		$pages = \SlimmingPlus\Directory\Setup\Steps\LegalPagesStep::page_ids();
+
+		return $pages && is_page( $pages );
+	}
+
+	/**
+	 * BuddyBoss picks its page from the URL path, WordPress from the query string: on a community URL
+	 * with "?pagename=listings" both answer, and the community page would be shown. Never open those.
+	 *
+	 * @return bool
+	 */
+	private static function is_community_request() {
+		return ( function_exists( 'bp_current_component' ) && bp_current_component() )
+			|| ( function_exists( 'is_buddypress' ) && is_buddypress() );
+	}
+
+	/**
 	 * Is the current main query a public directory page?
 	 *
 	 * @return bool
@@ -59,10 +90,7 @@ final class PublicDirectory {
 		if ( ! function_exists( 'rtcl' ) || is_404() || is_feed() || is_search() ) {
 			return false;
 		}
-		// BuddyBoss picks its page from the URL path, WordPress from the query string: on a community URL
-		// with "?pagename=listings" both answer, and the community page would be shown. Never open those.
-		if ( ( function_exists( 'bp_current_component' ) && bp_current_component() )
-			|| ( function_exists( 'is_buddypress' ) && is_buddypress() ) ) {
+		if ( self::is_community_request() ) {
 			return false;
 		}
 		$cl = rtcl();

@@ -19,7 +19,7 @@ final class Migration {
 	/**
 	 * Bump when steps or their data change, so admins see "setup has pending changes".
 	 */
-	const SETUP_VERSION = '1.32.0';
+	const SETUP_VERSION = '1.33.0';
 
 	const OPTION_VERSION = 'spd_setup_version';
 	const OPTION_LOG     = 'spd_setup_log';
@@ -41,7 +41,8 @@ final class Migration {
 			new Steps\PagesStep(),
 			new Steps\ElementorTemplatesStep(),
 			new Steps\AjaxFilterStep(), // After FormsStep: the coverage field must be filterable first.
-			new Steps\FooterMenusStep(), // After PagesStep: links to the directory pages.
+			new Steps\LegalPagesStep(),
+			new Steps\FooterMenusStep(), // After PagesStep and LegalPagesStep: links to their pages.
 		];
 
 		/**

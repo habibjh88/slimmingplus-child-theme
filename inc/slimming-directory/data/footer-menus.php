@@ -16,8 +16,10 @@
  *                       other slug ("profile", "messages", "logout"…) only to signed-in members,
  *                       pointing at their own profile.
  *
- * Placeholder copy until the client sends theirs. Privacy Policy and Terms of Service are left
- * out while those pages are empty.
+ *          added:       optional; true = also put once into a menu this step made earlier, when it
+ *                       has no link to that page yet (every other item of an existing menu is left alone).
+ *
+ * Placeholder copy until the client sends theirs.
  *
  * @package SlimmingPlus\Directory
  */
@@ -73,6 +75,8 @@ return [
 		'items'    => [
 			[ 'type' => 'page', 'slug' => 'contact-us', 'title' => 'Contact us' ],
 			[ 'type' => 'page', 'slug' => 'partnerships', 'title' => 'Partner with us' ],
+			[ 'type' => 'page', 'slug' => 'privacy-policy', 'title' => 'Privacy Policy', 'added' => true ],
+			[ 'type' => 'page', 'slug' => 'terms-of-service', 'title' => 'Terms and Conditions', 'added' => true ],
 		],
 	],
 ];
