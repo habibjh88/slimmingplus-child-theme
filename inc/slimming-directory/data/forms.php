@@ -2,10 +2,13 @@
 /**
  * Setup data: Classified Listing form builder forms.
  *
- * PLACEHOLDER field list (R6, R8, R10) until the client confirms what free and paid listings show
- * (SlimmingPlus.md section 6). Plan gating (R4, R9, Phase 3): fields with 'membership_only' => true are
- * shown in the form and on the listing only while the owner has an active paid membership (CL Store
- * "Paid membership only" setting); free listings keep 'max_images' images (members get the package count).
+ * Plan gating (R4, R9, Phase 3; plans per field from the client, 2026-12-24): fields with
+ * 'membership_only' => true are shown in the form and on the listing only while the owner has an active paid
+ * membership (CL Store "Paid membership only" setting), and with 'plans' only for those packages ("Only these
+ * plans"); free listings keep 'max_images' images (members get the package count).
+ *   Free:     name, profession, short description, one photo, area, coverage, e-mail (needed by the enquiry form).
+ *   Enhanced: + phone, website, social links, bio, services, coverage areas, credentials, more photos.
+ *   Premium:  + video, FAQs, opening hours (and a larger gallery, Featured and Top: data/pricing.php).
  *
  * Form:  slug (match key, never renamed), title, make_default, replace_default (default-form slugs
  *        we may take over: CL's stock form), draft_forms (stock forms set to draft once,
@@ -13,9 +16,11 @@
  * Field: element (a CL form builder element; presets use their own meta name), and optional
  *        label, name (custom fields only), placeholder, help_message, required, options, fields (repeater), rows,
  *        phone_default_country (2-letter code), membership_only (bool), max_images (images field, int),
+ *        plans (package keys of data/pricing.php; needs membership_only), max_repeat (repeater rows, int),
+ *        collapsable (repeater, bool: rows open and close on the listing page),
  *        add_to_existing (bool: added once to a form that already exists, at the end of its section).
  * A form that already exists (same slug) is never rebuilt: edit it in the form builder. Only membership_only,
- * max_images and add_to_existing fields are added to it once (FormsStep::upgrade_existing()); an admin change
+ * plans, max_images and add_to_existing fields are added to it once (FormsStep::upgrade_existing()); an admin change
  * (or removing the added field) is kept after that.
  *
  * @package SlimmingPlus\Directory
@@ -106,9 +111,22 @@ return [
 					[
 						'element'               => 'phone',
 						'phone_default_country' => 'gb',
+						'membership_only'       => true,
 					],
+					// Free on purpose: without an e-mail address CL shows no enquiry form. The address is not printed.
 					[ 'element' => 'email' ],
-					[ 'element' => 'website' ],
+					[
+						'element'         => 'website',
+						'membership_only' => true,
+					],
+					[
+						'element'         => 'business_hours',
+						'label'           => 'Opening hours',
+						'help_message'    => 'Optional. Leave it off if your work has no fixed hours.',
+						'membership_only' => true,
+						'plans'           => [ 'premium' ],
+						'add_to_existing' => true,
+					],
 				],
 			],
 			[
@@ -172,7 +190,23 @@ return [
 						'placeholder'     => 'YouTube or Vimeo link',
 						'help_message'    => 'Paste a YouTube or Vimeo link, e.g. https://youtu.be/abc123. Shown on upgraded listings.',
 						'membership_only' => true,
+						'plans'           => [ 'premium' ],
 						'add_to_existing' => true,
+					],
+					[
+						'element'         => 'repeater',
+						'name'            => 'sp_faqs',
+						'label'           => 'FAQs',
+						'help_message'    => 'Optional. Questions clients often ask you, with your answers.',
+						'max_repeat'      => 10,
+						'collapsable'     => true,
+						'membership_only' => true,
+						'plans'           => [ 'premium' ],
+						'add_to_existing' => true,
+						'fields'          => [
+							[ 'element' => 'text', 'name' => 'sp_faq_question', 'label' => 'Question', 'placeholder' => 'e.g. Do you offer online sessions?' ],
+							[ 'element' => 'textarea', 'name' => 'sp_faq_answer', 'label' => 'Answer', 'rows' => 3 ],
+						],
 					],
 				],
 			],
@@ -216,8 +250,9 @@ return [
 										[ 'title' => 'Regulatory registrations', 'fields' => [ 'sp_registrations' ] ],
 									],
 								],
-								// Videos (R22) and photos, paid plans only.
+								// Videos (R22, Premium) and photos (paid plans).
 								[ 'key' => 'gallery', 'title' => 'Gallery', 'fields' => [ 'shortcode:spd_profile_gallery' ] ],
+								[ 'key' => 'faqs', 'since' => '1.34.0', 'title' => 'Frequently asked questions', 'css_class' => 'spd-sl-faqs', 'fields' => [ 'sp_faqs' ] ],
 								[ 'key' => 'coverage', 'title' => 'Location and coverage', 'fields' => [ 'sp_coverage', 'sp_coverage_areas', 'map' ] ],
 							],
 						],
@@ -233,6 +268,7 @@ return [
 								[ 'key' => 'actions', 'since' => '1.26.0', 'css_class' => 'spd-sl-actions', 'fields' => [ 'element:listing_actions' ] ],
 								[ 'key' => 'claim', 'css_class' => 'spd-sl-claim', 'fields' => [ 'shortcode:spd_profile_claim' ] ],
 								[ 'key' => 'contact', 'id' => 'spd-contact', 'css_class' => 'spd-sl-contact', 'fields' => [ 'element:listing_contact' ] ],
+								[ 'key' => 'hours', 'since' => '1.34.0', 'title' => 'Opening hours', 'css_class' => 'spd-sl-hours', 'fields' => [ '_rtcl_bhs' ] ],
 								[ 'key' => 'social', 'title' => 'Follow', 'css_class' => 'spd-sl-social', 'fields' => [ '_rtcl_social_profiles' ] ],
 							],
 						],

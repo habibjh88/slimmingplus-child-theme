@@ -4,7 +4,8 @@
  * "Category sponsorship" plans (Store 3.2.4.1+, `RtclStore\Sponsorship\Sponsorship`).
  *
  * A package is matched by its setup key (post meta). A missing package is created once;
- * an existing one is never changed, and one an admin deleted is not created again.
+ * an existing one is never changed, and one an admin deleted is not created again. Only a description
+ * that is still an earlier setup text ("replaces") gets the current text.
  *
  * Packages are written with wp_insert_post() + post meta outside an admin POST, so CL/Pro/Store
  * save_post handlers (which read $_POST) do nothing.
@@ -110,8 +111,16 @@ final class PricingStep extends Step {
 				continue;
 			}
 
-			$existing_id = $this->find( $def['key'] );
+			$existing_id = self::find( $def['key'] );
 			if ( $existing_id ) {
+				$current = trim( (string) get_post_meta( $existing_id, 'description', true ) );
+				if ( $current !== $def['description'] && in_array( $current, $def['replaces'], true ) ) {
+					if ( $write ) {
+						update_post_meta( $existing_id, 'description', wp_slash( $def['description'] ) );
+					}
+					$rows[] = $this->row( self::UPDATE, $label, __( 'New description (the old one was the setup text).', 'slimming-plus' ) );
+					continue;
+				}
 				$rows[] = $this->row( self::OK, $label, __( 'Exists; left as it is (edit it in Listings → Pricing).', 'slimming-plus' ) );
 				continue;
 			}
@@ -144,7 +153,7 @@ final class PricingStep extends Step {
 	 *
 	 * @return int Post id or 0.
 	 */
-	private function find( $key ) {
+	public static function find( $key ) {
 		$ids = get_posts(
 			[
 				'post_type'        => 'rtcl_pricing',
@@ -300,6 +309,7 @@ final class PricingStep extends Step {
 			'price'       => $price,
 			'days'        => $days,
 			'description' => $description,
+			'replaces'    => isset( $raw['replaces'] ) && is_array( $raw['replaces'] ) ? array_values( array_filter( array_map( 'trim', array_filter( $raw['replaces'], 'is_string' ) ) ) ) : [],
 			'order'       => isset( $raw['order'] ) ? absint( $raw['order'] ) : 0,
 			'regular_ads' => isset( $raw['regular_ads'] ) ? min( absint( $raw['regular_ads'] ), self::MAX_COUNT ) : 0,
 			'image_count' => isset( $raw['image_count'] ) ? min( absint( $raw['image_count'] ), self::MAX_COUNT ) : 0,

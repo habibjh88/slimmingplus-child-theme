@@ -11,7 +11,8 @@
  *         category (child category slug, data/terms.php), town (location slug, data/locations-uk.php),
  *         lat / lng, coverage (local, region, nationwide, online), areas, excerpt, bio, services,
  *         qualifications [ name, body, year ], memberships [ body, number ], registrations [ body, number ],
- *         featured / top / verified (bool), photos (gallery images, first = portrait), colour (RGB).
+ *         faqs [ question, answer ], hours [ day 0 (Sunday)-6 => "HH:MM-HH:MM" ], video (YouTube / Vimeo link)
+ *         (Premium only), featured / top / verified (bool), photos (gallery images, first = portrait), colour (RGB).
  *
  * @package SlimmingPlus\Directory
  */
@@ -35,6 +36,13 @@ return [
 		'qualifications' => [ [ 'BSc (Hons) Nutrition and Dietetics', 'Manchester Metropolitan University', '2012' ] ],
 		'memberships'    => [ [ 'British Dietetic Association', 'DEMO-BDA-1042' ] ],
 		'registrations'  => [ [ 'HCPC', 'DEMO-DT-30418' ] ],
+		'faqs'           => [
+			[ 'Do you offer online appointments?', 'Yes. Most follow-up sessions are by video call, so you can join from anywhere in the UK.' ],
+			[ 'Do I need a referral from my GP?', 'No, you can book directly. If you have a medical condition I may ask your permission to contact your GP.' ],
+			[ 'How many sessions will I need?', 'Most people start with three sessions over six weeks. We then decide together what comes next.' ],
+		],
+		'hours'          => [ 1 => '09:00-17:30', 2 => '09:00-17:30', 3 => '09:00-19:00', 4 => '09:00-17:30', 5 => '09:00-15:00' ],
+		'video'          => 'https://youtu.be/aqz-KE-bpKQ', // Big Buck Bunny, Blender Foundation (Creative Commons BY).
 		'featured'       => true,
 		'top'            => true,
 		'verified'       => true,
@@ -57,6 +65,11 @@ return [
 		'qualifications' => [ [ 'Level 3 Personal Trainer', 'Active IQ', '2016' ], [ 'Level 4 Weight Management', 'Active IQ', '2019' ] ],
 		'memberships'    => [ [ 'CIMSPA', 'DEMO-CIM-55120' ] ],
 		'registrations'  => [],
+		'faqs'           => [
+			[ 'I have never been to a gym. Is that a problem?', 'Not at all. Many clients start from zero, and the studio is private.' ],
+			[ 'Can I train online?', 'Yes. Online coaching includes a weekly video check-in and a plan you can follow at home.' ],
+		],
+		'hours'          => [ 1 => '06:30-20:00', 2 => '06:30-20:00', 3 => '06:30-20:00', 4 => '06:30-20:00', 5 => '06:30-18:00', 6 => '08:00-13:00' ],
 		'featured'       => true,
 		'top'            => true,
 		'verified'       => true,
@@ -79,6 +92,10 @@ return [
 		'qualifications' => [ [ 'PhD Human Nutrition', "King's College London", '2014' ], [ 'MSc Public Health Nutrition', 'University of Westminster', '2010' ] ],
 		'memberships'    => [ [ 'Association for Nutrition', 'DEMO-AFN-2231' ] ],
 		'registrations'  => [ [ 'UK Voluntary Register of Nutritionists', 'DEMO-RNutr-7781' ] ],
+		'faqs'           => [
+			[ 'Where are you based?', 'I work online with clients across the whole of the UK.' ],
+			[ 'What does the 12-week programme include?', "Six video consultations and a personal plan.\nYou can also send questions between sessions." ],
+		],
 		'featured'       => true,
 		'top'            => false,
 		'verified'       => true,

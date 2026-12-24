@@ -100,6 +100,47 @@
 	margin-right: 10px;
 }
 
+/* FAQs (Premium): CL's collapsible repeater; the question is the row heading, so both labels are hidden. */
+.spd-profile-page .spd-sl-faqs .rtcl-repeater-group-title,
+.spd-profile-page .spd-sl-faqs .rtcl-slf-repeater-field .rtcl-slf-label-wrap {
+	display: none !important;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-faqs .rtcl-sl-element .rtcl-slf-repeater-item {
+	min-height: 0;
+	padding: 14px 18px !important;
+	border-radius: 8px;
+}
+
+.spd-profile-page .spd-sl-faqs .rtcl-slf-repeater-field .rtcl-slf-value {
+	overflow-wrap: anywhere;
+}
+
+.spd-profile-page .spd-sl-faqs .item-heading {
+	font-size: 16px;
+	color: var(--spd-text);
+}
+
+.spd-profile-page .spd-sl-faqs .rtcl-repeater-content {
+	color: var(--spd-muted);
+	line-height: 1.6;
+}
+
+/* Opening hours (Premium): full-width table in the side column. */
+.spd-profile-page .spd-sl-hours table.rtclbh {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	font-size: 14px;
+}
+
+.spd-profile-page .spd-sl-hours table.rtclbh th,
+.spd-profile-page .spd-sl-hours table.rtclbh td {
+	padding: 6px 4px;
+	border: 0;
+	background: transparent;
+}
+
 /* Contact card: CL prints its own "Contact" heading. */
 .spd-profile-page .spd-sl-contact .rtcl-sl-section-header {
 	margin-bottom: 12px;
@@ -340,6 +381,11 @@
 
 .spd-gallery__item a:hover .spd-gallery__img {
 	transform: scale(1.03);
+}
+
+/* Space between videos and photos (a wrapper margin elsewhere removes the one on .spd-videos). */
+.spd-profile-page .spd-videos + .spd-gallery {
+	margin-top: 16px;
 }
 
 /* ---------- Claim box ---------- */

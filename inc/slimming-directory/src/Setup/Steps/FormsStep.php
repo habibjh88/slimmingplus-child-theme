@@ -5,7 +5,7 @@
  * A form is matched by slug. A missing form is built from CL's own field defaults
  * (AvailableFields) plus the overrides in the data file, and saved like CL's form import.
  * An existing form is never rebuilt: the admin owns it once it exists. Only the plan-gating marks
- * (membership_only, max_images) and the Ajax filter mark (filterable) are added to it, once per field
+ * (membership_only, plans, max_images) and the Ajax filter mark (filterable) are added to it, once per field
  * (upgrade_existing()).
  *
  * @package SlimmingPlus\Directory
@@ -460,6 +460,20 @@ final class FormsStep extends Step {
 		if ( ! empty( $def['membership_only'] ) && $this->gate_available() ) {
 			$field['membership_only'] = true;
 		}
+		if ( ! empty( $def['membership_only'] ) && ! empty( $def['plans'] ) && $this->plans_available() ) {
+			$plan_ids = $this->plan_ids( (array) $def['plans'] );
+			if ( $plan_ids ) {
+				$field['membership_pricing_ids'] = $plan_ids;
+			}
+		}
+		if ( 'repeater' === ( $field['element'] ?? '' ) ) {
+			if ( isset( $def['max_repeat'] ) ) {
+				$field['max_repeat_field'] = max( 1, min( 50, absint( $def['max_repeat'] ) ) );
+			}
+			if ( ! empty( $def['collapsable'] ) ) {
+				$field['collapsable'] = 'yes';
+			}
+		}
 		if ( ! empty( $def['filterable'] ) && array_key_exists( 'filterable', $field ) ) {
 			$field['filterable'] = true;
 		}
@@ -563,6 +577,10 @@ final class FormsStep extends Step {
 					}
 				}
 
+				if ( ! empty( $def['membership_only'] ) && ! empty( $def['plans'] ) ) {
+					$rows[] = $this->mark_plans( $fields[ $uuid ], (array) $def['plans'], $slug . '|' . $uuid . '|plans', $field_label, $done, $new, $changed );
+				}
+
 				// Ajax filter (CL Pro "Custom fields" item lists only fields marked filterable).
 				if ( ! empty( $def['filterable'] ) && array_key_exists( 'filterable', $fields[ $uuid ] ) ) {
 					$key = $slug . '|' . $uuid . '|filterable';
@@ -600,6 +618,11 @@ final class FormsStep extends Step {
 			}
 		}
 
+		if ( ! $write && $changed ) {
+			// Dry run: only this copy in memory, so apply_layout() can plan sections for the new fields. Never saved.
+			$form->fields   = $fields;
+			$form->sections = $form_sections;
+		}
 		if ( $write ) {
 			if ( $changed ) {
 				$form_id        = absint( $form->id );
@@ -619,6 +642,8 @@ final class FormsStep extends Step {
 						$ok = isset( $saved[ $uuid ] );
 					} elseif ( 'membership_only' === $mark ) {
 						$ok = ! empty( $saved[ $uuid ]['membership_only'] ) === ! empty( $fields[ $uuid ]['membership_only'] );
+					} elseif ( 'plans' === $mark ) {
+						$ok = $this->field_plans( $saved[ $uuid ] ?? [] ) === $this->field_plans( $fields[ $uuid ] ?? [] );
 					} elseif ( 'filterable' === $mark ) {
 						$ok = ! empty( $saved[ $uuid ]['filterable'] ) === ! empty( $fields[ $uuid ]['filterable'] );
 					} else {
@@ -635,6 +660,102 @@ final class FormsStep extends Step {
 		}
 
 		return $rows;
+	}
+
+	/**
+	 * Limit a paid-only field of an existing form to some packages ("Only these plans"), once.
+	 * Not remembered while a package is missing, so a later run can still do it.
+	 *
+	 * @param array    $field   Form field (by reference).
+	 * @param array    $plans   Package keys (data/pricing.php).
+	 * @param string   $key     Mark key.
+	 * @param string   $label   Row label.
+	 * @param string[] $done    Marks already applied.
+	 * @param string[] $new     Marks to remember (by reference).
+	 * @param bool     $changed Form changed (by reference).
+	 *
+	 * @return array Row.
+	 */
+	private function mark_plans( array &$field, array $plans, $key, $label, array $done, array &$new, &$changed ) {
+		if ( ! $this->plans_available() ) {
+			return $this->row( self::SKIP, $label, __( 'Only these plans: needs Classified Listing Store 3.2.4.1+.', 'slimming-plus' ) );
+		}
+		$names   = implode( ', ', array_map( 'sanitize_key', array_filter( $plans, 'is_string' ) ) );
+		$want    = $this->plan_ids( $plans );
+		$current = $this->field_plans( $field );
+		if ( $want && $current === $want ) {
+			$new[] = $key;
+
+			/* translators: %s: package keys */
+			return $this->row( self::OK, $label, sprintf( __( 'Only for: %s.', 'slimming-plus' ), $names ) );
+		}
+		if ( in_array( $key, $done, true ) || $current ) {
+			$new[] = $key;
+
+			return $this->row( self::KEEP, $label, __( 'Plans chosen by an admin; kept.', 'slimming-plus' ) );
+		}
+		if ( ! in_array( $field['membership_only'] ?? false, [ true, 'true', 1, '1', 'yes' ], true ) ) {
+			return $this->row( self::KEEP, $label, __( 'Not limited to a plan: the field is not marked Paid membership only.', 'slimming-plus' ) );
+		}
+		if ( ! $want ) {
+			/* translators: %s: package keys */
+			return $this->row( self::SKIP, $label, sprintf( __( 'Package not found (%s): open to every paid plan until it exists.', 'slimming-plus' ), $names ) );
+		}
+		$field['membership_pricing_ids'] = $want;
+		$new[]                           = $key;
+		$changed                         = true;
+
+		/* translators: %s: package keys */
+		return $this->row( self::UPDATE, $label, sprintf( __( 'Limit to: %s.', 'slimming-plus' ), $names ) );
+	}
+
+	/**
+	 * Package ids for setup keys (sorted); empty when any of them is missing, so a field is never
+	 * limited to only part of its plans.
+	 *
+	 * @param array $keys Package keys (data/pricing.php).
+	 *
+	 * @return int[]
+	 */
+	private function plan_ids( array $keys ) {
+		$ids = [];
+		foreach ( $keys as $key ) {
+			$id = is_string( $key ) ? PricingStep::find( sanitize_key( $key ) ) : 0;
+			if ( ! $id ) {
+				return [];
+			}
+			$ids[] = $id;
+		}
+		$ids = array_values( array_unique( $ids ) );
+		sort( $ids );
+
+		return $ids;
+	}
+
+	/**
+	 * Package ids a form field is limited to (sorted), empty = any paid plan.
+	 *
+	 * @param mixed $field Form field.
+	 *
+	 * @return int[]
+	 */
+	private function field_plans( $field ) {
+		if ( ! is_array( $field ) || ! $this->plans_available() ) {
+			return [];
+		}
+		$ids = array_map( 'intval', (array) call_user_func( [ self::GATE_CLASS, 'field_plan_ids' ], $field ) );
+		sort( $ids );
+
+		return $ids;
+	}
+
+	/**
+	 * Does Store's gate know "Only these plans"?
+	 *
+	 * @return bool
+	 */
+	private function plans_available() {
+		return $this->gate_available() && method_exists( self::GATE_CLASS, 'field_plan_ids' );
 	}
 
 	/**
@@ -678,6 +799,9 @@ final class FormsStep extends Step {
 			$new[]           = $key;
 			if ( ! empty( $field['membership_only'] ) ) {
 				$new[] = $slug . '|' . $uuid . '|membership_only';
+			}
+			if ( $this->field_plans( $field ) ) {
+				$new[] = $slug . '|' . $uuid . '|plans';
 			}
 			$changed = true;
 

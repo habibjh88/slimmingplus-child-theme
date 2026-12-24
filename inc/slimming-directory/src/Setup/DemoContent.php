@@ -126,7 +126,7 @@ final class DemoContent {
 			$have = self::installed();
 			foreach ( self::data() as $key => $pro ) {
 				if ( isset( $have[ $key ] ) ) {
-					$rows[] = self::row( Step::OK, $pro['name'], __( 'Already on the site.', 'slimming-plus' ) );
+					$rows[] = self::top_up( $pro, $have[ $key ] );
 					continue;
 				}
 				$rows[] = self::install_one( $pro, $staff_id );
@@ -249,7 +249,8 @@ final class DemoContent {
 			}
 		}
 
-		$count = count( self::installed() );
+		$have  = self::installed();
+		$count = count( $have );
 		$total = count( self::data() );
 		/* translators: 1: demo profiles on the site, 2: demo profiles available. */
 		echo '<p><strong>' . esc_html( sprintf( __( 'On this site: %1$d of %2$d demo profiles.', 'slimming-plus' ), $count, $total ) ) . '</strong></p>';
@@ -260,6 +261,11 @@ final class DemoContent {
 		} elseif ( $count < $total ) {
 			self::open_form( 'install' );
 			submit_button( $count ? __( 'Add the missing demo profiles', 'slimming-plus' ) : __( 'Install demo professionals', 'slimming-plus' ), 'secondary', 'submit', false );
+			echo '</form>';
+		} elseif ( self::outdated( $have ) ) {
+			echo '<p>' . esc_html__( 'These demo profiles come from an earlier version: some have no plan package or lack the newer example details (FAQs, opening hours, video).', 'slimming-plus' ) . '</p>';
+			self::open_form( 'install' );
+			submit_button( __( 'Update the demo profiles', 'slimming-plus' ), 'secondary', 'submit', false );
 			echo '</form>';
 		}
 
@@ -325,6 +331,7 @@ final class DemoContent {
 		if ( in_array( $pro['plan'], [ 'enhanced', 'premium' ], true ) ) {
 			update_post_meta( $id, '_rtcl_social_profiles', [ 'facebook' => 'https://facebook.com/', 'instagram' => 'https://instagram.com/' ] );
 		}
+		self::set_extras( $id, $pro );
 
 		self::set_terms( $id, 'rtcl_category', $pro['category'] ?? '' );
 		self::set_terms( $id, 'rtcl_location', $pro['town'] ?? '' );
@@ -361,6 +368,128 @@ final class DemoContent {
 		$detail[] = sprintf( _n( '%d photo', '%d photos', $made, 'slimming-plus' ), $made );
 
 		return self::row( Step::CREATE, $pro['name'], implode( ', ', $detail ) );
+	}
+
+	/**
+	 * Bring a demo profile an earlier version installed up to date: the plan's package (fields limited to
+	 * a plan stay locked without it) and the newer example details. Only adds what is missing.
+	 *
+	 * @param array $pro Demo row.
+	 * @param int   $id  Demo listing.
+	 *
+	 * @return array Result row.
+	 */
+	private static function top_up( array $pro, $id ) {
+		$owner = (int) get_post_field( 'post_author', $id );
+		$added = [];
+		if ( get_user_meta( $owner, self::META_KEY, true ) === $pro['key'] ) {
+			if ( self::needs_payment( $pro, $owner ) && self::ensure_membership( $owner, $pro['plan'] ) && ! self::needs_payment( $pro, $owner ) ) {
+				$added[] = __( 'plan package', 'slimming-plus' );
+			}
+			if ( self::missing_extras( $pro, $id ) ) {
+				self::set_extras( $id, $pro );
+				$added[] = __( 'example details', 'slimming-plus' );
+			}
+		}
+
+		return $added
+			/* translators: %s: what was added. */
+			? self::row( Step::CREATE, $pro['name'], sprintf( __( 'Added: %s.', 'slimming-plus' ), implode( ', ', $added ) ) )
+			: self::row( Step::OK, $pro['name'], __( 'Already on the site.', 'slimming-plus' ) );
+	}
+
+	/**
+	 * Does an installed demo profile lack something top_up() adds?
+	 *
+	 * @param array<string, int> $have Demo listing ids by key.
+	 *
+	 * @return bool
+	 */
+	private static function outdated( array $have ) {
+		foreach ( self::data() as $key => $pro ) {
+			if ( empty( $have[ $key ] ) ) {
+				continue;
+			}
+			$owner = (int) get_post_field( 'post_author', $have[ $key ] );
+			if ( get_user_meta( $owner, self::META_KEY, true ) === $key
+				&& ( self::missing_extras( $pro, $have[ $key ] ) || self::needs_payment( $pro, $owner ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Example details of the newer fields, by meta key: FAQs, opening hours, video link.
+	 *
+	 * @param array $pro Demo row.
+	 *
+	 * @return array<string, array>
+	 */
+	private static function extras( array $pro ) {
+		$out  = [];
+		$faqs = [];
+		foreach ( isset( $pro['faqs'] ) ? (array) $pro['faqs'] : [] as $faq ) {
+			$faq = array_values( (array) $faq );
+			if ( ! empty( $faq[0] ) && ! empty( $faq[1] ) ) {
+				$faqs[] = [
+					'sp_faq_question' => sanitize_text_field( (string) $faq[0] ),
+					'sp_faq_answer'   => sanitize_textarea_field( (string) $faq[1] ),
+				];
+			}
+		}
+		if ( $faqs ) {
+			$out['sp_faqs'] = $faqs;
+		}
+		$days = [];
+		foreach ( isset( $pro['hours'] ) ? (array) $pro['hours'] : [] as $day => $time ) {
+			// Day 0 = Sunday … 6 = Saturday, "HH:MM-HH:MM" (CL's saved format).
+			if ( absint( $day ) <= 6 && preg_match( '/^(\d{2}:\d{2})-(\d{2}:\d{2})$/', (string) $time, $m ) ) {
+				$days[ absint( $day ) ] = [ 'open' => true, 'times' => [ [ 'start' => $m[1], 'end' => $m[2] ] ] ];
+			}
+		}
+		if ( $days ) {
+			$out['_rtcl_bhs'] = [ 'active' => true, 'type' => 'selective', 'days' => $days ];
+		}
+		$video = isset( $pro['video'] ) ? esc_url_raw( (string) $pro['video'], [ 'https' ] ) : '';
+		if ( '' !== $video ) {
+			$out['_rtcl_video_urls'] = [ $video ];
+		}
+
+		return $out;
+	}
+
+	/**
+	 * @param array $pro Demo row.
+	 * @param int   $id  Listing.
+	 *
+	 * @return bool
+	 */
+	private static function missing_extras( array $pro, $id ) {
+		foreach ( array_keys( self::extras( $pro ) ) as $key ) {
+			if ( ! metadata_exists( 'post', $id, $key ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Save the example details the listing does not have yet.
+	 *
+	 * @param int   $id  Listing.
+	 * @param array $pro Demo row.
+	 *
+	 * @return void
+	 */
+	private static function set_extras( $id, array $pro ) {
+		foreach ( self::extras( $pro ) as $key => $value ) {
+			if ( ! metadata_exists( 'post', $id, $key ) ) {
+				update_post_meta( $id, $key, wp_slash( $value ) );
+			}
+		}
 	}
 
 	/**
@@ -402,8 +531,9 @@ final class DemoContent {
 	}
 
 	/**
-	 * Active Store membership for a paid demo professional (no order: demo only).
-	 * Gets the image count of the matching setup package, as a real purchase does.
+	 * Active Store membership for a paid demo professional, with a £0 demo order for the matching setup
+	 * package (Store reads the member's package from it, for fields limited to a plan).
+	 * Gets the image count of that package, as a real purchase does.
 	 * Promotion credits are left out: the demo listing already carries its Featured / Top.
 	 *
 	 * @param int    $uid  Demo user.
@@ -433,9 +563,91 @@ final class DemoContent {
 		}
 		if ( $exists ) {
 			self::set_membership_images( $uid, $plan );
+			self::ensure_payment( $uid, $plan );
 		}
 
 		return (bool) $exists;
+	}
+
+	/**
+	 * Does a paid demo professional's membership lack its demo order (while the package exists)?
+	 *
+	 * @param array $pro Demo row.
+	 * @param int   $uid Demo user.
+	 *
+	 * @return bool
+	 */
+	private static function needs_payment( array $pro, $uid ) {
+		return in_array( $pro['plan'], [ 'enhanced', 'premium' ], true ) && Plugin::cl_store_active()
+			&& ! self::demo_payments( $uid ) && PricingStep::find( $pro['plan'] );
+	}
+
+	/**
+	 * Demo orders of a demo user.
+	 *
+	 * @param int $uid Demo user.
+	 *
+	 * @return int[]
+	 */
+	private static function demo_payments( $uid ) {
+		return array_map(
+			'intval',
+			get_posts(
+				[
+					'post_type'        => rtcl()->post_type_payment,
+					'post_status'      => array_values( get_post_stati() ),
+					'author'           => $uid,
+					'posts_per_page'   => 20,
+					'fields'           => 'ids',
+					'no_found_rows'    => true,
+					'suppress_filters' => true,
+					'meta_key'         => self::META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				]
+			)
+		);
+	}
+
+	/**
+	 * Completed £0 order for the package, once, linked to the membership. Marked as applied before its
+	 * status is set, so Store adds no ads, days or promotions for it.
+	 *
+	 * @param int    $uid  Demo user.
+	 * @param string $plan Package setup key.
+	 *
+	 * @return void
+	 */
+	private static function ensure_payment( $uid, $plan ) {
+		$package = PricingStep::find( $plan );
+		if ( ! $package || self::demo_payments( $uid ) || ! function_exists( 'rtclStore' ) ) {
+			return;
+		}
+		$membership = rtclStore()->factory->get_membership( $uid );
+		if ( ! $membership || ! method_exists( $membership, 'update_meta' ) ) {
+			return;
+		}
+		$order_id = wp_insert_post(
+			[
+				'post_type'   => rtcl()->post_type_payment,
+				'post_status' => 'rtcl-completed',
+				'post_title'  => __( 'Demo order (sample profile, no payment)', 'slimming-plus' ),
+				'post_author' => $uid,
+				'ping_status' => 'closed',
+				'meta_input'  => [
+					self::META_KEY => 1,
+					'customer_id'  => $uid,
+					'_pricing_id'  => $package,
+					'payment_type' => 'membership',
+					'amount'       => 0,
+					'_applied'     => 1,
+				],
+			]
+		);
+		if ( $order_id && ! is_wp_error( $order_id ) ) {
+			$membership->update_meta( '_rtcl_order_ids', [ (int) $order_id ] );
+			if ( method_exists( $membership, 'cacheClear' ) ) {
+				$membership->cacheClear();
+			}
+		}
 	}
 
 	/**
@@ -493,6 +705,11 @@ final class DemoContent {
 	 */
 	private static function delete_membership( $uid ) {
 		global $wpdb;
+		if ( function_exists( 'rtcl' ) ) {
+			foreach ( self::demo_payments( $uid ) as $order_id ) {
+				wp_delete_post( $order_id, true );
+			}
+		}
 		$table = $wpdb->prefix . 'rtcl_membership';
 		if ( $table !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			return;
