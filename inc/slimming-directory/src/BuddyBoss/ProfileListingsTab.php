@@ -11,6 +11,11 @@
  *
  * Off switch: add_filter( 'spd_bp_profile_tab_trim', '__return_false' );
  *
+ * Other members see the professional's public listing cards on that tab, not the owner's management
+ * table (upgrade prompt, status filters, analytics button). They get no Listings tab at all when the
+ * member has no published listing, or is directory staff (pre-filled listings are not theirs).
+ * Off switch: add_filter( 'spd_bp_member_listings', '__return_false' );
+ *
  * Also loads assets/css/profile-listings.css on that tab: CL's account layout follows the window
  * width and overflowed the narrower BuddyBoss column; this CSS follows the column width instead.
  * Off switch: add_filter( 'spd_bp_listings_css', '__return_false' );
@@ -37,6 +42,12 @@ final class ProfileListingsTab {
 			add_action( 'wp_enqueue_scripts', [ __CLASS__, 'assets' ], 20 );
 		}
 
+		if ( apply_filters( 'spd_bp_member_listings', true ) ) {
+			add_filter( 'rtcl_get_template', [ __CLASS__, 'member_template' ], 20, 2 );
+			// After rtcl-buddyboss adds its tab (priority 100).
+			add_action( 'bp_setup_nav', [ __CLASS__, 'hide_empty_tab' ], 110 );
+		}
+
 		if ( ! apply_filters( 'spd_bp_profile_tab_trim', true ) ) {
 			return;
 		}
@@ -57,6 +68,78 @@ final class ProfileListingsTab {
 		}
 
 		return array_diff_key( $items, array_flip( self::PROFESSIONAL_ITEMS ) );
+	}
+
+	/**
+	 * Is an ordinary member (not staff) looking at someone else's profile?
+	 *
+	 * @return bool
+	 */
+	private static function is_other_member_view() {
+		if ( ! function_exists( 'bp_is_user' ) || ! function_exists( 'bp_displayed_user_id' ) || ! bp_is_user() ) {
+			return false;
+		}
+		$viewer = get_current_user_id();
+
+		return absint( bp_displayed_user_id() ) !== $viewer && ! AccountType::is_staff( $viewer );
+	}
+
+	/**
+	 * Public cards instead of CL's "My listings" management table. The query is already limited to the
+	 * profile owner's published listings by rtcl-buddyboss 1.1.1.1+ (`rtcl_my_listings_args`).
+	 *
+	 * @param string $located       Located template file.
+	 * @param string $template_name Template name without ".php".
+	 *
+	 * @return string
+	 */
+	public static function member_template( $located, $template_name = '' ) {
+		if ( 'myaccount/my-listings' !== $template_name || ! self::is_other_member_view() ) {
+			return $located;
+		}
+		$file = SPD_PATH . 'templates/profile/member-listings.php';
+
+		return is_readable( $file ) ? $file : $located;
+	}
+
+	/**
+	 * No Listings tab for other members when there is nothing of this member to show.
+	 *
+	 * @return void
+	 */
+	public static function hide_empty_tab() {
+		if ( ! function_exists( 'bp_core_remove_nav_item' ) || ! self::is_other_member_view() ) {
+			return;
+		}
+		$owner = absint( bp_displayed_user_id() );
+		if ( ! AccountType::is_staff( $owner ) && self::has_published_listing( $owner ) ) {
+			return;
+		}
+		bp_core_remove_nav_item( 'listings' );
+	}
+
+	/**
+	 * @param int $user_id Listing owner.
+	 *
+	 * @return bool
+	 */
+	private static function has_published_listing( $user_id ) {
+		if ( ! $user_id || ! function_exists( 'rtcl' ) ) {
+			return false;
+		}
+
+		return (bool) get_posts(
+			[
+				'post_type'              => rtcl()->post_type,
+				'post_status'            => 'publish',
+				'author'                 => $user_id,
+				'posts_per_page'         => 1,
+				'fields'                 => 'ids',
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			]
+		);
 	}
 
 	/**

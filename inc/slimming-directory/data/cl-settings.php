@@ -412,4 +412,16 @@ return [
 		'type'    => 'color',
 		'default' => [ '#2525d0', '' ],
 	],
+	// Robert 2026-12-24: listings show on the member's BuddyBoss profile, never automatically in the
+	// community news feed. rtcl-buddyboss posts every new listing there while this key is missing.
+	// The profile tab needs no setting. Harmless without the plugin.
+	[
+		'option'  => 'rtcl_buddyboss_settings',
+		'key'     => 'post_listing_activity',
+		'value'   => 'no',
+		'type'    => 'choice',
+		'choices' => [ 'yes', 'no' ],
+		// No default: written only when missing; a saved "yes" is the admin's choice.
+		'default' => [],
+	],
 ];
