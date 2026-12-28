@@ -206,12 +206,7 @@ final class DemoContent {
 		check_admin_referer( self::ACTION, self::NONCE );
 
 		$do = isset( $_POST['spd_demo_do'] ) ? sanitize_key( wp_unslash( $_POST['spd_demo_do'] ) ) : '';
-		if ( function_exists( 'wp_raise_memory_limit' ) ) {
-			wp_raise_memory_limit( 'admin' );
-		}
-		if ( function_exists( 'set_time_limit' ) ) {
-			@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- may be disabled on the host.
-		}
+		AdminPage::raise_limits();
 
 		if ( 'install' === $do ) {
 			$result = self::install( get_current_user_id() );

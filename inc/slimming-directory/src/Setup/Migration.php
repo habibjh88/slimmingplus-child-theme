@@ -104,6 +104,16 @@ final class Migration {
 			];
 		}
 
+		// A fatal error (e.g. out of memory) skips "finally": free the lock, so setup can be run again at once.
+		$finished = false;
+		register_shutdown_function(
+			static function () use ( &$finished ) {
+				if ( ! $finished ) {
+					self::release_lock();
+				}
+			}
+		);
+
 		$results = [];
 		$errors  = 0;
 		try {
@@ -154,6 +164,7 @@ final class Migration {
 			self::log( $results, $errors );
 		} finally {
 			self::release_lock();
+			$finished = true;
 		}
 
 		return [

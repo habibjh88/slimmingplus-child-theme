@@ -21,6 +21,9 @@ final class AdminPage {
 	const NONCE      = 'spd_run_setup_nonce';
 	const RESULT_TTL = 600;
 
+	/** Setup asks for at least this much memory (see raise_limits()). */
+	const MEMORY_LIMIT = '512M';
+
 	/** A step with more "Already OK" rows than this shows them as one summary row. */
 	const MAX_OK_ROWS = 20;
 
@@ -38,13 +41,16 @@ final class AdminPage {
 	 * @return void
 	 */
 	public static function menu() {
-		add_management_page(
+		$hook = add_management_page(
 			__( 'Slimming Plus setup', 'slimming-plus' ),
 			__( 'Slimming Plus setup', 'slimming-plus' ),
 			self::CAPABILITY,
 			self::SLUG,
 			[ __CLASS__, 'render' ]
 		);
+		if ( $hook ) {
+			add_action( 'load-' . $hook, [ __CLASS__, 'raise_limits' ] ); // The dry run on this screen is heavy too.
+		}
 	}
 
 	/**
@@ -79,11 +85,33 @@ final class AdminPage {
 		}
 		check_admin_referer( self::ACTION, self::NONCE );
 
+		self::raise_limits();
 		$result = Migration::run();
 		set_transient( self::result_key(), $result, self::RESULT_TTL );
 
 		wp_safe_redirect( add_query_arg( 'spd_ran', '1', self::page_url() ) );
 		exit;
+	}
+
+	/**
+	 * More memory and time for a setup request or its screen. admin-post.php stays at the host's own limit;
+	 * on a host without OPcache, setup needs a little more than 256 MB and died halfway (about 50 MB with it).
+	 *
+	 * @return void
+	 */
+	public static function raise_limits() {
+		$at_least = static function ( $limit ) {
+			$bytes = wp_convert_hr_to_bytes( $limit );
+
+			return ( $bytes < 0 || $bytes >= wp_convert_hr_to_bytes( self::MEMORY_LIMIT ) ) ? $limit : self::MEMORY_LIMIT;
+		};
+		add_filter( 'spd_setup_memory_limit', $at_least );
+		wp_raise_memory_limit( 'spd_setup' );
+		remove_filter( 'spd_setup_memory_limit', $at_least );
+
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- may be disabled on the host.
+		}
 	}
 
 	/**
