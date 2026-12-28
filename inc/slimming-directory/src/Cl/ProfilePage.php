@@ -181,10 +181,13 @@ final class ProfilePage {
 		}
 		$website = esc_url_raw( self::visible_meta( $listing, 'website' ), [ 'http', 'https' ] );
 
-		$upgrade = '';
+		$upgrade       = '';
+		$upgrade_label = '';
 		if ( $owner && get_current_user_id() === $owner && class_exists( __NAMESPACE__ . '\UpgradeCta' ) ) {
 			$data    = UpgradeCta::data( $owner );
 			$upgrade = $data ? (string) $data['url'] : '';
+			// On a paid plan: "Upgrade to Premium"; otherwise the template's own text.
+			$upgrade_label = $data && ! empty( $data['target'] ) ? UpgradeCta::upgrade_label( (string) $data['target'] ) : '';
 		}
 
 		$excerpt = get_post_field( 'post_excerpt', $id );
@@ -206,18 +209,19 @@ final class ProfilePage {
 		return self::render(
 			'hero',
 			[
-				'title'    => get_the_title( $id ),
-				'photo'    => $photo,
-				'initials' => self::initials( get_the_title( $id ) ),
-				'category' => $category,
-				'badges'   => $badges,
-				'places'   => $places,
-				'coverage' => $coverage,
-				'excerpt'  => is_string( $excerpt ) ? $excerpt : '',
-				'contact'  => self::has_contact_box( $listing ),
-				'tel'      => $tel,
-				'website'  => $website,
-				'upgrade'  => $upgrade,
+				'title'         => get_the_title( $id ),
+				'photo'         => $photo,
+				'initials'      => self::initials( get_the_title( $id ) ),
+				'category'      => $category,
+				'badges'        => $badges,
+				'places'        => $places,
+				'coverage'      => $coverage,
+				'excerpt'       => is_string( $excerpt ) ? $excerpt : '',
+				'contact'       => self::has_contact_box( $listing ),
+				'tel'           => $tel,
+				'website'       => $website,
+				'upgrade'       => $upgrade,
+				'upgrade_label' => $upgrade_label,
 			]
 		);
 	}

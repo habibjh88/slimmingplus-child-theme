@@ -29,6 +29,10 @@
 .spd-upgrade__text {
 	margin: 0;
 }
+.spd-upgrade .spd-upgrade__keep {
+	margin-top: 12px;
+	font-size: 14px;
+}
 .spd-upgrade__list {
 	display: flex;
 	flex-wrap: wrap;
@@ -52,6 +56,23 @@
 }
 .spd-upgrade .spd-upgrade__button {
 	white-space: nowrap;
+}
+/* CL's ".rtcl a" link colour made the button text dark on blue. */
+.spd-upgrade a.spd-upgrade__button,
+.spd-upgrade a.spd-upgrade__button:hover,
+.spd-upgrade a.spd-upgrade__button:focus {
+	color: #fff;
+}
+/* The row note gets its own line: CL keeps this row on one line, which hid the category and cut the note off. */
+.rtcl-MyAccount-content .rtcl-my-listing-table td .rtcl-ad-details .rtcl-meta.rtcl-meta:has(> .spd-upgrade-note) {
+	flex-wrap: wrap;
+}
+.rtcl-MyAccount-content .rtcl-my-listing-table td .rtcl-ad-details .rtcl-meta li.spd-upgrade-note.spd-upgrade-note.spd-upgrade-note {
+	flex: 1 0 100%;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	margin-right: 0;
+	white-space: normal;
 }
 .spd-upgrade-note__plan {
 	color: #6b7280;

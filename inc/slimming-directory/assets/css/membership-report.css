@@ -79,6 +79,13 @@ body.bp-user .rtcl-MyAccount-content .spd-mreport {
 	border-radius: 8px;
 }
 
+/* CL's ".rtcl a" link colour made the button text dark on blue. */
+.spd-mreport a.spd-mreport__button,
+.spd-mreport a.spd-mreport__button:hover,
+.spd-mreport a.spd-mreport__button:focus {
+	color: #fff;
+}
+
 /* ---------- Plan card ---------- */
 
 .spd-mreport__plan {

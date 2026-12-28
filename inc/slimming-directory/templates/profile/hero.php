@@ -4,7 +4,8 @@
  *
  * Variables: $args = { title, photo (img HTML from wp_get_attachment_image or ''), initials,
  * category ({ name, url }|null), badges (HTML from CL's listing badges), places (string[]),
- * coverage (string[]), excerpt, contact (bool), tel, website, upgrade (URL or '') }. Read from $args only.
+ * coverage (string[]), excerpt, contact (bool), tel, website, upgrade (URL or ''),
+ * upgrade_label (button text, '' = "Upgrade your listing") }. Read from $args only.
  *
  * @package SlimmingPlus\Directory
  */
@@ -25,6 +26,7 @@ $spd_contact  = ! empty( $spd['contact'] );
 $spd_tel      = isset( $spd['tel'] ) ? (string) $spd['tel'] : '';
 $spd_website  = isset( $spd['website'] ) ? (string) $spd['website'] : '';
 $spd_upgrade  = isset( $spd['upgrade'] ) ? (string) $spd['upgrade'] : '';
+$spd_up_label = ! empty( $spd['upgrade_label'] ) ? (string) $spd['upgrade_label'] : __( 'Upgrade your listing', 'slimming-plus' );
 ?>
 <div class="spd-hero">
 	<div class="spd-hero__photo<?php echo '' === $spd_photo ? ' spd-hero__photo--empty' : ''; ?>">
@@ -80,7 +82,7 @@ $spd_upgrade  = isset( $spd['upgrade'] ) ? (string) $spd['upgrade'] : '';
 					<a class="spd-btn" href="<?php echo esc_url( $spd_website ); ?>" target="_blank" rel="nofollow noopener noreferrer"><i class="rtcl-icon rtcl-icon-globe" aria-hidden="true"></i><?php esc_html_e( 'Website', 'slimming-plus' ); ?></a>
 				<?php endif; ?>
 				<?php if ( '' !== $spd_upgrade ) : ?>
-					<a class="spd-btn spd-btn--upgrade" href="<?php echo esc_url( $spd_upgrade ); ?>"><?php esc_html_e( 'Upgrade your listing', 'slimming-plus' ); ?></a>
+					<a class="spd-btn spd-btn--upgrade" href="<?php echo esc_url( $spd_upgrade ); ?>"><?php echo esc_html( $spd_up_label ); ?></a>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
