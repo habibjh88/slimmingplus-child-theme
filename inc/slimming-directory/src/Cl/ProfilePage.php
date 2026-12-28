@@ -81,7 +81,7 @@ final class ProfilePage {
 	}
 
 	/**
-	 * Register the profile CSS; the shortcodes enqueue it when they print.
+	 * Register the profile CSS (the shortcodes enqueue it when they print) and load the page's script.
 	 *
 	 * @return void
 	 */
@@ -90,6 +90,8 @@ final class ProfilePage {
 		if ( self::is_profile_request() ) {
 			// The layout's own sections (about, credentials, contact…) are styled too, not only the shortcodes.
 			wp_enqueue_style( 'spd-profile' );
+			// "Send an enquiry" opens CL's message form.
+			wp_enqueue_script( 'spd-profile', SPD_URL . 'assets/js/profile.js', [ 'jquery' ], SPD_VERSION, true );
 		}
 	}
 
