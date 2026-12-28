@@ -50,7 +50,8 @@ return [
 		// 8: partnerships banner no longer zooms on hover.
 		// 9: search form uses the Auto Suggestion style (one location field, one category list).
 		// 10: links are spd:url: tokens, so they work when WordPress lives in a subfolder.
-		'revision'  => 10,
+		// 11: tighter spacing (login card, search card, section headers), wider hero badges, no content zoom on the partnerships banner.
+		'revision'  => 11,
 	],
 	[
 		'key'     => 'login',

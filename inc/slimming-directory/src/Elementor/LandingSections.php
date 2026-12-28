@@ -1,6 +1,6 @@
 <?php
 /**
- * Landing page: leaves the "Featured professionals" band out while it would be empty.
+ * Landing page: loads its small stylesheet (assets/css/landing.css) and leaves the "Featured professionals" band out while it would be empty.
  *
  * The band (elementor-templates/landing.json, built by tools/build-landing.py) carries the CSS
  * class CLASS_FEATURED. While no published listing is featured, the frontend skips the whole
@@ -12,6 +12,8 @@
  */
 
 namespace SlimmingPlus\Directory\Elementor;
+
+use SlimmingPlus\Directory\Setup\Steps\PagesStep;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,6 +29,7 @@ final class LandingSections {
 	 * @return void
 	 */
 	public static function init() {
+		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'enqueue_assets' ] );
 		if ( ! apply_filters( 'spd_landing_hide_empty_featured', true ) ) {
 			return;
 		}
@@ -34,6 +37,18 @@ final class LandingSections {
 		add_filter( 'elementor/frontend/container/should_render', [ __CLASS__, 'should_render' ], 10, 2 );
 		// Elementor's element cache stores the page HTML; a dynamic element is rendered on every request.
 		add_filter( 'elementor/element/is_dynamic_content', [ __CLASS__, 'is_dynamic' ], 10, 2 );
+	}
+
+	/**
+	 * Load the landing page CSS on the landing page only.
+	 *
+	 * @return void
+	 */
+	public static function enqueue_assets() {
+		$landing = PagesStep::page_id( 'landing' );
+		if ( $landing && (int) get_queried_object_id() === $landing ) {
+			wp_enqueue_style( 'spd-landing', SPD_URL . 'assets/css/landing.css', [], SPD_VERSION );
+		}
 	}
 
 	/**

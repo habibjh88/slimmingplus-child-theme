@@ -128,13 +128,15 @@ final class ElementorExport {
 	 * @return string
 	 */
 	private static function asset_url( $file, array &$missing ) {
-		$dir = '/elementor-templates/assets/' . $file;
-		if ( ! is_readable( dirname( SPD_PATH, 2 ) . $dir ) ) {
+		$dir  = '/elementor-templates/assets/' . $file;
+		$path = dirname( SPD_PATH, 2 ) . $dir;
+		if ( ! is_readable( $path ) ) {
 			$missing[] = 'asset:' . $file;
 
 			return '';
 		}
 
-		return get_stylesheet_directory_uri() . $dir;
+		// Version = file time, so browsers and CDNs do not keep an old image after an update.
+		return add_query_arg( 'ver', (int) filemtime( $path ), get_stylesheet_directory_uri() . $dir );
 	}
 }

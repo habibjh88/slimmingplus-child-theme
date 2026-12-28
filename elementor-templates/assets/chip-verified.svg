@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 104" width="300" height="104">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 104" width="312" height="104">
   <defs><filter id="s" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#0A2540" flood-opacity=".14"/></filter></defs>
-  <rect x="14" y="10" width="272" height="76" rx="18" fill="#fff" filter="url(#s)"/>
+  <rect x="14" y="10" width="284" height="76" rx="18" fill="#fff" filter="url(#s)"/>
   <circle cx="54" cy="48" r="20" fill="#E3F7F0"/>
   <path d="M45 48.5l6 6 12-12.5" fill="none" stroke="#19B88A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="86" y="43" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0F1F33">Verified professionals</text>
-  <text x="86" y="64" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#5B6B80">Credentials checked by our team</text>
+  <text x="86" y="64" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" textLength="190" fill="#5B6B80">Credentials checked by our team</text>
 </svg>
