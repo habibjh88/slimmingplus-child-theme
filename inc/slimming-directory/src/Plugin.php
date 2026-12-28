@@ -31,6 +31,9 @@ final class Plugin {
 		// Landing page: no empty "Featured professionals" band (no-op without Elementor).
 		Elementor\LandingSections::init();
 
+		// Privacy: no YouTube / Vimeo cookies on pages without an AutomatorWP video (no-op without AutomatorWP Pro).
+		Privacy\VideoScripts::init();
+
 		if ( ! self::cl_active() ) {
 			return;
 		}
