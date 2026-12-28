@@ -51,7 +51,8 @@ return [
 		// 9: search form uses the Auto Suggestion style (one location field, one category list).
 		// 10: links are spd:url: tokens, so they work when WordPress lives in a subfolder.
 		// 11: tighter spacing (login card, search card, section headers), wider hero badges, no content zoom on the partnerships banner.
-		'revision'  => 11,
+		// 12: same space above and below the "Ready to start your journey?" panel.
+		'revision'  => 12,
 	],
 	[
 		'key'     => 'login',

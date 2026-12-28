@@ -6065,7 +6065,7 @@
 				"gap": "extended",
 				"padding": {
 					"unit": "px",
-					"top": "40",
+					"top": "120",
 					"right": "20",
 					"bottom": "120",
 					"left": "20",
@@ -6073,7 +6073,7 @@
 				},
 				"padding_tablet": {
 					"unit": "px",
-					"top": "32",
+					"top": "88",
 					"right": "28",
 					"bottom": "88",
 					"left": "28",
@@ -6081,7 +6081,7 @@
 				},
 				"padding_mobile": {
 					"unit": "px",
-					"top": "16",
+					"top": "72",
 					"right": "16",
 					"bottom": "72",
 					"left": "16",
