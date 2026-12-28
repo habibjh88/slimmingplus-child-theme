@@ -23,9 +23,9 @@ defined( 'ABSPATH' ) || exit;
 return [
 	'values' => [
 		'company_number'         => '', // Both documents; the client sent "[INSERT COMPANY NUMBER]" / "00000000".
-		'privacy_email'          => '', // Section 2; section 22 has the general address.
-		'privacy_effective_date' => '', // The Terms say 01 January 2027.
-		'privacy_updated_date'   => '',
+		'privacy_email'          => 'hello@slimming.co.uk', // Default: the site's own address.
+		'privacy_effective_date' => '01 January 2027', // Default: same date as the client's Terms.
+		'privacy_updated_date'   => '01 January 2027',
 	],
 	'pages'  => [
 		[
@@ -35,7 +35,7 @@ return [
 			'title'     => 'Privacy Policy',
 			'replaces'  => [],
 			'file'      => 'privacy-policy.html',
-			'revision'  => 1,
+			'revision'  => 2,
 		],
 		[
 			'key'       => 'terms',
