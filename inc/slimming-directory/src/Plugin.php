@@ -46,6 +46,7 @@ final class Plugin {
 		Cl\LockedSectionNote::init();
 		Cl\ProfilePage::init();
 		Cl\Wording::init();
+		Cl\SortOptions::init();
 		Cl\ListingCard::init();
 		Cl\SearchForm::init();
 		Cl\VerifiedBadge::init();
