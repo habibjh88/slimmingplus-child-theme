@@ -7,6 +7,8 @@
  *   "Listings" (listings archive heading)              → "Find a professional"
  *   "Select a category" (listing form)                 → "Select a profession"
  *   "No category found" (listing form)                 → "No profession found"
+ *   "You have 1 free ads." (Store, My Listings)        → "You have 1 free listing."
+ *   "You have 5 regular ads." (Store, My Listings)     → "You have 5 regular listings."
  *   "Classified Listings Archive" (Yoast archive title) → "Find a professional"
  *
  * Each change applies only while CL's own text is still there: a page the admin renamed, a Yoast
@@ -54,6 +56,8 @@ final class Wording {
 		add_filter( 'gettext_classified-listing', [ __CLASS__, 'gettext' ], 10, 2 );
 		add_filter( 'rtcl_single_listing_email_button_text', [ __CLASS__, 'email_button' ] );
 		add_filter( 'rtcl_fb_localized_public_strings', [ __CLASS__, 'form_strings' ] );
+		add_filter( 'rtcl_remaining_free_ads_success_text', [ __CLASS__, 'free_listings_left' ], 10, 2 );
+		add_filter( 'rtcl_remaining_regular_ads_success_text', [ __CLASS__, 'regular_listings_left' ], 10, 2 );
 		add_filter( 'rtcl_page_title', [ __CLASS__, 'page_title' ] );
 		add_filter( 'wpseo_title', [ __CLASS__, 'seo_title' ] );
 		add_filter( 'wpseo_opengraph_title', [ __CLASS__, 'seo_title' ] );
@@ -107,6 +111,51 @@ final class Wording {
 		}
 
 		return $strings;
+	}
+
+	/**
+	 * Store's "free ads" notice: queued by the listing form, printed on My Listings.
+	 *
+	 * @param string $text  Notice text.
+	 * @param mixed  $count Free listings left; Store passes the word "unlimited" when there is no limit.
+	 *
+	 * @return string
+	 */
+	public static function free_listings_left( $text, $count = 0 ) {
+		// Only Store's own text (in any language); another filter's text is kept.
+		if ( ! is_scalar( $count ) || sprintf( __( 'You have %s free ads.', 'classified-listing-store' ), $count ) !== $text ) {
+			return $text;
+		}
+		if ( ! is_numeric( $count ) ) {
+			return __( 'You have unlimited free listings.', 'slimming-plus' );
+		}
+		$count = absint( $count );
+
+		/* translators: %s: number of free listings left. */
+		return sprintf( _n( 'You have %s free listing.', 'You have %s free listings.', $count, 'slimming-plus' ), number_format_i18n( $count ) );
+	}
+
+	/**
+	 * Store's "regular ads" notice (paid plans), printed next to the free one.
+	 *
+	 * @param string $text  Notice text.
+	 * @param mixed  $count Listings left in the plan; a large number when the plan has no limit.
+	 *
+	 * @return string
+	 */
+	public static function regular_listings_left( $text, $count = 0 ) {
+		$original = __( 'You have %s regular ads.', 'classified-listing-store' );
+		if ( sprintf( $original, __( 'unlimited', 'classified-listing-store' ) ) === $text ) {
+			return __( 'You have unlimited regular listings.', 'slimming-plus' );
+		}
+		// Only Store's own text (in any language); another filter's text is kept.
+		if ( ! is_numeric( $count ) || sprintf( $original, $count ) !== $text ) {
+			return $text;
+		}
+		$count = absint( $count );
+
+		/* translators: %s: number of listings left in the plan. */
+		return sprintf( _n( 'You have %s regular listing.', 'You have %s regular listings.', $count, 'slimming-plus' ), number_format_i18n( $count ) );
 	}
 
 	/**
