@@ -418,6 +418,36 @@
 	border-bottom-right-radius: 0;
 }
 
+/* Similar professionals: CL prints it outside the layout sections, so it gets the same box and title here.
+   Colours and radius are the ones CL uses for the sections (--rtcl-m-*). */
+.spd-profile-page .rtcl-single-modern .rtcl.rtcl-related-listing-wrap {
+	margin: 0;
+	padding: 28px;
+	border: 1px solid var(--rtcl-m-border, var(--spd-line));
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: none;
+}
+
+.spd-profile-page .rtcl-single-modern .rtcl.rtcl-related-listing-wrap .rtcl-related-title {
+	margin: 0 0 26px;
+	padding: 0;
+	border: 0;
+}
+
+.spd-profile-page .rtcl-single-modern .rtcl.rtcl-related-listing-wrap .rtcl-related-title h3 {
+	margin: 0;
+	font-size: 20px;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+	color: var(--rtcl-m-ink, var(--spd-text));
+}
+
+.spd-profile-page .rtcl-single-modern .rtcl.rtcl-related-listing-wrap .rtcl-related-listings {
+	margin: 0;
+	padding: 0;
+}
+
 /* Similar professionals: the price row is empty here (no prices), so its line had nothing below it. */
 .spd-profile-page .rtcl-related-listing-wrap .listing-price:has(> .rtcl-price:empty) {
 	display: none;
@@ -731,6 +761,10 @@
 
 @media (max-width: 767px) {
 	.spd-profile-page .rtcl-sl-section {
+		padding: 20px;
+	}
+
+	.spd-profile-page .rtcl-single-modern .rtcl.rtcl-related-listing-wrap {
 		padding: 20px;
 	}
 
