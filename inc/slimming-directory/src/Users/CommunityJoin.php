@@ -506,6 +506,7 @@ final class CommunityJoin {
 			'started'      => '',
 			'min_password' => self::MIN_PASSWORD,
 			'can_list'     => $user_id && AccountType::can_list( $user_id ),
+			'name'         => $user_id ? (string) get_user_meta( $user_id, 'first_name', true ) : '',
 		];
 
 		if ( $user_id ) {

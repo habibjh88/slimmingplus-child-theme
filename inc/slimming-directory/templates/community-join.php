@@ -4,7 +4,7 @@
  *
  * Reads everything from $args (set by CommunityJoin::render()):
  * view (form|sent|confirm|expired|member), flag, errors, values, action, links, nonce, started,
- * min_password, can_list.
+ * min_password, can_list, name.
  *
  * @package SlimmingPlus\Directory
  */
@@ -21,6 +21,7 @@ $spd_nonce    = isset( $args['nonce'] ) ? (string) $args['nonce'] : '';
 $spd_started  = isset( $args['started'] ) ? (string) $args['started'] : '';
 $spd_min      = isset( $args['min_password'] ) ? absint( $args['min_password'] ) : 8;
 $spd_can_list = ! empty( $args['can_list'] );
+$spd_name     = isset( $args['name'] ) ? trim( (string) $args['name'] ) : '';
 $spd_email    = isset( $spd_values['email'] ) ? (string) $spd_values['email'] : '';
 
 $spd_link = static function ( $key ) use ( $spd_links ) {
@@ -34,35 +35,49 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 	<?php endif; ?>
 
 	<?php if ( 'member' === $spd_view ) : ?>
-		<div class="spd-join__card">
-			<?php if ( 'welcome' === $spd_flag ) : ?>
-				<div class="spd-join__notice spd-join__notice--success" role="status"><?php esc_html_e( 'Welcome! You are now a member of the Slimming Plus community.', 'slimming-plus' ); ?></div>
-				<h2 class="spd-join__title"><?php esc_html_e( 'Your next steps', 'slimming-plus' ); ?></h2>
-			<?php else : ?>
-				<h2 class="spd-join__title"><?php esc_html_e( 'You are already a member', 'slimming-plus' ); ?></h2>
-			<?php endif; ?>
-			<ol class="spd-join__steps">
-				<li>
-					<strong><?php esc_html_e( 'Say hello', 'slimming-plus' ); ?></strong>
-					<?php esc_html_e( 'See what other members are talking about.', 'slimming-plus' ); ?>
-					<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'community' ) ); ?>"><?php esc_html_e( 'Go to the community', 'slimming-plus' ); ?></a>
-				</li>
-				<?php if ( $spd_link( 'profile' ) ) : ?>
-					<li>
-						<strong><?php esc_html_e( 'Your profile', 'slimming-plus' ); ?></strong>
-						<?php esc_html_e( 'Add a photo and a few words about yourself.', 'slimming-plus' ); ?>
-						<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'profile' ) ); ?>"><?php esc_html_e( 'My profile', 'slimming-plus' ); ?></a>
-					</li>
-				<?php endif; ?>
-				<?php if ( $spd_link( 'professional' ) && ! $spd_can_list ) : ?>
-					<li>
-						<strong><?php esc_html_e( 'Are you a professional too?', 'slimming-plus' ); ?></strong>
-						<?php esc_html_e( 'Add or claim a directory listing with this same account.', 'slimming-plus' ); ?>
-						<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'professional' ) ); ?>"><?php esc_html_e( 'Become a professional', 'slimming-plus' ); ?></a>
-					</li>
-				<?php endif; ?>
-			</ol>
-		</div>
+		<?php
+		$spd_new = 'welcome' === $spd_flag;
+		if ( ! $spd_new ) {
+			$spd_heading = __( 'You are already a member', 'slimming-plus' );
+		} elseif ( '' !== $spd_name ) {
+			/* translators: %s: first name */
+			$spd_heading = sprintf( __( 'Welcome, %s!', 'slimming-plus' ), $spd_name );
+		} else {
+			$spd_heading = __( 'Welcome!', 'slimming-plus' );
+		}
+		load_template(
+			SPD_PATH . 'templates/join-steps.php',
+			false,
+			[
+				'done'  => $spd_new,
+				'title' => $spd_heading,
+				'text'  => $spd_new ? __( 'You are now a member of the Slimming Plus community.', 'slimming-plus' ) : __( 'You are signed in. Here is what you can do next.', 'slimming-plus' ),
+				'steps' => [
+					[
+						'icon'  => 'chat',
+						'title' => __( 'Say hello', 'slimming-plus' ),
+						'text'  => __( 'See what other members are talking about.', 'slimming-plus' ),
+						'url'   => $spd_link( 'community' ),
+						'label' => __( 'Go to the community', 'slimming-plus' ),
+					],
+					[
+						'icon'  => 'user',
+						'title' => __( 'Your profile', 'slimming-plus' ),
+						'text'  => __( 'Add a photo and a few words about yourself.', 'slimming-plus' ),
+						'url'   => $spd_link( 'profile' ),
+						'label' => __( 'My profile', 'slimming-plus' ),
+					],
+					[
+						'icon'  => 'briefcase',
+						'title' => __( 'Are you a professional too?', 'slimming-plus' ),
+						'text'  => __( 'Add or claim a directory listing with this same account.', 'slimming-plus' ),
+						'url'   => $spd_can_list ? '' : $spd_link( 'professional' ),
+						'label' => __( 'Become a professional', 'slimming-plus' ),
+					],
+				],
+			]
+		);
+		?>
 
 	<?php elseif ( 'sent' === $spd_view ) : ?>
 		<div class="spd-join__card">

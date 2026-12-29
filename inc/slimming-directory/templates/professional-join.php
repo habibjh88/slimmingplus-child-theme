@@ -38,43 +38,55 @@ $spd_link = static function ( $key ) use ( $spd_links ) {
 		</div>
 
 	<?php elseif ( 'professional' === $spd_view || 'staff' === $spd_view ) : ?>
-		<div class="spd-join__card">
-			<?php if ( 'welcome' === $spd_flag ) : ?>
-				<div class="spd-join__notice spd-join__notice--success" role="status"><?php esc_html_e( 'Welcome! Your account is set up as a professional.', 'slimming-plus' ); ?></div>
-			<?php endif; ?>
-			<h2 class="spd-join__title"><?php esc_html_e( 'Your next steps', 'slimming-plus' ); ?></h2>
-			<?php if ( 'staff' === $spd_view ) : ?>
-				<p class="spd-join__muted"><?php esc_html_e( 'You are signed in as staff: you can always manage listings.', 'slimming-plus' ); ?></p>
-			<?php endif; ?>
-			<ol class="spd-join__steps">
-				<?php if ( $spd_link( 'listings' ) ) : ?>
-					<li>
-						<strong><?php esc_html_e( 'Already listed?', 'slimming-plus' ); ?></strong>
-						<?php esc_html_e( 'Find your listing in the directory and claim it.', 'slimming-plus' ); ?>
-						<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'listings' ) ); ?>"><?php esc_html_e( 'Search the directory', 'slimming-plus' ); ?></a>
-					</li>
-				<?php endif; ?>
-				<?php if ( $spd_link( 'form' ) ) : ?>
-					<li>
-						<strong><?php esc_html_e( 'Not listed yet?', 'slimming-plus' ); ?></strong>
-						<?php esc_html_e( 'Create your free listing. We check every listing before it goes live.', 'slimming-plus' ); ?>
-						<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'form' ) ); ?>"><?php esc_html_e( 'Create your listing', 'slimming-plus' ); ?></a>
-					</li>
-				<?php endif; ?>
-				<?php if ( $spd_link( 'my_account' ) ) : ?>
-					<li>
-						<strong><?php esc_html_e( 'Manage', 'slimming-plus' ); ?></strong>
-						<?php esc_html_e( 'Your listings and upgrades are in your account.', 'slimming-plus' ); ?>
-						<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'my_account' ) ); ?>"><?php esc_html_e( 'My account', 'slimming-plus' ); ?></a>
-					</li>
-				<?php endif; ?>
-				<li>
-					<strong><?php esc_html_e( 'Community', 'slimming-plus' ); ?></strong>
-					<?php esc_html_e( 'Your account also opens the community, with the same login.', 'slimming-plus' ); ?>
-					<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'home' ) ); ?>"><?php esc_html_e( 'Go to the community', 'slimming-plus' ); ?></a>
-				</li>
-			</ol>
-		</div>
+		<?php
+		$spd_new = 'welcome' === $spd_flag;
+		if ( 'staff' === $spd_view ) {
+			$spd_intro = __( 'You are signed in as staff: you can always manage listings.', 'slimming-plus' );
+		} elseif ( $spd_new ) {
+			$spd_intro = __( 'Your account is set up as a professional.', 'slimming-plus' );
+		} else {
+			$spd_intro = __( 'You are signed in. Here is what you can do next.', 'slimming-plus' );
+		}
+		load_template(
+			SPD_PATH . 'templates/join-steps.php',
+			false,
+			[
+				'done'  => $spd_new,
+				'title' => $spd_new ? __( 'Welcome!', 'slimming-plus' ) : __( 'Your professional account', 'slimming-plus' ),
+				'text'  => $spd_intro,
+				'steps' => [
+					[
+						'icon'  => 'search',
+						'title' => __( 'Already listed?', 'slimming-plus' ),
+						'text'  => __( 'Find your listing in the directory and claim it.', 'slimming-plus' ),
+						'url'   => $spd_link( 'listings' ),
+						'label' => __( 'Search the directory', 'slimming-plus' ),
+					],
+					[
+						'icon'  => 'plus',
+						'title' => __( 'Not listed yet?', 'slimming-plus' ),
+						'text'  => __( 'Create your free listing. We check every listing before it goes live.', 'slimming-plus' ),
+						'url'   => $spd_link( 'form' ),
+						'label' => __( 'Create your listing', 'slimming-plus' ),
+					],
+					[
+						'icon'  => 'settings',
+						'title' => __( 'Manage', 'slimming-plus' ),
+						'text'  => __( 'Your listings and upgrades are in your account.', 'slimming-plus' ),
+						'url'   => $spd_link( 'my_account' ),
+						'label' => __( 'My account', 'slimming-plus' ),
+					],
+					[
+						'icon'  => 'chat',
+						'title' => __( 'Community', 'slimming-plus' ),
+						'text'  => __( 'Your account also opens the community, with the same login.', 'slimming-plus' ),
+						'url'   => $spd_link( 'home' ),
+						'label' => __( 'Go to the community', 'slimming-plus' ),
+					],
+				],
+			]
+		);
+		?>
 
 	<?php elseif ( 'member' === $spd_view ) : ?>
 		<div class="spd-join__card">

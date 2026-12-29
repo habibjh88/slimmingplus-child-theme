@@ -103,18 +103,152 @@
 .spd-join__button {
 	cursor: pointer;
 }
-.spd-join__steps li {
-	margin-bottom: 12px;
-}
-/* Lead-in on its own line in the heading colour: the site font has no bold file, so weight alone doesn't show. */
-.spd-join__steps li > strong {
-	color: var(--bb-headings-color, #122b46);
-	display: block;
-	font-weight: 700;
-}
 .spd-join__link {
 	display: inline-block;
 	font-weight: 600;
+}
+/* Welcome header + next steps (templates/join-steps.php). The site font has no bold file, so
+   size and colour carry the hierarchy. */
+.spd-join .spd-welcome {
+	--spd-w-accent: var(--bb-primary-color, #0078c8);
+	--spd-w-heading: var(--bb-headings-color, #122b46);
+	--spd-w-line: #e3e8ee;
+	background: #fff;
+	border: 1px solid var(--spd-w-line);
+	border-radius: 12px;
+	box-shadow: 0 8px 28px rgba(18, 43, 70, 0.07);
+	margin: 0;
+	overflow: hidden;
+}
+.spd-join:has(> .spd-welcome) {
+	max-width: 760px;
+}
+.spd-join .spd-welcome__head {
+	align-items: center;
+	background: linear-gradient(135deg, #e6f1fb 0%, #f6fafd 100%);
+	border-bottom: 1px solid var(--spd-w-line);
+	display: flex;
+	gap: 20px;
+	padding: 32px;
+}
+.spd-join .spd-welcome__badge {
+	align-items: center;
+	background: var(--spd-w-accent);
+	border-radius: 50%;
+	box-shadow: 0 0 0 6px #fff;
+	color: #fff;
+	display: flex;
+	flex: 0 0 56px;
+	height: 56px;
+	justify-content: center;
+}
+.spd-join .spd-welcome__badge--done {
+	background: #1f8a4c;
+}
+.spd-join .spd-welcome__badge svg {
+	height: 28px;
+	width: 28px;
+}
+.spd-join .spd-welcome__badge--done svg {
+	stroke-width: 2.5;
+}
+.spd-join .spd-welcome__intro,
+.spd-join .spd-welcome__info {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.spd-join .spd-welcome__title {
+	color: var(--spd-w-heading);
+	font-size: 28px;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	margin: 0 0 4px;
+}
+.spd-join .spd-welcome__text {
+	color: #465668;
+	font-size: 16px;
+	line-height: 1.5;
+	margin: 0;
+}
+.spd-join .spd-welcome__body {
+	padding: 28px 32px 12px;
+}
+.spd-join .spd-welcome__label {
+	color: var(--spd-w-heading);
+	font-size: 18px;
+	line-height: 1.4;
+	margin: 0 0 4px;
+}
+.spd-join .spd-welcome__steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.spd-join .spd-welcome__step {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+	list-style: none;
+	margin: 0;
+	padding: 20px 0;
+}
+.spd-join .spd-welcome__step + .spd-welcome__step {
+	border-top: 1px solid var(--spd-w-line);
+}
+.spd-join .spd-welcome__icon {
+	align-items: center;
+	background: #edf5fc;
+	border-radius: 10px;
+	color: var(--spd-w-accent);
+	display: flex;
+	flex: 0 0 48px;
+	height: 48px;
+	justify-content: center;
+}
+.spd-join .spd-welcome__name {
+	color: var(--spd-w-heading);
+	font-size: 16px;
+	line-height: 1.4;
+	margin: 0 0 2px;
+}
+.spd-join .spd-welcome__desc {
+	color: #5a6b7d;
+	font-size: 14px;
+	line-height: 1.5;
+	margin: 0;
+}
+.spd-join a.spd-welcome__action {
+	background: #fff;
+	border: 1px solid #b9cfe2;
+	border-radius: 8px;
+	box-sizing: border-box;
+	color: #005ea0;
+	flex: 0 0 196px;
+	font-size: 14px;
+	line-height: 20px;
+	padding: 11px 14px;
+	text-align: center;
+	text-decoration: none;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+.spd-join a.spd-welcome__action:hover {
+	background: #edf5fc;
+	border-color: #005ea0;
+}
+.spd-join a.spd-welcome__action--main {
+	background: #006bb3;
+	border-color: #006bb3;
+	color: #fff;
+}
+.spd-join a.spd-welcome__action--main:hover {
+	background: #00548d;
+	border-color: #00548d;
+	color: #fff;
+}
+.spd-join a.spd-welcome__action:focus-visible {
+	outline: 2px solid #005ea0;
+	outline-offset: 2px;
 }
 /* Honeypot: off-screen for people, still in the form for bots. */
 .spd-join__hp {
@@ -131,5 +265,29 @@
 	.spd-join__row {
 		grid-template-columns: 1fr;
 		gap: 0;
+	}
+	.spd-join .spd-welcome__head {
+		gap: 18px;
+		padding: 24px 20px;
+	}
+	.spd-join .spd-welcome__badge {
+		flex-basis: 48px;
+		height: 48px;
+	}
+	.spd-join .spd-welcome__title {
+		font-size: 24px;
+	}
+	.spd-join .spd-welcome__body {
+		padding: 20px 20px 4px;
+	}
+	.spd-join .spd-welcome__step {
+		align-items: flex-start;
+		flex-wrap: wrap;
+	}
+	.spd-join .spd-welcome__info {
+		flex: 1 1 0;
+	}
+	.spd-join a.spd-welcome__action {
+		flex: 1 0 100%;
 	}
 }
