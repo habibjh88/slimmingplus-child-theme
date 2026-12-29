@@ -35,32 +35,17 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 	<?php endif; ?>
 
 	<?php if ( 'choose' === $spd_view ) : ?>
-		<div class="spd-join__card">
-			<h2 class="spd-join__title">
-				<?php
-				/* translators: %s: first name */
-				echo esc_html( '' !== $spd_name ? sprintf( __( 'Welcome, %s! Choose your profile', 'slimming-plus' ), $spd_name ) : __( 'Welcome! Choose your profile', 'slimming-plus' ) );
-				?>
-			</h2>
-			<p><?php esc_html_e( 'Your account is open. How would you like to use Slimming Plus?', 'slimming-plus' ); ?></p>
-			<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form">
-				<input type="hidden" name="spd_join_action" value="choose">
-				<input type="hidden" name="spd_join_nonce" value="<?php echo esc_attr( $spd_nonce ); ?>">
-				<div class="spd-join__choices">
-					<div class="spd-join__choice">
-						<h3 class="spd-join__choice-title"><?php esc_html_e( 'Community member', 'slimming-plus' ); ?></h3>
-						<p><?php esc_html_e( 'Get support, join groups and find trusted professionals.', 'slimming-plus' ); ?></p>
-						<button type="submit" name="spd_profile" value="member" class="spd-join__button"><?php esc_html_e( 'Continue as a member', 'slimming-plus' ); ?></button>
-					</div>
-					<div class="spd-join__choice">
-						<h3 class="spd-join__choice-title"><?php esc_html_e( 'Professional', 'slimming-plus' ); ?></h3>
-						<p><?php esc_html_e( 'List your services in the directory, and use the community too.', 'slimming-plus' ); ?></p>
-						<button type="submit" name="spd_profile" value="professional" class="spd-join__button"><?php esc_html_e( 'Continue as a professional', 'slimming-plus' ); ?></button>
-					</div>
-				</div>
-				<p class="spd-join__muted"><?php esc_html_e( 'Not sure? Continue as a member. You can become a professional later with the same account.', 'slimming-plus' ); ?></p>
-			</form>
-		</div>
+		<?php
+		load_template(
+			SPD_PATH . 'templates/join-choose.php',
+			false,
+			[
+				'name'   => $spd_name,
+				'action' => $spd_action,
+				'nonce'  => $spd_nonce,
+			]
+		);
+		?>
 
 	<?php elseif ( 'member' === $spd_view ) : ?>
 		<?php
