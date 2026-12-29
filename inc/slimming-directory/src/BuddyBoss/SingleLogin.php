@@ -9,7 +9,8 @@
  * - CL's own login handlers (form post + AJAX) refuse, so there is one login door with the
  *   site's login protections;
  * - "Forgot password" links go to WordPress's reset page, not CL's lost-password endpoint;
- * - CL's My Account menu gets a "Find a professional" link to the public directory;
+ * - CL's My Account menu gets a "Find a professional" link to the public directory, and its
+ *   Logout, Account Details and Privacy Settings items open working pages;
  * - the BuddyBoss profile dropdown gets a "Directory" section (CL My Account, listings…).
  *
  * Off switch: add_filter( 'spd_single_login', '__return_false' );
@@ -248,18 +249,55 @@ final class SingleLogin {
 	}
 
 	/**
+	 * Links of CL's My Account menu that rtcl-buddyboss has no working page for.
+	 *
+	 * Runs after rtcl-buddyboss (10), which points Logout at a profile tab this site removes and
+	 * the two settings items at the Listings tab.
+	 *
 	 * @param string $url      Account endpoint URL.
 	 * @param mixed  $endpoint Endpoint.
 	 *
 	 * @return string
 	 */
 	public static function account_menu_url( $url, $endpoint = '' ) {
-		if ( self::DIRECTORY_ITEM !== $endpoint ) {
+		if ( ! is_user_logged_in() ) {
 			return $url;
 		}
-		$directory = self::directory_url();
+		$target = '';
+		switch ( $endpoint ) {
+			case self::DIRECTORY_ITEM:
+				$target = self::directory_url();
+				break;
+			case 'logout':
+				// wp_logout_url() is HTML-escaped; callers escape the URL themselves.
+				$target = str_replace( '&amp;', '&', wp_logout_url( home_url( '/' ) ) );
+				break;
+			case 'edit-account':
+				$target = self::settings_url();
+				break;
+			case 'profile-settings':
+				$target = self::settings_url( 'profile' );
+				break;
+		}
 
-		return '' !== $directory ? $directory : $url;
+		return '' !== $target ? $target : $url;
+	}
+
+	/**
+	 * The signed-in user's BuddyBoss account settings, '' when BuddyBoss doesn't offer them.
+	 *
+	 * @param string $tab '' for the login details, 'profile' for the privacy tab.
+	 *
+	 * @return string
+	 */
+	private static function settings_url( $tab = '' ) {
+		if ( ! function_exists( 'bp_is_active' ) || ! function_exists( 'bp_loggedin_user_domain' )
+			|| ! function_exists( 'bp_get_settings_slug' ) || ! bp_is_active( 'settings' ) ) {
+			return '';
+		}
+		$url = trailingslashit( bp_loggedin_user_domain() . bp_get_settings_slug() );
+
+		return 'profile' === $tab && bp_is_active( 'xprofile' ) ? $url . 'profile/' : $url;
 	}
 
 	/**
