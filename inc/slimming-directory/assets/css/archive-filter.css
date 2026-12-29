@@ -1,0 +1,12 @@
+/*
+ * Filter sidebar on directory archives (Cl/PageLayout.php): one flat card.
+ * BuddyBoss pads every .widget and CL pads each filter section, so the padding was doubled; CL also
+ * puts a shadow on the inner wrapper, which looked like a second box inside the card.
+ */
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-wrapper .rtcl-widget-ajax-filter-class {
+	padding: 0;
+}
+
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-ajax-filter-wrap {
+	box-shadow: none;
+}

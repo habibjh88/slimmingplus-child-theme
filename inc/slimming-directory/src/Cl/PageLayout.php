@@ -20,10 +20,14 @@
  *    classified-listing/myaccount/membership-statistic.php. Registered everywhere, enqueued in the
  *    head on CL account pages and the BuddyBoss profile Listings tab (the template also enqueues it).
  *
+ * 4. Filter sidebar (assets/css/archive-filter.css, directory archives with a widget in CL's archive
+ *    area): one flat card, without the inner shadow and the doubled padding.
+ *
  * Display only: no request input, no writes.
  *
  * Off switches: add_filter( 'spd_archive_hide_theme_sidebar', '__return_false' );
  *               add_filter( 'spd_account_mobile_css', '__return_false' );
+ *               add_filter( 'spd_archive_filter_css', '__return_false' );
  *
  * @package SlimmingPlus\Directory
  */
@@ -61,7 +65,46 @@ final class PageLayout {
 			add_action( 'wp_enqueue_scripts', [ __CLASS__, 'account_assets' ], 20 );
 		}
 
+		/**
+		 * Whether the archive filter sidebar is shown as one flat card (assets/css/archive-filter.css).
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		if ( apply_filters( 'spd_archive_filter_css', true ) ) {
+			add_action( 'wp_enqueue_scripts', [ __CLASS__, 'archive_filter_assets' ], 20 );
+		}
+
 		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'membership_report_assets' ], 20 );
+	}
+
+	/**
+	 * Load the filter sidebar CSS on directory archives that show CL's archive sidebar.
+	 *
+	 * @return void
+	 */
+	public static function archive_filter_assets() {
+		if ( ! self::is_archive() || ! is_active_sidebar( 'rtcl-archive-sidebar' ) ) {
+			return;
+		}
+		$file = SPD_PATH . 'assets/css/archive-filter.css';
+		$ver  = file_exists( $file ) ? SPD_VERSION . '.' . filemtime( $file ) : SPD_VERSION;
+		wp_enqueue_style( 'spd-archive-filter', SPD_URL . 'assets/css/archive-filter.css', [], $ver );
+	}
+
+	/**
+	 * Whether this is a directory archive: listings, category, location, tag or author page.
+	 *
+	 * @return bool
+	 */
+	private static function is_archive() {
+		$functions = self::FUNCTIONS;
+		if ( ! class_exists( $functions ) ) {
+			return false;
+		}
+
+		return ( method_exists( $functions, 'is_listings' ) && $functions::is_listings() )
+			|| ( method_exists( $functions, 'is_listing_taxonomy' ) && $functions::is_listing_taxonomy() )
+			|| is_author(); // CL serves every author page with its author-rtcl_listing template.
 	}
 
 	/**
@@ -100,11 +143,7 @@ final class PageLayout {
 			return;
 		}
 
-		$is_archive = ( method_exists( $functions, 'is_listings' ) && $functions::is_listings() )
-			|| ( method_exists( $functions, 'is_listing_taxonomy' ) && $functions::is_listing_taxonomy() )
-			|| is_author(); // CL serves every author page with its author-rtcl_listing template.
-
-		if ( ! $is_archive || is_active_sidebar( 'rtcl-archive-sidebar' ) ) {
+		if ( ! self::is_archive() || is_active_sidebar( 'rtcl-archive-sidebar' ) ) {
 			return;
 		}
 
