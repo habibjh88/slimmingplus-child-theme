@@ -197,6 +197,11 @@
 	font-size: 15px;
 }
 
+/* Icons are accent-coloured by default: invisible on the accent button. */
+.spd-profile-page a.spd-btn--primary .rtcl-icon {
+	color: inherit;
+}
+
 /* ---------- Hero ---------- */
 
 .spd-hero {
@@ -248,13 +253,8 @@
 }
 
 .spd-profile-page .spd-hero__profession {
-	display: inline-block;
-	padding: 4px 12px;
-	border-radius: 999px;
 	background: var(--spd-accent, #0078c8);
 	color: #fff;
-	font-size: 13px;
-	font-weight: 600;
 	text-decoration: none;
 }
 
@@ -263,18 +263,39 @@
 	filter: brightness(0.92);
 }
 
+/* One size for every pill in the header: profession, CL badges, Verified and coverage. */
+.spd-profile-page .spd-hero__profession,
+.spd-profile-page .spd-hero__badges .badge,
+.spd-profile-page .spd-hero__badges .spd-verified,
+.spd-profile-page .spd-hero__cover {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 26px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+/* Room for the CSS-drawn tick. */
+.spd-profile-page .spd-hero__badges .spd-verified {
+	padding-left: 26px;
+}
+
 .spd-hero__badges {
 	display: inline-flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 6px;
+	gap: 8px;
 }
 
 /* CL's badge wrapper is a block: keep its badges on the same line as Verified. */
-.spd-hero__badges .rtcl-listing-badge-wrap {
+.spd-profile-page .spd-hero__badges .rtcl-listing-badge-wrap {
 	display: inline-flex;
 	flex-wrap: wrap;
-	gap: 4px;
+	gap: 8px;
 	margin: 0;
 }
 
@@ -297,6 +318,7 @@
 .spd-hero__where {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
 	gap: 8px 12px;
 	margin: 0 0 14px;
 	padding: 0;
@@ -310,12 +332,8 @@
 }
 
 .spd-hero__cover {
-	padding: 2px 10px;
 	border: 1px solid var(--spd-accent, #0078c8);
-	border-radius: 999px;
 	color: var(--spd-accent, #0078c8);
-	font-size: 13px;
-	font-weight: 600;
 }
 
 .spd-hero__intro {
@@ -472,18 +490,9 @@
 /* Verified badge (R11, Cl/VerifiedBadge.php): green chip with a CSS-drawn tick (no SVG, survives wp_kses). */
 .spd-hero__badges .spd-verified {
 	position: relative;
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 3px 10px 3px 26px;
-	border-radius: 999px;
 	background: #e7f6ec;
 	border: 1px solid #b7e2c4;
 	color: #136c2e;
-	font-size: 12px;
-	font-weight: 600;
-	line-height: 1.4;
-	vertical-align: middle;
 	cursor: help;
 }
 
