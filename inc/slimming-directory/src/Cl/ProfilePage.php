@@ -49,6 +49,12 @@ final class ProfilePage {
 	/** Coverage areas field (data/forms.php). */
 	const AREAS_FIELD = 'sp_coverage_areas';
 
+	/** Services field, one service per line (data/forms.php). */
+	const SERVICES_FIELD = 'sp_services';
+
+	/** Repeaters shown in the Credentials section (data/forms.php). */
+	const CREDENTIAL_FIELDS = [ 'sp_qualifications', 'sp_memberships', 'sp_registrations' ];
+
 	/** Most gallery photos shown. */
 	const MAX_GALLERY = 30;
 
@@ -82,6 +88,111 @@ final class ProfilePage {
 		// After CL, Pro and Claim Listing registered their hooks.
 		add_action( 'wp', [ __CLASS__, 'adjust_hooks' ] );
 		add_filter( 'rtcl_fb_formatted_custom_field_value', [ __CLASS__, 'coverage_areas_inline' ], 10, 2 );
+		add_filter( 'rtcl_get_template', [ __CLASS__, 'element_template' ], 10, 3 );
+	}
+
+	/**
+	 * Use our own markup for the services list and the credentials on the profile page; every other
+	 * element keeps CL's template. CL itself skips locked (paid-plan) fields before it asks for a template.
+	 *
+	 * @param string $located Template file.
+	 * @param string $name    Template name.
+	 * @param array  $args    Template arguments (form, field, fieldUuid).
+	 *
+	 * @return string
+	 */
+	public static function element_template( $located, $name, $args = [] ) {
+		$own = [
+			'single-layout/elements/textarea' => 'services',
+			'single-layout/elements/repeater' => 'credentials',
+		];
+		if ( ! is_string( $name ) || ! isset( $own[ $name ] ) || ! is_array( $args ) || empty( $args['field'] ) || ! self::is_profile_request() ) {
+			return $located;
+		}
+		$field = $args['field'];
+		if ( ! is_object( $field ) || ! method_exists( $field, 'getName' ) || ! method_exists( $field, 'getData' ) || ! method_exists( $field, 'getFormattedCustomFieldValue' ) ) {
+			return $located;
+		}
+		if ( 'services' === $own[ $name ] ) {
+			// A rich text editor field is not a plain list of lines.
+			$ours = self::SERVICES_FIELD === $field->getName() && 'textarea' === $field->getData( 'editor_type', 'textarea' );
+		} else {
+			$ours = in_array( $field->getName(), self::CREDENTIAL_FIELDS, true );
+			// An admin may add other field types (file, select…): CL's template knows how to print those.
+			foreach ( $ours ? (array) $field->getData( 'fields', [] ) : [] as $sub ) {
+				if ( ! is_array( $sub ) || ! in_array( $sub['element'] ?? '', [ 'text', 'number' ], true ) ) {
+					$ours = false;
+				}
+			}
+		}
+		$file = SPD_PATH . 'templates/profile/' . $own[ $name ] . '.php';
+
+		return $ours && is_readable( $file ) ? $file : $located;
+	}
+
+	/**
+	 * The listing's services, one per filled line. Plain text: the template escapes it.
+	 *
+	 * @param object|null $field CL form field.
+	 *
+	 * @return string[]
+	 */
+	public static function services( $field ) {
+		$listing = self::listing();
+		$value   = $listing && is_object( $field ) ? $field->getFormattedCustomFieldValue( absint( $listing->get_id() ) ) : '';
+		if ( ! is_string( $value ) ) {
+			return [];
+		}
+		$services = [];
+		foreach ( explode( "\n", str_replace( "\r", "\n", wp_strip_all_tags( $value ) ) ) as $line ) {
+			// People often type their own bullets.
+			$line = trim( (string) preg_replace( '/^\s*[-*•–]\s+/u', '', $line ) );
+			if ( '' !== $line ) {
+				$services[] = $line;
+			}
+		}
+
+		return $services;
+	}
+
+	/**
+	 * Entries of a credentials repeater: the first filled field is the name, the others are details with
+	 * their label. Empty fields and rows are left out. Plain text: the template escapes it.
+	 *
+	 * @param object|null $field CL form field (repeater).
+	 *
+	 * @return array[] [ { name, details: [ { label, value } ] } ]
+	 */
+	public static function credentials( $field ) {
+		$listing = self::listing();
+		$rows    = $listing && is_object( $field ) ? $field->getFormattedCustomFieldValue( absint( $listing->get_id() ) ) : [];
+		$entries = [];
+		foreach ( is_array( $rows ) ? $rows : [] as $row ) {
+			$entry = [
+				'name'    => '',
+				'details' => [],
+			];
+			foreach ( is_array( $row ) ? (array) $field->getData( 'fields', [] ) : [] as $sub ) {
+				$key   = is_array( $sub ) && isset( $sub['name'] ) ? (string) $sub['name'] : '';
+				$value = '' !== $key && isset( $row[ $key ] ) && is_scalar( $row[ $key ] ) ? trim( wp_strip_all_tags( (string) $row[ $key ] ) ) : '';
+				if ( '' === $value ) {
+					continue;
+				}
+				if ( '' === $entry['name'] ) {
+					$entry['name'] = $value;
+				} else {
+					$entry['details'][] = [
+						'label' => isset( $sub['label'] ) && is_string( $sub['label'] ) ? $sub['label'] : '',
+						'value' => $value,
+					];
+				}
+			}
+			if ( '' !== $entry['name'] ) {
+				$entries[] = $entry;
+			}
+		}
+
+		return $entries;
 	}
 
 	/**
@@ -119,7 +230,10 @@ final class ProfilePage {
 		if ( self::is_profile_request() ) {
 			// The layout's own sections (about, credentials, contact…) are styled too, not only the shortcodes.
 			wp_enqueue_style( 'spd-profile' );
-			// "Send an enquiry" opens CL's message form.
+			// Label before the share icons (CL prints icons only); quotes and backslashes can't leave the CSS string.
+			$share = preg_replace( '/[^\p{L}\p{N} :.-]/u', '', __( 'Share', 'slimming-plus' ) );
+			wp_add_inline_style( 'spd-profile', '.spd-profile-page{--spd-share-label:"' . $share . '"}' );
+			// "Send an enquiry" opens CL's message form; gallery photos open in Pro's lightbox.
 			wp_enqueue_script( 'spd-profile', SPD_URL . 'assets/js/profile.js', [ 'jquery' ], SPD_VERSION, true );
 		}
 	}
@@ -272,12 +386,14 @@ final class ProfilePage {
 		$images = array_slice( self::images( $listing ), 1, self::MAX_GALLERY );
 		$items  = [];
 		foreach ( $images as $image_id ) {
-			$full = wp_get_attachment_image_url( $image_id, 'large' );
+			$full = wp_get_attachment_image_src( $image_id, '1536x1536' );
 			$html = self::image_html( $image_id, 'medium_large', 'spd-gallery__img' );
 			if ( $full && '' !== $html ) {
 				$items[] = [
-					'full' => $full,
-					'html' => $html,
+					'full'   => $full[0],
+					'width'  => absint( $full[1] ),
+					'height' => absint( $full[2] ),
+					'html'   => $html,
 				];
 			}
 		}

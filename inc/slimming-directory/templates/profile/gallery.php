@@ -4,8 +4,8 @@
  *
  * Variables: $args = {
  *   videos: [ { src (YouTube/Vimeo player URL built by ProfilePage::videos()), title } ],
- *   items:  [ { full (image URL), html (img HTML from wp_get_attachment_image) } ]
- * }. Read from $args only.
+ *   items:  [ { full (image URL), width, height (of that image), html (img HTML from wp_get_attachment_image) } ]
+ * }. Read from $args only. A photo opens in the lightbox (assets/js/profile.js); without it, in a new tab.
  *
  * @package SlimmingPlus\Directory
  */
@@ -41,7 +41,7 @@ if ( ! $spd_items && ! $spd_videos ) {
 		}
 		?>
 		<li class="spd-gallery__item">
-			<a href="<?php echo esc_url( $spd_item['full'] ); ?>" target="_blank" rel="noopener"><?php echo wp_kses_post( $spd_item['html'] ); ?></a>
+			<a href="<?php echo esc_url( $spd_item['full'] ); ?>" data-width="<?php echo absint( $spd_item['width'] ?? 0 ); ?>" data-height="<?php echo absint( $spd_item['height'] ?? 0 ); ?>" target="_blank" rel="noopener"><?php echo wp_kses_post( $spd_item['html'] ); ?></a>
 		</li>
 	<?php endforeach; ?>
 </ul>

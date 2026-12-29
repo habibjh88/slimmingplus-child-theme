@@ -10,6 +10,11 @@
 	--spd-muted: var(--bb-alternate-text-color, #5a6b7d);
 	--spd-line: #e3e8ee;
 	--spd-soft: #f4f8fc;
+	/* Fixed text colours: the BuddyBoss alternate text colour is too pale to read on white (under 3:1). */
+	--spd-ink: #16202c;
+	--spd-grey: #5a6b7d;
+	--spd-tint: #e6f1fa;
+	--spd-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5.6 8.5-6.6 7a1 1 0 0 1-1.45.02l-3.2-3.2a1 1 0 0 1 1.42-1.42l2.47 2.48 5.9-6.26a1 1 0 0 1 1.46 1.38z'/%3E%3C/svg%3E");
 	--spd-radius: 12px;
 	/* CL's own accent on this page, also when the CL colour setting was changed by hand. */
 	--rtcl-primary-color: var(--spd-accent);
@@ -52,33 +57,152 @@
 	color: var(--spd-text);
 }
 
-/* Credentials: one card per group, with a trust accent. The container title names the group,
-   so the repeater's own group title is hidden. */
+/* Services: one tile per service (templates/profile/services.php). */
+.spd-profile-page .spd-services {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.spd-profile-page .spd-services__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--spd-line);
+	border-radius: 10px;
+	background: var(--spd-soft);
+	color: var(--spd-ink);
+	font-size: 15px;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.spd-profile-page .spd-services__item::before {
+	content: "";
+	flex: 0 0 22px;
+	height: 22px;
+	background: var(--spd-accent);
+	-webkit-mask: var(--spd-icon-check) center / contain no-repeat;
+	mask: var(--spd-icon-check) center / contain no-repeat;
+}
+
+/* Credentials: a group title, then one row per entry with an icon (templates/profile/credentials.php).
+   The container title names the group, so the repeater's own group title is hidden. */
 .spd-profile-page .spd-sl-credentials .rtcl-repeater-group-title {
 	display: none;
 }
 
 .spd-profile-page .spd-sl-credentials .rtcl-sl-section-containers {
 	flex-direction: column !important;
-	gap: 16px !important;
+	gap: 0 !important;
 }
 
 .spd-profile-page .spd-sl-credentials .rtcl-sl-container {
-	background: var(--spd-soft);
-	border-left: 3px solid var(--spd-accent);
-	border-radius: 8px;
-	padding: 16px 18px;
+	gap: 14px !important;
 }
 
-.spd-profile-page .spd-sl-credentials .rtcl-sl-container-title {
-	margin: 0 0 8px;
-	font-size: 15px;
+.spd-profile-page .spd-sl-credentials .rtcl-sl-container + .rtcl-sl-container {
+	margin-top: 22px;
+	padding-top: 22px;
+	border-top: 1px solid var(--spd-line);
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-credentials .rtcl-sl-container .rtcl-sl-container-title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.4;
+	color: var(--spd-grey);
+}
+
+.spd-profile-page .spd-creds {
+	display: grid;
+	gap: 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.spd-profile-page .spd-cred {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+}
+
+.spd-cred__icon {
+	flex: 0 0 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 48px;
+	border-radius: 12px;
+	background: var(--spd-tint);
+}
+
+.spd-cred__icon::before {
+	content: "";
+	width: 24px;
+	height: 24px;
+	background: var(--spd-accent);
+	-webkit-mask: var(--spd-cred-icon, var(--spd-icon-check)) center / contain no-repeat;
+	mask: var(--spd-cred-icon, var(--spd-icon-check)) center / contain no-repeat;
+}
+
+.spd-creds--sp-qualifications {
+	--spd-cred-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 1.8 9 12 14l10.2-5z'/%3E%3Cpath d='M6 11.2V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.8M22.2 9v5.5'/%3E%3C/svg%3E");
+}
+
+.spd-creds--sp-memberships {
+	--spd-cred-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='m8.5 14-1.3 7.5L12 18.8l4.8 2.7-1.3-7.5'/%3E%3C/svg%3E");
+}
+
+.spd-creds--sp-registrations {
+	--spd-cred-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z'/%3E%3Cpath d='m8.5 12 2.5 2.5 4.5-5'/%3E%3C/svg%3E");
+}
+
+.spd-cred__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.spd-cred__name {
+	font-size: 16px;
 	font-weight: 600;
-	color: var(--spd-text);
+	line-height: 1.4;
+	color: var(--spd-ink);
+	overflow-wrap: anywhere;
 }
 
-.spd-profile-page .spd-sl-credentials .rtcl-sl-container-body > .rtcl-sl-element-wrap > * {
-	margin-bottom: 0;
+.spd-cred__details {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 20px;
+	margin-top: 3px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.spd-cred__detail {
+	overflow-wrap: anywhere;
+}
+
+.spd-cred__label {
+	margin-right: 3px;
+	color: var(--spd-grey);
+}
+
+/* A number like "BDA-12345" moves to the next line whole instead of breaking at the hyphen. */
+.spd-cred__value {
+	display: inline-block;
+	max-width: 100%;
+	color: var(--spd-ink);
 }
 
 /* A number like "BDA-12345" moves to the next line whole instead of breaking at the hyphen
@@ -90,7 +214,7 @@
 }
 
 /* The section title already names these fields. */
-.spd-profile-page .spd-sl-services .rtcl-slf-label,
+.spd-profile-page .spd-sl-services .rtcl-slf-label-wrap,
 .spd-profile-page .spd-sl-social .rtcl-social-profile-label {
 	display: none;
 }
@@ -116,29 +240,187 @@
 	overflow-wrap: anywhere;
 }
 
-.spd-profile-page .spd-sl-faqs .item-heading {
-	font-size: 16px;
-	color: var(--spd-text);
+/* Question: larger and bold. Answer: smaller, normal weight, grey. Beats CL's one style for every value. */
+.spd-profile-page .rtcl-sl-section.spd-sl-faqs .item-heading .rtcl-slf-value {
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.45;
+	color: var(--spd-ink);
 }
 
-.spd-profile-page .spd-sl-faqs .rtcl-repeater-content {
-	color: var(--spd-muted);
-	line-height: 1.6;
+.spd-profile-page .rtcl-sl-section.spd-sl-faqs .open .item-heading .rtcl-slf-value,
+.spd-profile-page .rtcl-sl-section.spd-sl-faqs .item-heading:hover .rtcl-slf-value {
+	color: var(--spd-accent);
 }
 
-/* Opening hours (Premium): full-width table in the side column. */
+.spd-profile-page .rtcl-sl-section.spd-sl-faqs .rtcl-repeater-content {
+	line-height: 1.65;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-faqs .rtcl-repeater-content .rtcl-slf-value {
+	font-size: 15px;
+	font-weight: 400;
+	color: var(--spd-grey);
+}
+
+/* Location and coverage: labels in one column, ticked options as pills, even space down to the map. */
+.spd-profile-page .rtcl-sl-section:has([data-element="map"]) .rtcl-sl-section-column {
+	gap: 16px !important;
+}
+
+.spd-profile-page [data-element="map"] .rtcl-single-listing-map {
+	margin: 0;
+	/* Keeps the map's own layers (zoom, credits) under the sticky site header. */
+	isolation: isolate;
+}
+
+/* The map's own "gap above" when there is something above it. */
+.spd-profile-page .rtcl-sl-element-wrap + [data-element="map"] {
+	margin-top: 4px;
+}
+
+.spd-profile-page .rtcl-sl-section:has([data-element="map"]) .rtcl-sl-element {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr);
+	gap: 4px 16px;
+	align-items: baseline;
+}
+
+.spd-profile-page .rtcl-sl-section:has([data-element="map"]) .rtcl-checkbox-field .rtcl-slf-value {
+	gap: 8px;
+}
+
+.spd-profile-page .rtcl-sl-section:has([data-element="map"]) .rtcl-checkbox-field .rtcl-slf-value .rtcl-cfp-vi {
+	padding: 5px 12px;
+	border: 1px solid var(--spd-line);
+	border-radius: 999px;
+	background: var(--spd-soft);
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+/* Opening hours (Premium): status pill, then one ruled row per day with the times on the right. */
+.spd-profile-page .spd-sl-hours .rtclbh-block .rtclbh-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 14px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: #e7f6ec;
+	color: #136c2e;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.spd-profile-page .spd-sl-hours .rtclbh-status::before {
+	content: "";
+	flex: 0 0 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.spd-profile-page .spd-sl-hours .rtclbh-block .rtclbh-status-closed {
+	background: #fdecea;
+	color: #a52a1e;
+}
+
 .spd-profile-page .spd-sl-hours table.rtclbh {
 	width: 100%;
 	margin: 0;
 	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
 	font-size: 14px;
+	font-variant-numeric: tabular-nums;
 }
 
-.spd-profile-page .spd-sl-hours table.rtclbh th,
-.spd-profile-page .spd-sl-hours table.rtclbh td {
-	padding: 6px 4px;
+/* Clear without them ("9:00 am – 5:30 pm"); kept for screen readers. */
+.spd-profile-page .spd-sl-hours table.rtclbh thead {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody th,
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody td {
+	padding: 11px 0;
 	border: 0;
+	border-top: 1px solid var(--spd-line);
 	background: transparent;
+	color: var(--spd-ink);
+	font-weight: 400;
+	line-height: 1.4;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody th {
+	width: 100%;
+	padding-left: 12px;
+	text-align: left;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody td:last-child {
+	padding-right: 12px;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody td.rtclbh-separator {
+	padding-left: 6px;
+	padding-right: 6px;
+}
+
+/* No line above the first day, around today's box, or between two time slots of one day. */
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody tr:first-child > *,
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody tr.rtclbh-active > *,
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody tr.rtclbh-active + tr > *,
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody tr[data-count]:not([data-count="0"]) > * {
+	border-top-color: transparent;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody tr[data-count]:not([data-count="0"]) > * {
+	padding-top: 0;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody tr.rtclbh-closed > td {
+	color: var(--spd-grey);
+}
+
+/* Today. */
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody tr.rtclbh-active > * {
+	background: var(--spd-tint);
+	background-clip: padding-box;
+	color: var(--spd-ink);
+	font-weight: 600;
+}
+
+.spd-profile-page .spd-sl-hours tr.rtclbh-active > :first-child {
+	border-radius: 8px 0 0 8px;
+}
+
+.spd-profile-page .spd-sl-hours tr.rtclbh-active > :last-child {
+	border-radius: 0 8px 8px 0;
+}
+
+/* Two time slots today: one box. */
+.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody tr.rtclbh-active[data-count]:not([data-count="0"]) > * {
+	border-top-width: 0;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+
+.spd-profile-page .spd-sl-hours tr.rtclbh-active:has(+ .rtclbh-active) > * {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+/* Similar professionals: the price row is empty here (no prices), so its line had nothing below it. */
+.spd-profile-page .rtcl-related-listing-wrap .listing-price:has(> .rtcl-price:empty) {
+	display: none;
 }
 
 /* Contact card: CL prints its own "Contact" heading. */
@@ -416,6 +698,10 @@
 	margin-top: 16px;
 }
 
+.spd-gallery__item a {
+	cursor: zoom-in;
+}
+
 /* ---------- Claim box ---------- */
 
 .spd-claim__title {
@@ -479,20 +765,48 @@
 		flex-basis: 100%;
 	}
 
-	/* Credentials nest three boxes (section › group › entry): trim the padding so numbers fit on one line. */
-	.spd-profile-page .spd-sl-credentials .rtcl-sl-container {
-		padding: 12px 12px 12px 14px;
+	.spd-profile-page .spd-services {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
 	}
 
-	/* Beats CL's [data-element=repeater] … .rtcl-slf-repeater-item { padding: 20px }. */
-	.spd-profile-page .rtcl-sl-section.spd-sl-credentials .rtcl-sl-element .rtcl-slf-repeater-item {
-		padding: 12px;
+	.spd-cred__details {
+		flex-direction: column;
+	}
+
+	/* Label above its value. */
+	.spd-profile-page .rtcl-sl-section:has([data-element="map"]) .rtcl-sl-element {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	/* Two photos per row on phones instead of one long column. */
 	.spd-gallery {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 8px;
+	}
+}
+
+/* Narrow side column on tablets: tighter hours table. */
+@media (min-width: 768px) and (max-width: 991px) {
+	.spd-profile-page .spd-sl-side .rtcl-sl-section {
+		padding: 20px;
+	}
+
+	.spd-profile-page .spd-sl-hours table.rtclbh {
+		font-size: 13px;
+	}
+
+	.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody th {
+		padding-left: 6px;
+	}
+
+	.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody td:last-child {
+		padding-right: 6px;
+	}
+
+	.spd-profile-page .rtcl-sl-section.spd-sl-hours .rtclbh-block table.rtclbh tbody td.rtclbh-separator {
+		padding-left: 3px;
+		padding-right: 3px;
 	}
 }
 
@@ -536,12 +850,13 @@
 	transform: rotate(45deg);
 }
 
-/* Actions row (Favourite, Share, Report abuse): compact, wrapping row at the top of the sidebar. */
+/* Actions card at the top of the sidebar: Favourites as the main button, below it Share (left) and
+   Report abuse (right, quiet). */
 .spd-profile-page .spd-sl-actions .rtcl-single-listing-action {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 8px;
+	gap: 16px 12px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -549,10 +864,110 @@
 
 .spd-profile-page .spd-sl-actions .rtcl-single-listing-action > li {
 	flex: 0 0 auto;
+	order: 2;
 	width: auto;
 	margin: 0;
 }
 
+.spd-profile-page .spd-sl-actions .rtcl-single-listing-action > li#rtcl-favourites {
+	flex: 1 1 100%;
+	order: 0;
+	min-width: 0;
+}
+
 .spd-profile-page .spd-sl-actions .rtcl-single-listing-action > li.rtcl-sidebar-social {
+	display: flex;
 	flex-basis: auto;
+	align-items: center;
+	gap: 8px;
+	order: 1;
+	margin-right: auto;
+}
+
+.spd-profile-page .spd-sl-actions .rtcl-sidebar-social::before {
+	content: var(--spd-share-label, none);
+	margin-right: 4px;
+	color: var(--spd-grey);
+	font-size: 14px;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li#rtcl-favourites > a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	height: auto;
+	min-height: 46px;
+	padding: 8px 10px;
+	border: 1px solid var(--spd-accent);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--spd-accent);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: normal;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li#rtcl-favourites > a:hover,
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li#rtcl-favourites > a.rtcl-active {
+	background: var(--spd-tint);
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li.rtcl-sidebar-social > a {
+	display: inline-flex;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	overflow: hidden;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li.rtcl-sidebar-social > a .rtcl-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	border-radius: 50%;
+	background: var(--spd-tint);
+	color: var(--spd-accent);
+	font-size: 15px;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li.rtcl-sidebar-social > a:hover .rtcl-icon,
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li.rtcl-sidebar-social > a:focus-visible .rtcl-icon {
+	background: var(--spd-accent);
+	color: #fff;
+	opacity: 1;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li:not(#rtcl-favourites):not(.rtcl-sidebar-social) > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	width: auto;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--spd-grey);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.spd-profile-page .rtcl-sl-section.spd-sl-actions .rtcl-single-listing-action > li:not(#rtcl-favourites):not(.rtcl-sidebar-social) > a:hover {
+	color: #a52a1e;
+}
+
+.spd-profile-page .spd-sl-actions .rtcl-single-listing-action > li > a .rtcl-icon {
+	margin: 0;
+	color: inherit;
 }
