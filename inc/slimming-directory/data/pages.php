@@ -5,6 +5,7 @@
  * key       Stable setup key (the page id is kept in option spd_setup_pages under this key).
  * slug      Page slug. An existing page with this slug is used as it is.
  * title     Page title (placeholder copy until the client sends theirs).
+ * was       Optional: earlier setup titles; a page that still has one of them gets the new title.
  * content   Page content: only the directory shortcodes below are allowed ('' for an Elementor page).
  * elementor Optional: export file in elementor-templates/ (type "page"); the page is built with
  *           Elementor from it. Placeholder copy until the client sends theirs.
@@ -31,7 +32,8 @@ return [
 	[
 		'key'     => 'community-join',
 		'slug'    => 'join-community',
-		'title'   => 'Join the community',
+		'title'   => 'Join Slimming Plus',
+		'was'     => [ 'Join the community' ],
 		'content' => "<!-- wp:shortcode -->\n[spd_community_join]\n<!-- /wp:shortcode -->",
 		'public'  => true,
 	],
@@ -60,7 +62,8 @@ return [
 		// 11: tighter spacing (login card, search card, section headers), wider hero badges, no content zoom on the partnerships banner.
 		// 12: same space above and below the "Ready to start your journey?" panel.
 		// 13: open registration: JOIN NOW opens the join form, "Request to join" section removed.
-		'revision'  => 13,
+		// 14: login, JOIN NOW and the search only; the eight sections below were removed (client 2026-12-29).
+		'revision'  => 14,
 	],
 	[
 		'key'     => 'login',

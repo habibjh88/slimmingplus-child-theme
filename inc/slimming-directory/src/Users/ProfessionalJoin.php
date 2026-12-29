@@ -5,6 +5,10 @@
  * Decision (Mamun, 2026-12-21): own form with an e-mail check; one account for the directory
  * and the community.
  *
+ * One joining form (client, 2026-12-29): while CommunityJoin is open, visitors on this page go to
+ * its form and choose "Professional" once their account is open. The visitor form below is only
+ * used when CommunityJoin is off or its page is missing.
+ *
  * Visitors: first name, last name, e-mail, terms. A Professional account is created with a
  * random password and is NOT signed in; a "set your password" e-mail proves the address.
  * An e-mail that already has an account gets a "you already have an account" e-mail instead.
@@ -82,6 +86,7 @@ final class ProfessionalJoin {
 
 		add_shortcode( self::SHORTCODE, [ __CLASS__, 'render' ] );
 		add_action( 'template_redirect', [ __CLASS__, 'no_cache' ], 0 );
+		add_action( 'template_redirect', [ __CLASS__, 'visitor_to_join_form' ], 0 );
 		add_action( 'template_redirect', [ __CLASS__, 'handle_post' ], 1 );
 		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'enqueue' ] );
 		add_filter( 'login_redirect', [ __CLASS__, 'login_redirect' ], 100, 3 );
@@ -144,6 +149,30 @@ final class ProfessionalJoin {
 		}
 	}
 
+	/**
+	 * Is the professional route on (switch on and page published)?
+	 *
+	 * @return bool
+	 */
+	public static function available() {
+		/** This filter is documented in init(). */
+		return (bool) apply_filters( 'spd_professional_join', true ) && self::page_id() > 0;
+	}
+
+	/**
+	 * Visitor (GET or an old form's POST) → the one joining form.
+	 *
+	 * @return void
+	 */
+	public static function visitor_to_join_form() {
+		if ( is_user_logged_in() || ! self::is_join_page() || ! CommunityJoin::available() ) {
+			return;
+		}
+		nocache_headers();
+		wp_safe_redirect( CommunityJoin::url() );
+		exit;
+	}
+
 	/* -------------------------------------------------------------------------
 	 * POST handling
 	 * ---------------------------------------------------------------------- */
@@ -180,6 +209,36 @@ final class ProfessionalJoin {
 			return;
 		}
 
+		self::make_professional( $user_id, 'become' );
+
+		wp_safe_redirect( self::welcome_url() );
+		exit;
+	}
+
+	/**
+	 * This page with the "Welcome" next steps.
+	 *
+	 * @return string
+	 */
+	public static function welcome_url() {
+		return add_query_arg( 'spd_join', 'welcome', self::url() );
+	}
+
+	/**
+	 * Switch an account to Professional. The caller has checked the nonce and that it is the
+	 * user's own account.
+	 *
+	 * @param int    $user_id User.
+	 * @param string $via     How: "become" (this page) or "choice" (first choice after joining).
+	 *
+	 * @return void
+	 */
+	public static function make_professional( $user_id, $via ) {
+		$user_id = absint( $user_id );
+		if ( ! $user_id ) {
+			return;
+		}
+
 		/**
 		 * Whether this signed-in user may switch their own account to Professional.
 		 *
@@ -188,7 +247,7 @@ final class ProfessionalJoin {
 		 */
 		if ( ! AccountType::is_professional( $user_id ) && apply_filters( 'spd_can_become_professional', true, $user_id ) ) {
 			update_user_meta( $user_id, AccountType::META_KEY, AccountType::PROFESSIONAL );
-			update_user_meta( $user_id, self::META_JOINED, [ 'via' => 'become', 'time' => time() ] );
+			update_user_meta( $user_id, self::META_JOINED, [ 'via' => sanitize_key( $via ), 'time' => time() ] );
 
 			/**
 			 * A community member became a professional.
@@ -197,9 +256,7 @@ final class ProfessionalJoin {
 			 */
 			do_action( 'spd_became_professional', $user_id );
 		}
-
-		wp_safe_redirect( add_query_arg( 'spd_join', 'welcome', self::url() ) );
-		exit;
+		delete_user_meta( $user_id, CommunityJoin::META_CHOOSE );
 	}
 
 	/**
@@ -404,7 +461,7 @@ final class ProfessionalJoin {
 			return $redirect_to;
 		}
 
-		return add_query_arg( 'spd_join', 'welcome', self::url() );
+		return self::welcome_url();
 	}
 
 	/* -------------------------------------------------------------------------

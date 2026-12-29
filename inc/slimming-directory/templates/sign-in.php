@@ -22,7 +22,7 @@ $spd_args        = isset( $args ) && is_array( $args ) ? $args : [];
 $spd_redirect_to = isset( $spd_args['redirect_to'] ) && is_string( $spd_args['redirect_to'] ) ? $spd_args['redirect_to'] : '';
 $spd_message     = isset( $spd_args['message'] ) && is_string( $spd_args['message'] ) ? $spd_args['message'] : '';
 $spd_join_url    = class_exists( ProfessionalJoin::class ) && ProfessionalJoin::page_id() ? ProfessionalJoin::url() : '';
-$spd_member_url  = class_exists( CommunityJoin::class ) && CommunityJoin::page_id() ? CommunityJoin::url() : '';
+$spd_member_url  = class_exists( CommunityJoin::class ) && CommunityJoin::available() ? CommunityJoin::url() : '';
 
 wp_enqueue_style( 'spd-sign-in' );
 ?>
@@ -44,10 +44,10 @@ wp_enqueue_style( 'spd-sign-in' );
 		<?php if ( '' !== $spd_member_url ) : ?>
 			<p class="spd-sign-in__muted">
 				<?php esc_html_e( 'New here?', 'slimming-plus' ); ?>
-				<a href="<?php echo esc_url( $spd_member_url ); ?>"><?php esc_html_e( 'Join the community for free', 'slimming-plus' ); ?></a>
+				<a href="<?php echo esc_url( $spd_member_url ); ?>"><?php esc_html_e( 'Join Slimming Plus for free', 'slimming-plus' ); ?></a>
 			</p>
 		<?php endif; ?>
-		<?php if ( '' !== $spd_join_url ) : ?>
+		<?php if ( '' === $spd_member_url && '' !== $spd_join_url ) : // One joining form; its own form only while that one is off. ?>
 			<p class="spd-sign-in__muted">
 				<?php esc_html_e( 'Health or wellbeing professional without an account?', 'slimming-plus' ); ?>
 				<a href="<?php echo esc_url( $spd_join_url ); ?>"><?php esc_html_e( 'Join as a professional', 'slimming-plus' ); ?></a>

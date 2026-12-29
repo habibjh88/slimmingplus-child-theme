@@ -3,7 +3,8 @@
  * Setup step: directory pages (data/pages.php).
  *
  * A page is matched by its setup key (option spd_setup_pages) or by its slug. An existing
- * page is never changed, except an Elementor page whose export has a newer "revision" and that
+ * page is never changed, except its title while it is still an earlier setup title ("was"), and an
+ * Elementor page whose export has a newer "revision" and that
  * nobody has edited since setup built it (rebuilt in place). A page an admin deleted or trashed
  * is not created again. A page with an "elementor" export file is built with Elementor (wp-page
  * document) from that file; without Elementor it waits for a later run.
@@ -122,6 +123,10 @@ final class PagesStep extends Step {
 				$page_id = absint( $pages[ $def['key'] ] );
 				$status  = get_post_status( $page_id );
 				if ( $status && 'trash' !== $status ) {
+					if ( in_array( get_post_field( 'post_title', $page_id, 'raw' ), $def['was'], true ) ) {
+						$rows[] = $this->retitle( $def, $label, $page_id, $write );
+						continue;
+					}
 					$rows[] = '' !== $def['elementor'] && $def['revision'] > $this->built_revision( $def['key'] )
 						? $this->elementor_rebuild( $def, $label, $page_id, $write )
 						: $this->row( self::OK, $label, __( 'Exists; left as it is.', 'slimming-plus' ) );
@@ -173,6 +178,27 @@ final class PagesStep extends Step {
 		}
 
 		return $rows;
+	}
+
+	/**
+	 * Give (or plan) a page that still has an earlier setup title its new title. The slug stays.
+	 *
+	 * @param array  $def     Clean page entry.
+	 * @param string $label   Row label.
+	 * @param int    $page_id Page id.
+	 * @param bool   $write   Save (true) or only report (false).
+	 *
+	 * @return array Result row.
+	 */
+	private function retitle( array $def, $label, $page_id, $write ) {
+		if ( $write ) {
+			$saved = wp_update_post( wp_slash( [ 'ID' => $page_id, 'post_title' => $def['title'] ] ), true );
+			if ( is_wp_error( $saved ) || ! $saved ) {
+				return $this->row( self::ERROR, $label, __( 'The page could not be saved.', 'slimming-plus' ) );
+			}
+		}
+
+		return $this->row( self::UPDATE, $label, __( 'New page title.', 'slimming-plus' ) );
 	}
 
 	/**
@@ -385,6 +411,7 @@ final class PagesStep extends Step {
 				'title'     => sanitize_text_field( (string) $raw['title'] ),
 				'content'   => '',
 				'elementor' => $elementor,
+				'was'       => [],
 				'revision'  => isset( $raw['revision'] ) ? max( 1, absint( $raw['revision'] ) ) : 1,
 			];
 		}
@@ -404,6 +431,7 @@ final class PagesStep extends Step {
 			'title'     => sanitize_text_field( (string) $raw['title'] ),
 			'content'   => $content,
 			'elementor' => '',
+			'was'       => isset( $raw['was'] ) && is_array( $raw['was'] ) ? array_map( 'sanitize_text_field', array_filter( $raw['was'], 'is_string' ) ) : [],
 			'revision'  => 1,
 		];
 	}

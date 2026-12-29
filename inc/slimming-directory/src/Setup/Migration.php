@@ -19,7 +19,7 @@ final class Migration {
 	/**
 	 * Bump when steps or their data change, so admins see "setup has pending changes".
 	 */
-	const SETUP_VERSION = '1.41.0';
+	const SETUP_VERSION = '1.42.0';
 
 	const OPTION_VERSION = 'spd_setup_version';
 	const OPTION_LOG     = 'spd_setup_log';

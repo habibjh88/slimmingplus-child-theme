@@ -1,9 +1,9 @@
 <?php
 /**
- * Community registration page ([spd_community_join]).
+ * The joining page for everyone ([spd_community_join]).
  *
  * Reads everything from $args (set by CommunityJoin::render()):
- * view (form|sent|confirm|expired|member), flag, errors, values, action, links, nonce, started,
+ * view (form|sent|confirm|expired|choose|member), flag, errors, values, action, links, nonce, started,
  * min_password, can_list, name.
  *
  * @package SlimmingPlus\Directory
@@ -34,7 +34,35 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 		<div class="spd-join__notice spd-join__notice--error" role="alert"><?php echo esc_html( $spd_errors['form'] ); ?></div>
 	<?php endif; ?>
 
-	<?php if ( 'member' === $spd_view ) : ?>
+	<?php if ( 'choose' === $spd_view ) : ?>
+		<div class="spd-join__card">
+			<h2 class="spd-join__title">
+				<?php
+				/* translators: %s: first name */
+				echo esc_html( '' !== $spd_name ? sprintf( __( 'Welcome, %s! Choose your profile', 'slimming-plus' ), $spd_name ) : __( 'Welcome! Choose your profile', 'slimming-plus' ) );
+				?>
+			</h2>
+			<p><?php esc_html_e( 'Your account is open. How would you like to use Slimming Plus?', 'slimming-plus' ); ?></p>
+			<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form">
+				<input type="hidden" name="spd_join_action" value="choose">
+				<input type="hidden" name="spd_join_nonce" value="<?php echo esc_attr( $spd_nonce ); ?>">
+				<div class="spd-join__choices">
+					<div class="spd-join__choice">
+						<h3 class="spd-join__choice-title"><?php esc_html_e( 'Community member', 'slimming-plus' ); ?></h3>
+						<p><?php esc_html_e( 'Get support, join groups and find trusted professionals.', 'slimming-plus' ); ?></p>
+						<button type="submit" name="spd_profile" value="member" class="spd-join__button"><?php esc_html_e( 'Continue as a member', 'slimming-plus' ); ?></button>
+					</div>
+					<div class="spd-join__choice">
+						<h3 class="spd-join__choice-title"><?php esc_html_e( 'Professional', 'slimming-plus' ); ?></h3>
+						<p><?php esc_html_e( 'List your services in the directory, and use the community too.', 'slimming-plus' ); ?></p>
+						<button type="submit" name="spd_profile" value="professional" class="spd-join__button"><?php esc_html_e( 'Continue as a professional', 'slimming-plus' ); ?></button>
+					</div>
+				</div>
+				<p class="spd-join__muted"><?php esc_html_e( 'Not sure? Continue as a member. You can become a professional later with the same account.', 'slimming-plus' ); ?></p>
+			</form>
+		</div>
+
+	<?php elseif ( 'member' === $spd_view ) : ?>
 		<?php
 		$spd_new = 'welcome' === $spd_flag;
 		if ( ! $spd_new ) {
@@ -94,7 +122,7 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 			<h2 class="spd-join__title"><?php esc_html_e( 'This link no longer works', 'slimming-plus' ); ?></h2>
 			<p><?php esc_html_e( 'It was already used, or it is too old. If you have opened your account, sign in. If not, please fill in the form again.', 'slimming-plus' ); ?></p>
 			<p>
-				<a class="button spd-join__button" href="<?php echo esc_url( $spd_action ); ?>"><?php esc_html_e( 'Join the community', 'slimming-plus' ); ?></a>
+				<a class="button spd-join__button" href="<?php echo esc_url( $spd_action ); ?>"><?php esc_html_e( 'Join Slimming Plus', 'slimming-plus' ); ?></a>
 				<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'login' ) ); ?>"><?php esc_html_e( 'Sign in', 'slimming-plus' ); ?></a>
 			</p>
 		</div>
@@ -132,7 +160,7 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 	<?php else : ?>
 		<div class="spd-join__card">
 			<h2 class="spd-join__title"><?php esc_html_e( 'Join Slimming Plus for free', 'slimming-plus' ); ?></h2>
-			<p><?php esc_html_e( 'One account for everything: the community, and the directory if you are a professional.', 'slimming-plus' ); ?></p>
+			<p><?php esc_html_e( 'One form and one login for everyone, community members and professionals.', 'slimming-plus' ); ?></p>
 			<p class="spd-join__muted">
 				<?php esc_html_e( 'Already have an account?', 'slimming-plus' ); ?>
 				<a href="<?php echo esc_url( $spd_link( 'login' ) ); ?>"><?php esc_html_e( 'Sign in', 'slimming-plus' ); ?></a>
@@ -170,11 +198,7 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 			</form>
 
 			<?php if ( $spd_link( 'professional' ) ) : ?>
-				<p class="spd-join__muted">
-					<?php esc_html_e( 'Health or wellbeing professional?', 'slimming-plus' ); ?>
-					<a href="<?php echo esc_url( $spd_link( 'professional' ) ); ?>"><?php esc_html_e( 'Join as a professional', 'slimming-plus' ); ?></a>
-					<?php esc_html_e( 'to be listed in the directory. That account opens the community too.', 'slimming-plus' ); ?>
-				</p>
+				<p class="spd-join__muted"><?php esc_html_e( 'Health or wellbeing professional? Use this form too. Once your account is open, choose "Professional" to add or claim your directory listing.', 'slimming-plus' ); ?></p>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>

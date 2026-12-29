@@ -107,6 +107,32 @@
 	display: inline-block;
 	font-weight: 600;
 }
+/* Profile choice after joining (templates/community-join.php). */
+.spd-join__choices {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: 1fr 1fr;
+	margin-bottom: 16px;
+}
+.spd-join__choice {
+	border: 1px solid #e3e8ee;
+	border-radius: 12px;
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+}
+.spd-join .spd-join__choice-title {
+	font-size: 18px;
+	line-height: 1.4;
+	margin: 0 0 6px;
+}
+.spd-join__choice p {
+	flex: 1 1 auto;
+	margin: 0 0 16px;
+}
+.spd-join .spd-join__choice .spd-join__button {
+	width: 100%;
+}
 /* Welcome header + next steps (templates/join-steps.php). The site font has no bold file, so
    size and colour carry the hierarchy. */
 .spd-join .spd-welcome {
@@ -265,6 +291,9 @@
 	.spd-join__row {
 		grid-template-columns: 1fr;
 		gap: 0;
+	}
+	.spd-join__choices {
+		grid-template-columns: 1fr;
 	}
 	.spd-join .spd-welcome__head {
 		gap: 18px;

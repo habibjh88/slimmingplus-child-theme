@@ -1,9 +1,11 @@
 <?php
 /**
- * Open community registration (Phase 10, client 2026-12-29): /join-community/.
+ * The one joining form, for community members and professionals (Phase 10, client 2026-12-29):
+ * /join-community/.
  *
  * Name, e-mail, password, terms → an e-mail with a confirmation link → the visitor enters the same
  * password on the confirmation page → the account is created and signed in. No admin approval.
+ * Then the new member chooses a profile: community member or professional (once, META_CHOOSE).
  *
  * - No account exists until the link is confirmed. The request waits in a transient for a day:
  *   key = keyed hash of the token, password = WordPress hash. Nothing to clean up, and WP Fusion /
@@ -12,8 +14,8 @@
  *   somebody whose address was typed by a stranger, never opens an account a stranger can enter.
  * - An address that already has an account gets a "you already have an account" e-mail; the screen
  *   answer is the same. Attempts are limited per IP and per e-mail, counted before the lookup.
- * - New members are CL "buyer" (community member) with a role that cannot publish. They can
- *   become a professional later with the same account (ProfessionalJoin).
+ * - New members are CL "buyer" (community member) with a role that cannot publish, also while they
+ *   have not chosen yet. They can become a professional later with the same account (ProfessionalJoin).
  * - The site's own sign-up switches (WordPress, BuddyBoss) stay off: this form is the only door.
  *   BuddyBoss's register page and register links lead here.
  *
@@ -40,6 +42,9 @@ final class CommunityJoin {
 
 	/** User meta: when the account was opened and the terms accepted. */
 	const META_JOINED = 'spd_joined_community';
+
+	/** User meta: 1 while a new member has not chosen a profile yet. */
+	const META_CHOOSE = 'spd_choose_profile';
 
 	/** Query key of the confirmation link. */
 	const CONFIRM_KEY = 'spd_confirm';
@@ -106,6 +111,27 @@ final class CommunityJoin {
 	 */
 	public static function page_id() {
 		return PagesStep::page_id( self::PAGE_KEY );
+	}
+
+	/**
+	 * Can visitors join here (switch on and page published)?
+	 *
+	 * @return bool
+	 */
+	public static function available() {
+		/** This filter is documented in init(). */
+		return (bool) apply_filters( 'spd_community_join', true ) && self::page_id() > 0;
+	}
+
+	/**
+	 * Does this user still have to choose a profile?
+	 *
+	 * @param int $user_id User.
+	 *
+	 * @return bool
+	 */
+	private static function must_choose( $user_id ) {
+		return $user_id && get_user_meta( $user_id, self::META_CHOOSE, true ) && ! AccountType::can_list( $user_id ) && ProfessionalJoin::available();
 	}
 
 	/**
@@ -218,11 +244,19 @@ final class CommunityJoin {
 	 * @return void
 	 */
 	public static function handle_post() {
-		if ( 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' ) || is_user_logged_in() || ! self::is_join_page() ) {
+		if ( 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' ) || ! self::is_join_page() ) {
 			return;
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- each handler verifies its nonce.
 		$action = isset( $_POST['spd_join_action'] ) && is_string( $_POST['spd_join_action'] ) ? sanitize_key( wp_unslash( $_POST['spd_join_action'] ) ) : '';
+
+		if ( is_user_logged_in() ) {
+			if ( 'choose' === $action ) {
+				self::handle_choose();
+			}
+
+			return;
+		}
 
 		if ( 'community' === $action ) {
 			self::handle_join();
@@ -367,8 +401,48 @@ final class CommunityJoin {
 				'remember'      => false,
 			]
 		);
-		wp_safe_redirect( is_wp_error( $signed ) ? wp_login_url() : add_query_arg( 'spd_join', 'welcome', self::url() ) );
+		wp_safe_redirect( is_wp_error( $signed ) ? wp_login_url( self::welcome_url() ) : self::welcome_url() );
 		exit;
+	}
+
+	/**
+	 * Step 3: the new member chooses a profile for their own account.
+	 *
+	 * @return void
+	 */
+	private static function handle_choose() {
+		$user_id = get_current_user_id();
+		if ( ! self::nonce_ok( 'spd_choose_profile_' . $user_id ) ) {
+			return;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		$profile = isset( $_POST['spd_profile'] ) && is_string( $_POST['spd_profile'] ) ? sanitize_key( wp_unslash( $_POST['spd_profile'] ) ) : '';
+		if ( ! in_array( $profile, [ 'member', 'professional' ], true ) ) {
+			self::$state['errors']['form'] = __( 'Please choose one of the two profiles.', 'slimming-plus' );
+
+			return;
+		}
+
+		// Only the open choice counts; an old tab shows the next steps and changes nothing.
+		if ( self::must_choose( $user_id ) ) {
+			if ( 'professional' === $profile ) {
+				ProfessionalJoin::make_professional( $user_id, 'choice' );
+			} else {
+				delete_user_meta( $user_id, self::META_CHOOSE );
+			}
+		}
+
+		wp_safe_redirect( AccountType::is_professional( $user_id ) && ProfessionalJoin::available() ? ProfessionalJoin::welcome_url() : self::welcome_url() );
+		exit;
+	}
+
+	/**
+	 * This page with the choice, or the "Welcome" next steps.
+	 *
+	 * @return string
+	 */
+	private static function welcome_url() {
+		return add_query_arg( 'spd_join', 'welcome', self::url() );
 	}
 
 	/**
@@ -396,6 +470,7 @@ final class CommunityJoin {
 		}
 
 		update_user_meta( $user_id, AccountType::META_KEY, AccountType::COMMUNITY );
+		update_user_meta( $user_id, self::META_CHOOSE, 1 );
 		update_user_meta( $user_id, self::META_JOINED, [ 'terms' => absint( $pending['time'] ), 'time' => time() ] );
 
 		// What BuddyBoss runs for a confirmed sign-up: default profile type, invitations, "new member".
@@ -441,7 +516,7 @@ final class CommunityJoin {
 			__( 'Hello,', 'slimming-plus' ),
 			'',
 			/* translators: %s: site name */
-			sprintf( __( 'Thank you for joining the %s community.', 'slimming-plus' ), $site ),
+			sprintf( __( 'Thank you for joining %s.', 'slimming-plus' ), $site ),
 			__( 'To open your account, confirm your e-mail address here:', 'slimming-plus' ),
 			add_query_arg( self::CONFIRM_KEY, $token, self::url() ),
 			'',
@@ -511,6 +586,10 @@ final class CommunityJoin {
 
 		if ( $user_id ) {
 			$args['view'] = 'member';
+			if ( self::must_choose( $user_id ) ) {
+				$args['view']  = 'choose';
+				$args['nonce'] = wp_create_nonce( 'spd_choose_profile_' . $user_id );
+			}
 		} elseif ( '' !== $token ) {
 			$pending      = self::pending( $token );
 			$args['view'] = $pending ? 'confirm' : 'expired';
@@ -550,7 +629,7 @@ final class CommunityJoin {
 				'lostpassword' => wp_lostpassword_url(),
 				'community'    => home_url( '/' ),
 				'profile'      => $user_id && function_exists( 'bp_core_get_user_domain' ) ? (string) bp_core_get_user_domain( $user_id ) : '',
-				'professional' => class_exists( ProfessionalJoin::class ) && ProfessionalJoin::page_id() ? ProfessionalJoin::url() : '',
+				'professional' => ProfessionalJoin::available() ? ProfessionalJoin::url() : '',
 			]
 		);
 	}

@@ -41,7 +41,8 @@ $spd_join  = isset( $args['join_url'] ) ? (string) $args['join_url'] : '';
 		<?php if ( '' !== $spd_join ) : ?>
 			<p class="spd-claim__note">
 				<?php esc_html_e( 'New here?', 'slimming-plus' ); ?>
-				<a href="<?php echo esc_url( $spd_join ); ?>"><?php esc_html_e( 'Join as a professional', 'slimming-plus' ); ?></a>
+				<a href="<?php echo esc_url( $spd_join ); ?>"><?php esc_html_e( 'Join for free', 'slimming-plus' ); ?></a>
+				<?php esc_html_e( 'and choose "Professional".', 'slimming-plus' ); ?>
 			</p>
 		<?php endif; ?>
 	<?php endif; ?>
