@@ -93,8 +93,9 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 		?>
 
 	<?php elseif ( 'sent' === $spd_view ) : ?>
-		<div class="spd-join__card">
-			<h2 class="spd-join__title"><?php esc_html_e( 'Check your inbox', 'slimming-plus' ); ?></h2>
+		<div class="spd-join__card spd-join__card--solo">
+			<span class="spd-join__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></span>
+			<h1 class="spd-join__title"><?php esc_html_e( 'Check your inbox', 'slimming-plus' ); ?></h1>
 			<p><?php esc_html_e( 'We have sent you an e-mail. Click the link in it to open your account. The link works for 24 hours.', 'slimming-plus' ); ?></p>
 			<p class="spd-join__muted">
 				<?php esc_html_e( 'No e-mail after a few minutes? Check your spam folder, or', 'slimming-plus' ); ?>
@@ -103,8 +104,9 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 		</div>
 
 	<?php elseif ( 'expired' === $spd_view ) : ?>
-		<div class="spd-join__card">
-			<h2 class="spd-join__title"><?php esc_html_e( 'This link no longer works', 'slimming-plus' ); ?></h2>
+		<div class="spd-join__card spd-join__card--solo">
+			<span class="spd-join__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+			<h1 class="spd-join__title"><?php esc_html_e( 'This link no longer works', 'slimming-plus' ); ?></h1>
 			<p><?php esc_html_e( 'It was already used, or it is too old. If you have opened your account, sign in. If not, please fill in the form again.', 'slimming-plus' ); ?></p>
 			<p>
 				<a class="button spd-join__button" href="<?php echo esc_url( $spd_action ); ?>"><?php esc_html_e( 'Join Slimming Plus', 'slimming-plus' ); ?></a>
@@ -113,8 +115,9 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 		</div>
 
 	<?php elseif ( 'confirm' === $spd_view ) : ?>
-		<div class="spd-join__card">
-			<h2 class="spd-join__title"><?php esc_html_e( 'Open your account', 'slimming-plus' ); ?></h2>
+		<div class="spd-join__card spd-join__card--solo">
+			<span class="spd-join__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+			<h1 class="spd-join__title"><?php esc_html_e( 'Open your account', 'slimming-plus' ); ?></h1>
 			<p><?php esc_html_e( 'Enter the password you chose when you joined. You will be signed in straight away.', 'slimming-plus' ); ?></p>
 			<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form" novalidate>
 				<input type="hidden" name="spd_join_action" value="confirm">
@@ -143,48 +146,46 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 		</div>
 
 	<?php else : ?>
-		<div class="spd-join__card">
-			<h2 class="spd-join__title"><?php esc_html_e( 'Join Slimming Plus for free', 'slimming-plus' ); ?></h2>
-			<p><?php esc_html_e( 'One form and one login for everyone, community members and professionals.', 'slimming-plus' ); ?></p>
-			<p class="spd-join__muted">
-				<?php esc_html_e( 'Already have an account?', 'slimming-plus' ); ?>
-				<a href="<?php echo esc_url( $spd_link( 'login' ) ); ?>"><?php esc_html_e( 'Sign in', 'slimming-plus' ); ?></a>
-			</p>
+		<div class="spd-signup">
+			<?php load_template( SPD_PATH . 'templates/join-aside.php', false, [ 'professional' => '' !== $spd_link( 'professional' ) ] ); ?>
+			<div class="spd-signup__main">
+				<h2 class="spd-join__title"><?php esc_html_e( 'Create your account', 'slimming-plus' ); ?></h2>
+				<p class="spd-join__muted">
+					<?php esc_html_e( 'Already have an account?', 'slimming-plus' ); ?>
+					<a href="<?php echo esc_url( $spd_link( 'login' ) ); ?>"><?php esc_html_e( 'Sign in', 'slimming-plus' ); ?></a>
+				</p>
 
-			<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form" novalidate>
-				<input type="hidden" name="spd_join_action" value="community">
-				<input type="hidden" name="spd_join_nonce" value="<?php echo esc_attr( $spd_nonce ); ?>">
-				<input type="hidden" name="spd_t" value="<?php echo esc_attr( $spd_started ); ?>">
+				<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form" novalidate>
+					<input type="hidden" name="spd_join_action" value="community">
+					<input type="hidden" name="spd_join_nonce" value="<?php echo esc_attr( $spd_nonce ); ?>">
+					<input type="hidden" name="spd_t" value="<?php echo esc_attr( $spd_started ); ?>">
 
-				<?php include SPD_PATH . 'templates/join-person-fields.php'; ?>
+					<?php include SPD_PATH . 'templates/join-person-fields.php'; ?>
 
-				<div class="spd-join__field">
-					<label for="spd_password"><?php esc_html_e( 'Password', 'slimming-plus' ); ?></label>
-					<div class="spd-join__password">
-						<input type="password" id="spd_password" name="spd_password" minlength="<?php echo esc_attr( (string) $spd_min ); ?>" maxlength="128" autocomplete="new-password" required
-							aria-describedby="spd_password_hint<?php echo '' !== $spd_pw_error ? ' spd_password_error' : ''; ?>" <?php echo '' !== $spd_pw_error ? 'aria-invalid="true"' : ''; ?>>
-						<button type="button" class="spd-join__toggle" data-spd-toggle="spd_password" data-show="<?php esc_attr_e( 'Show', 'slimming-plus' ); ?>" data-hide="<?php esc_attr_e( 'Hide', 'slimming-plus' ); ?>" aria-label="<?php esc_attr_e( 'Show password', 'slimming-plus' ); ?>" aria-pressed="false" hidden><?php esc_html_e( 'Show', 'slimming-plus' ); ?></button>
+					<div class="spd-join__field">
+						<label for="spd_password"><?php esc_html_e( 'Password', 'slimming-plus' ); ?></label>
+						<div class="spd-join__password">
+							<input type="password" id="spd_password" name="spd_password" minlength="<?php echo esc_attr( (string) $spd_min ); ?>" maxlength="128" autocomplete="new-password" required
+								aria-describedby="spd_password_hint<?php echo '' !== $spd_pw_error ? ' spd_password_error' : ''; ?>" <?php echo '' !== $spd_pw_error ? 'aria-invalid="true"' : ''; ?>>
+							<button type="button" class="spd-join__toggle" data-spd-toggle="spd_password" data-show="<?php esc_attr_e( 'Show', 'slimming-plus' ); ?>" data-hide="<?php esc_attr_e( 'Hide', 'slimming-plus' ); ?>" aria-label="<?php esc_attr_e( 'Show password', 'slimming-plus' ); ?>" aria-pressed="false" hidden><?php esc_html_e( 'Show', 'slimming-plus' ); ?></button>
+						</div>
+						<?php if ( '' !== $spd_pw_error ) : ?>
+							<span class="spd-join__error" id="spd_password_error"><?php echo esc_html( $spd_pw_error ); ?></span>
+						<?php endif; ?>
+						<span class="spd-join__hint" id="spd_password_hint" data-spd-min="<?php echo esc_attr( (string) $spd_min ); ?>">
+							<?php
+							/* translators: %d: number of characters */
+							echo esc_html( sprintf( __( 'At least %d characters.', 'slimming-plus' ), $spd_min ) );
+							?>
+						</span>
 					</div>
-					<?php if ( '' !== $spd_pw_error ) : ?>
-						<span class="spd-join__error" id="spd_password_error"><?php echo esc_html( $spd_pw_error ); ?></span>
-					<?php endif; ?>
-					<span class="spd-join__hint" id="spd_password_hint">
-						<?php
-						/* translators: %d: number of characters */
-						echo esc_html( sprintf( __( 'At least %d characters.', 'slimming-plus' ), $spd_min ) );
-						?>
-					</span>
-				</div>
 
-				<?php include SPD_PATH . 'templates/join-terms-field.php'; ?>
+					<?php include SPD_PATH . 'templates/join-terms-field.php'; ?>
 
-				<button type="submit" class="spd-join__button"><?php esc_html_e( 'Join now', 'slimming-plus' ); ?></button>
-				<p class="spd-join__muted"><?php esc_html_e( 'We will e-mail you a link to confirm your address. Nobody has to approve your membership.', 'slimming-plus' ); ?></p>
-			</form>
-
-			<?php if ( $spd_link( 'professional' ) ) : ?>
-				<p class="spd-join__muted"><?php esc_html_e( 'Health or wellbeing professional? Use this form too. Once your account is open, choose "Professional" to add or claim your directory listing.', 'slimming-plus' ); ?></p>
-			<?php endif; ?>
+					<button type="submit" class="spd-join__button"><?php esc_html_e( 'Join now', 'slimming-plus' ); ?></button>
+					<p class="spd-join__muted"><?php esc_html_e( 'We will e-mail you a link to confirm your address.', 'slimming-plus' ); ?></p>
+				</form>
+			</div>
 		</div>
 	<?php endif; ?>
 </div>

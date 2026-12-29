@@ -21,7 +21,8 @@ $spd_link   = static function ( $key ) use ( $spd_links ) {
 
 <div class="spd-join__field spd-join__field--check">
 	<label>
-		<input type="checkbox" name="spd_terms" value="1" required <?php echo ! empty( $spd_errors['terms'] ) ? 'aria-invalid="true"' : ''; ?>>
+		<input type="checkbox" name="spd_terms" value="1" required <?php echo ! empty( $spd_errors['terms'] ) ? 'aria-invalid="true" aria-describedby="spd_terms_error"' : ''; ?>>
+		<span>
 		<?php if ( $spd_link( 'terms' ) ) : ?>
 			<?php
 			printf(
@@ -36,8 +37,9 @@ $spd_link   = static function ( $key ) use ( $spd_links ) {
 		<?php if ( $spd_link( 'privacy' ) ) : ?>
 			<a href="<?php echo esc_url( $spd_link( 'privacy' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'slimming-plus' ); ?></a>
 		<?php endif; ?>
+		</span>
 	</label>
 	<?php if ( ! empty( $spd_errors['terms'] ) ) : ?>
-		<span class="spd-join__error"><?php echo esc_html( $spd_errors['terms'] ); ?></span>
+		<span class="spd-join__error" id="spd_terms_error"><?php echo esc_html( $spd_errors['terms'] ); ?></span>
 	<?php endif; ?>
 </div>
