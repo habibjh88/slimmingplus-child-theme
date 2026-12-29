@@ -16,6 +16,9 @@
  * member has no published listing, or is directory staff (pre-filled listings are not theirs).
  * Off switch: add_filter( 'spd_bp_member_listings', '__return_false' );
  *
+ * On their own profile, members get a last sub-tab "Find a professional" that opens the public directory.
+ * Off switch: add_filter( 'spd_bp_directory_link', '__return_false' );
+ *
  * Also loads assets/css/profile-listings.css on that tab: CL's account layout follows the window
  * width and overflowed the narrower BuddyBoss column; this CSS follows the column width instead.
  * Off switch: add_filter( 'spd_bp_listings_css', '__return_false' );
@@ -48,11 +51,55 @@ final class ProfileListingsTab {
 			add_action( 'bp_setup_nav', [ __CLASS__, 'hide_empty_tab' ], 110 );
 		}
 
+		if ( apply_filters( 'spd_bp_directory_link', true ) ) {
+			// After rtcl-buddyboss adds its tab (priority 100).
+			add_action( 'bp_setup_nav', [ __CLASS__, 'directory_link' ], 110 );
+		}
+
 		if ( ! apply_filters( 'spd_bp_profile_tab_trim', true ) ) {
 			return;
 		}
 		add_filter( 'rtcl_bp_show_logout_nav', '__return_false', 20 );
 		add_filter( 'rtcl_bp_listings_subnav_items', [ __CLASS__, 'subnav_items' ], 20, 3 );
+	}
+
+	/**
+	 * "Find a professional" as the last sub-tab: a plain link to the public directory.
+	 *
+	 * @return void
+	 */
+	public static function directory_link() {
+		if ( ! function_exists( 'bp_core_new_subnav_item' ) || ! function_exists( 'bp_is_my_profile' ) || ! bp_is_my_profile()
+			|| ! buddypress()->members->nav->get_primary( [ 'slug' => 'listings' ], false ) ) {
+			return;
+		}
+		$url = SingleLogin::directory_url();
+		if ( '' === $url ) {
+			return;
+		}
+		bp_core_new_subnav_item(
+			[
+				'name'            => __( 'Find a professional', 'slimming-plus' ),
+				'slug'            => SingleLogin::DIRECTORY_ITEM,
+				'parent_url'      => bp_displayed_user_domain() . 'listings/',
+				'parent_slug'     => 'listings',
+				'link'            => $url,
+				'position'        => 999,
+				'user_has_access' => true,
+				'screen_function' => [ __CLASS__, 'directory_redirect' ],
+			]
+		);
+	}
+
+	/**
+	 * Someone opened the sub-tab's own address: send them to the directory.
+	 *
+	 * @return void
+	 */
+	public static function directory_redirect() {
+		$url = SingleLogin::directory_url();
+		wp_safe_redirect( '' !== $url ? $url : home_url( '/' ) );
+		exit;
 	}
 
 	/**

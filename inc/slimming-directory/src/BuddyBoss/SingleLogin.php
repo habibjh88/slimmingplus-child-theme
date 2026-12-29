@@ -9,6 +9,7 @@
  * - CL's own login handlers (form post + AJAX) refuse, so there is one login door with the
  *   site's login protections;
  * - "Forgot password" links go to WordPress's reset page, not CL's lost-password endpoint;
+ * - CL's My Account menu gets a "Find a professional" link to the public directory;
  * - the BuddyBoss profile dropdown gets a "Directory" section (CL My Account, listings…).
  *
  * Off switch: add_filter( 'spd_single_login', '__return_false' );
@@ -24,6 +25,9 @@ use SlimmingPlus\Directory\Users\ProfessionalJoin;
 defined( 'ABSPATH' ) || exit;
 
 final class SingleLogin {
+
+	/** My Account menu item that opens the public directory (not a CL endpoint). */
+	const DIRECTORY_ITEM = 'find-a-professional';
 
 	/**
 	 * CL templates that print a login form.
@@ -54,6 +58,8 @@ final class SingleLogin {
 		add_action( 'template_redirect', [ __CLASS__, 'redirect_cl_lost_password' ], 5 );
 		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'register_assets' ] );
 		add_action( 'buddyboss_theme_after_bb_profile_menu', [ __CLASS__, 'profile_menu' ] );
+		add_filter( 'rtcl_account_menu_items', [ __CLASS__, 'account_menu_item' ], 1001 );
+		add_filter( 'rtcl_get_account_endpoint_url', [ __CLASS__, 'account_menu_url' ], 20, 2 );
 	}
 
 	/* -------------------------------------------------------------------------
@@ -209,6 +215,54 @@ final class SingleLogin {
 	 * ---------------------------------------------------------------------- */
 
 	/**
+	 * URL of the public directory (CL's listings page), '' when CL or the page is missing.
+	 *
+	 * @return string
+	 */
+	public static function directory_url() {
+		if ( ! class_exists( '\Rtcl\Helpers\Functions' ) || ! method_exists( '\Rtcl\Helpers\Functions', 'get_page_id' ) ) {
+			return '';
+		}
+		$page_id = absint( \Rtcl\Helpers\Functions::get_page_id( 'listings' ) );
+
+		return $page_id && 'publish' === get_post_status( $page_id ) ? (string) get_permalink( $page_id ) : '';
+	}
+
+	/**
+	 * "Find a professional" in CL's My Account menu, before Logout and Add Listing.
+	 *
+	 * @param mixed $items Endpoint => label.
+	 *
+	 * @return mixed
+	 */
+	public static function account_menu_item( $items ) {
+		if ( ! is_array( $items ) || ! is_user_logged_in() || '' === self::directory_url() ) {
+			return $items;
+		}
+		$last  = array_intersect_key( $items, array_flip( [ 'add-listing', 'logout' ] ) );
+		$items = array_diff_key( $items, $last );
+
+		$items[ self::DIRECTORY_ITEM ] = __( 'Find a professional', 'slimming-plus' );
+
+		return $items + $last;
+	}
+
+	/**
+	 * @param string $url      Account endpoint URL.
+	 * @param mixed  $endpoint Endpoint.
+	 *
+	 * @return string
+	 */
+	public static function account_menu_url( $url, $endpoint = '' ) {
+		if ( self::DIRECTORY_ITEM !== $endpoint ) {
+			return $url;
+		}
+		$directory = self::directory_url();
+
+		return '' !== $directory ? $directory : $url;
+	}
+
+	/**
 	 * Links to the user's directory pages, in the BuddyBoss profile dropdown markup.
 	 *
 	 * @return array<int, array{label: string, url: string}>
@@ -222,6 +276,10 @@ final class SingleLogin {
 			: [];
 		$can_list  = class_exists( AccountType::class ) && AccountType::can_list();
 		$links     = [
+			[
+				'label' => __( 'Find a professional', 'slimming-plus' ),
+				'url'   => self::directory_url(), // Dropped below when empty.
+			],
 			[
 				'label' => __( 'My directory account', 'slimming-plus' ),
 				'url'   => \Rtcl\Helpers\Link::get_account_endpoint_url(),
@@ -283,7 +341,7 @@ final class SingleLogin {
 		if ( ! $links ) {
 			return;
 		}
-		$top = $links[0]['url'];
+		$top = \Rtcl\Helpers\Link::get_account_endpoint_url();
 		?>
 		<li id="wp-admin-bar-my-account-spd-directory" class="menupop parent">
 			<a class="ab-item" aria-haspopup="true" href="<?php echo esc_url( $top ); ?>">

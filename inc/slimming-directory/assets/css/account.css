@@ -2,7 +2,8 @@
  * CL My Account (Cl/PageLayout.php, loaded on CL account pages only).
  *
  * 1. No Price column in My listings and Favourites: professional profiles have no price.
- * 2. Small screens:
+ * 2. Search icon for the "Find a professional" menu item (BuddyBoss/SingleLogin.php).
+ * 3. Small screens:
  * CL's My listings table has a 220 px minimum title column next to a 100 px photo: wider than a
  * phone, so the row's action menu was cut off. Below 480 px the title may shrink and the photo is smaller.
  */
@@ -10,6 +11,11 @@
 .rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table th.price-cell,
 .rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table td.price-cell {
 	display: none !important; /* CL's phone view opens hidden cells with a stronger rule. */
+}
+
+.rtcl-MyAccount-wrap .rtcl-MyAccount-navigation ul li.rtcl-MyAccount-navigation-link--find-a-professional a::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E");
 }
 
 @media (max-width: 480px) {
