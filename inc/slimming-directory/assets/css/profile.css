@@ -284,47 +284,58 @@
 	padding-left: 26px;
 }
 
-.spd-hero__badges {
-	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px;
-}
-
-/* CL's badge wrapper is a block: keep its badges on the same line as Verified. */
+/* No boxes of their own (also CL's badge wrapper): every pill wraps one by one in .spd-hero__tags. */
+.spd-hero__badges,
 .spd-profile-page .spd-hero__badges .rtcl-listing-badge-wrap {
-	display: inline-flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin: 0;
-}
-
-.spd-hero__badges .rtcl-listing-badge-wrap:empty {
-	display: none;
+	display: contents;
 }
 
 .spd-hero__badges .badge {
 	margin: 0;
 }
 
+/* Header rhythm: each row sets the space above it, so a missing row leaves no odd gap.
+   The page class is needed to beat BuddyBoss' own heading, list and paragraph margins. */
+.spd-profile-page .spd-hero .spd-hero__name,
+.spd-profile-page .spd-hero .spd-hero__where,
+.spd-profile-page .spd-hero .spd-hero__intro,
+.spd-profile-page .spd-hero .spd-hero__actions {
+	margin: 0;
+}
+
+.spd-profile-page .spd-hero .spd-hero__where {
+	margin-top: 8px;
+}
+
+.spd-profile-page .spd-hero .spd-hero__intro {
+	margin-top: 10px;
+}
+
+.spd-profile-page .spd-hero .spd-hero__actions {
+	margin-top: 20px;
+}
+
 .spd-hero__name {
-	margin: 0 0 10px;
 	font-size: 32px;
 	line-height: 1.2;
 	color: var(--spd-text, #122b46);
 	overflow-wrap: anywhere;
 }
 
+/* Fixed grey: the BuddyBoss alternate text colour is too pale to read on white (under 3:1). */
 .spd-hero__where {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 8px 12px;
-	margin: 0 0 14px;
+	gap: 8px;
 	padding: 0;
 	list-style: none;
-	color: var(--spd-muted, #5a6b7d);
+	color: #5a6b7d;
 	font-size: 15px;
+}
+
+.spd-hero__place {
+	margin-right: 4px;
 }
 
 .spd-hero__place .rtcl-icon {
@@ -337,8 +348,7 @@
 }
 
 .spd-hero__intro {
-	margin: 0 0 18px;
-	color: var(--spd-muted, #5a6b7d);
+	color: #5a6b7d;
 	font-size: 16px;
 	line-height: 1.6;
 }
@@ -462,6 +472,11 @@
 	.spd-hero__actions .spd-btn {
 		flex: 1 1 auto;
 		justify-content: center;
+	}
+
+	/* Main action on its own row, the others share the next one. */
+	.spd-hero__actions .spd-btn--primary {
+		flex-basis: 100%;
 	}
 
 	/* Credentials nest three boxes (section › group › entry): trim the padding so numbers fit on one line. */
