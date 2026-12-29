@@ -221,7 +221,7 @@ final class UpgradeCta {
 	 *
 	 * @return bool
 	 */
-	private static function user_has_listing( $user_id ) {
+	public static function user_has_listing( $user_id ) {
 		$ids = get_posts(
 			[
 				'post_type'        => rtcl()->post_type,

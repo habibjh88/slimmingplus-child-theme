@@ -43,6 +43,7 @@ final class Plugin {
 		Cl\Emails::init();
 		Cl\PlanGatingSeo::init();
 		Cl\UpgradeCta::init();
+		Cl\EmptyListings::init();
 		Cl\LockedSectionNote::init();
 		Cl\ProfilePage::init();
 		Cl\Wording::init();

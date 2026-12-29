@@ -519,17 +519,29 @@ final class ProfessionalJoin {
 	 * @return array<string,string>
 	 */
 	private static function links() {
-		$links = array_merge(
+		return array_merge(
 			self::legal_links(),
 			[
-				'login'      => wp_login_url( self::url() ),
-				'community'  => class_exists( CommunityJoin::class ) && CommunityJoin::page_id() ? CommunityJoin::url() : '',
-				'home'       => home_url( '/' ),
-				'listings'   => '',
-				'form'       => '',
-				'my_account' => '',
-			]
+				'login'     => wp_login_url( self::url() ),
+				'community' => class_exists( CommunityJoin::class ) && CommunityJoin::page_id() ? CommunityJoin::url() : '',
+				'home'      => home_url( '/' ),
+			],
+			self::listing_links()
 		);
+	}
+
+	/**
+	 * Directory links a professional needs; '' when Classified Listing is not there.
+	 *
+	 * @return array{listings:string,form:string,my_account:string,my_listings:string}
+	 */
+	public static function listing_links() {
+		$links = [
+			'listings'    => '',
+			'form'        => '',
+			'my_account'  => '',
+			'my_listings' => '',
+		];
 
 		if ( class_exists( '\Rtcl\Helpers\Link' ) ) {
 			if ( method_exists( '\Rtcl\Helpers\Link', 'get_listing_form_page_link' ) ) {
@@ -537,6 +549,9 @@ final class ProfessionalJoin {
 			}
 			if ( method_exists( '\Rtcl\Helpers\Link', 'get_my_account_page_link' ) ) {
 				$links['my_account'] = (string) \Rtcl\Helpers\Link::get_my_account_page_link();
+			}
+			if ( method_exists( '\Rtcl\Helpers\Link', 'get_account_endpoint_url' ) ) {
+				$links['my_listings'] = (string) \Rtcl\Helpers\Link::get_account_endpoint_url( 'listings' );
 			}
 		}
 		if ( class_exists( '\Rtcl\Helpers\Functions' ) && method_exists( '\Rtcl\Helpers\Functions', 'get_page_id' ) ) {

@@ -27,6 +27,7 @@
 
 namespace SlimmingPlus\Directory\Users;
 
+use SlimmingPlus\Directory\Cl\UpgradeCta;
 use SlimmingPlus\Directory\Setup\Steps\PagesStep;
 
 defined( 'ABSPATH' ) || exit;
@@ -622,6 +623,18 @@ final class CommunityJoin {
 	 * @return array<string,string>
 	 */
 	private static function links( $user_id ) {
+		// Professionals and staff: their listings, or how to get the first one.
+		$listing = [];
+		if ( $user_id && function_exists( 'rtcl' ) && AccountType::can_list( $user_id ) ) {
+			$all     = ProfessionalJoin::listing_links();
+			$listing = UpgradeCta::user_has_listing( $user_id )
+				? [ 'my_listings' => $all['my_listings'] ]
+				: [
+					'directory' => $all['listings'],
+					'form'      => $all['form'],
+				];
+		}
+
 		return array_merge(
 			self::legal_links(),
 			[
@@ -630,7 +643,8 @@ final class CommunityJoin {
 				'community'    => home_url( '/' ),
 				'profile'      => $user_id && function_exists( 'bp_core_get_user_domain' ) ? (string) bp_core_get_user_domain( $user_id ) : '',
 				'professional' => ProfessionalJoin::available() ? ProfessionalJoin::url() : '',
-			]
+			],
+			$listing
 		);
 	}
 

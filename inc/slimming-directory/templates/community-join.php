@@ -87,6 +87,28 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 						'url'   => $spd_can_list ? '' : $spd_link( 'professional' ),
 						'label' => __( 'Become a professional', 'slimming-plus' ),
 					],
+					// Professionals and staff only (CommunityJoin::links()): first listing, or the ones they have.
+					[
+						'icon'  => 'plus',
+						'title' => __( 'Your directory listing', 'slimming-plus' ),
+						'text'  => __( 'Create your free listing. We check every listing before it goes live.', 'slimming-plus' ),
+						'url'   => $spd_link( 'form' ),
+						'label' => __( 'Create your listing', 'slimming-plus' ),
+					],
+					[
+						'icon'  => 'search',
+						'title' => __( 'Already listed?', 'slimming-plus' ),
+						'text'  => __( 'Find your listing in the directory and claim it.', 'slimming-plus' ),
+						'url'   => $spd_link( 'directory' ),
+						'label' => __( 'Search the directory', 'slimming-plus' ),
+					],
+					[
+						'icon'  => 'briefcase',
+						'title' => __( 'Your directory listing', 'slimming-plus' ),
+						'text'  => __( 'Edit your listing and see its status.', 'slimming-plus' ),
+						'url'   => $spd_link( 'my_listings' ),
+						'label' => __( 'My listings', 'slimming-plus' ),
+					],
 				],
 			]
 		);

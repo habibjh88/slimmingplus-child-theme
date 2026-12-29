@@ -63,6 +63,18 @@
 .spd-upgrade a.spd-upgrade__button:focus {
 	color: #fff;
 }
+/* Empty My Listings (templates/empty-listings.php): the card replaces CL's search form and "No listing found." */
+.rtcl-manage-my-listings:has(> .spd-upgrade--start) > .rtcl-action-wrap,
+.rtcl-manage-my-listings:has(> .spd-upgrade--start) > .rtcl-my-listings-content {
+	display: none;
+}
+.spd-upgrade.spd-upgrade--start {
+	margin-bottom: 0;
+}
+.spd-upgrade--start .spd-upgrade__keep a {
+	color: #0068ad;
+	text-decoration: underline;
+}
 /* The row note gets its own line: CL keeps this row on one line, which hid the category and cut the note off. */
 .rtcl-MyAccount-content .rtcl-my-listing-table td .rtcl-ad-details .rtcl-meta.rtcl-meta:has(> .spd-upgrade-note) {
 	flex-wrap: wrap;
