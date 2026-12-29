@@ -5,6 +5,8 @@
  *   "Related Listing" (details page heading)          → "Similar professionals"
  *   "Message to Seller" (contact card e-mail link)     → "Send a message"
  *   "Listings" (listings archive heading)              → "Find a professional"
+ *   "Select a category" (listing form)                 → "Select a profession"
+ *   "No category found" (listing form)                 → "No profession found"
  *   "Classified Listings Archive" (Yoast archive title) → "Find a professional"
  *
  * Each change applies only while CL's own text is still there: a page the admin renamed, a Yoast
@@ -51,6 +53,7 @@ final class Wording {
 
 		add_filter( 'gettext_classified-listing', [ __CLASS__, 'gettext' ], 10, 2 );
 		add_filter( 'rtcl_single_listing_email_button_text', [ __CLASS__, 'email_button' ] );
+		add_filter( 'rtcl_fb_localized_public_strings', [ __CLASS__, 'form_strings' ] );
 		add_filter( 'rtcl_page_title', [ __CLASS__, 'page_title' ] );
 		add_filter( 'wpseo_title', [ __CLASS__, 'seo_title' ] );
 		add_filter( 'wpseo_opengraph_title', [ __CLASS__, 'seo_title' ] );
@@ -82,6 +85,28 @@ final class Wording {
 		}
 
 		return $text;
+	}
+
+	/**
+	 * Listing form: the category field is labelled "Profession" (data/forms.php), so its placeholder says so too.
+	 *
+	 * @param mixed $strings Form strings.
+	 *
+	 * @return mixed
+	 */
+	public static function form_strings( $strings ) {
+		if ( ! is_array( $strings ) || ! isset( $strings['category'] ) || ! is_array( $strings['category'] ) ) {
+			return $strings;
+		}
+		// Only CL's own text (in any language); another filter's text is kept.
+		if ( isset( $strings['category']['select'] ) && __( 'Select a category', 'classified-listing' ) === $strings['category']['select'] ) {
+			$strings['category']['select'] = __( 'Select a profession', 'slimming-plus' );
+		}
+		if ( isset( $strings['category']['no_data'] ) && __( 'No category found', 'classified-listing' ) === $strings['category']['no_data'] ) {
+			$strings['category']['no_data'] = __( 'No profession found', 'slimming-plus' );
+		}
+
+		return $strings;
 	}
 
 	/**
