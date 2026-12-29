@@ -8,6 +8,12 @@
  * (container query): a compact table when there is room, one card per listing when not.
  */
 
+/* No Price column: professional profiles have no price (same as assets/css/account.css). */
+body.bp-user .rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table tr th.price-cell.list-on-responsive,
+body.bp-user .rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table tr td.price-cell.list-on-responsive {
+	display: none !important;
+}
+
 /* ---------- Frame: fit the BuddyBoss column, BuddyBoss-style card ---------- */
 
 body.bp-user .rtcl-MyAccount-wrap {

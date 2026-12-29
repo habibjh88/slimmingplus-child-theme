@@ -5,7 +5,8 @@
  * A form is matched by slug. A missing form is built from CL's own field defaults
  * (AvailableFields) plus the overrides in the data file, and saved like CL's form import.
  * An existing form is never rebuilt: the admin owns it once it exists. Only the plan-gating marks
- * (membership_only, plans, max_images) and the Ajax filter mark (filterable) are added to it, once per field
+ * (membership_only, plans, max_images), the Ajax filter mark (filterable) and replacements for CL's stock example
+ * text (replace_placeholder) are added to it, once per field
  * (upgrade_existing()).
  *
  * @package SlimmingPlus\Directory
@@ -598,6 +599,27 @@ final class FormsStep extends Step {
 					}
 				}
 
+				// Example text: replaced only while it is still CL's own default.
+				if ( ! empty( $def['replace_placeholder'] ) && isset( $def['placeholder'] ) ) {
+					$key       = $slug . '|' . $uuid . '|placeholder';
+					$want      = $this->text( $def['placeholder'] );
+					$value     = isset( $fields[ $uuid ]['placeholder'] ) ? (string) $fields[ $uuid ]['placeholder'] : '';
+					$available = $this->available();
+					$stock     = isset( $available[ $element ]['placeholder'] ) ? (string) $available[ $element ]['placeholder'] : '';
+					if ( $want === $value ) {
+						$new[]  = $key;
+						$rows[] = $this->row( self::OK, $field_label, sprintf( /* translators: %s: example text */ __( 'Example text: %s', 'slimming-plus' ), $want ) );
+					} elseif ( in_array( $key, $done, true ) || $stock !== $value ) {
+						$new[]  = $key;
+						$rows[] = $this->row( self::KEEP, $field_label, __( 'Example text changed by an admin; kept.', 'slimming-plus' ) );
+					} else {
+						$fields[ $uuid ]['placeholder'] = $want;
+						$new[]   = $key;
+						$changed = true;
+						$rows[]  = $this->row( self::UPDATE, $field_label, sprintf( /* translators: %s: example text */ __( 'New example text: %s', 'slimming-plus' ), $want ) );
+					}
+				}
+
 				if ( isset( $def['max_images'] ) && 'images' === $element ) {
 					$key   = $slug . '|' . $uuid . '|max_images';
 					$want  = max( 1, min( 50, absint( $def['max_images'] ) ) );
@@ -646,6 +668,8 @@ final class FormsStep extends Step {
 						$ok = $this->field_plans( $saved[ $uuid ] ?? [] ) === $this->field_plans( $fields[ $uuid ] ?? [] );
 					} elseif ( 'filterable' === $mark ) {
 						$ok = ! empty( $saved[ $uuid ]['filterable'] ) === ! empty( $fields[ $uuid ]['filterable'] );
+					} elseif ( 'placeholder' === $mark ) {
+						$ok = ( $saved[ $uuid ]['placeholder'] ?? '' ) === ( $fields[ $uuid ]['placeholder'] ?? '' );
 					} else {
 						$ok = (string) ( $saved[ $uuid ]['validation']['max_file_count']['value'] ?? '' ) === (string) ( $fields[ $uuid ]['validation']['max_file_count']['value'] ?? '' );
 					}

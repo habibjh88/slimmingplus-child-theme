@@ -106,10 +106,15 @@
 .spd-join__steps li {
 	margin-bottom: 12px;
 }
+/* Lead-in on its own line in the heading colour: the site font has no bold file, so weight alone doesn't show. */
+.spd-join__steps li > strong {
+	color: var(--bb-headings-color, #122b46);
+	display: block;
+	font-weight: 700;
+}
 .spd-join__link {
 	display: inline-block;
 	font-weight: 600;
-	margin-left: 4px;
 }
 /* Honeypot: off-screen for people, still in the form for bots. */
 .spd-join__hp {

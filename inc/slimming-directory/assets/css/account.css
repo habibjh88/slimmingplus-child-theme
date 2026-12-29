@@ -1,9 +1,16 @@
 /**
- * CL My Account on small screens (Cl/PageLayout.php, loaded on CL account pages only).
+ * CL My Account (Cl/PageLayout.php, loaded on CL account pages only).
  *
+ * 1. No Price column in My listings and Favourites: professional profiles have no price.
+ * 2. Small screens:
  * CL's My listings table has a 220 px minimum title column next to a 100 px photo: wider than a
  * phone, so the row's action menu was cut off. Below 480 px the title may shrink and the photo is smaller.
  */
+
+.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table th.price-cell,
+.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table td.price-cell {
+	display: none !important; /* CL's phone view opens hidden cells with a stronger rule. */
+}
 
 @media (max-width: 480px) {
 	.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-my-listing-table th.title-cell,

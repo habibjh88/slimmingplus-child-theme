@@ -18,9 +18,10 @@
  *        phone_default_country (2-letter code), membership_only (bool), max_images (images field, int),
  *        plans (package keys of data/pricing.php; needs membership_only), max_repeat (repeater rows, int),
  *        collapsable (repeater, bool: rows open and close on the listing page),
+ *        replace_placeholder (bool: an existing form gets our placeholder once, while it still has CL's default),
  *        add_to_existing (bool: added once to a form that already exists, at the end of its section).
  * A form that already exists (same slug) is never rebuilt: edit it in the form builder. Only membership_only,
- * plans, max_images and add_to_existing fields are added to it once (FormsStep::upgrade_existing()); an admin change
+ * plans, max_images, replace_placeholder and add_to_existing fields are added to it once (FormsStep::upgrade_existing()); an admin change
  * (or removing the added field) is kept after that.
  *
  * @package SlimmingPlus\Directory
@@ -75,7 +76,11 @@ return [
 						'label'    => 'Town / area',
 						'required' => true,
 					],
-					[ 'element' => 'address' ],
+					[
+						'element'             => 'address',
+						'placeholder'         => 'e.g. 12 High Street, Bedford',
+						'replace_placeholder' => true, // CL's own example is a US address.
+					],
 					[
 						'element' => 'zipcode',
 						'label'   => 'Postcode',

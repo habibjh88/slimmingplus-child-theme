@@ -13,7 +13,8 @@
  *
  * 2. My Account on phones (assets/css/account.css, CL account pages only). CL gives the My listings
  *    title column `min-width: 220px`; with the 100 px photo the table is wider than a 360 px
- *    screen and the row's action menu is cut off.
+ *    screen and the row's action menu is cut off. The same file hides the Price column of My
+ *    listings and Favourites: professional profiles have no price.
  *
  * 3. Membership report styles (assets/css/membership-report.css) for the child-theme override
  *    classified-listing/myaccount/membership-statistic.php. Registered everywhere, enqueued in the
@@ -52,7 +53,7 @@ final class PageLayout {
 		}
 
 		/**
-		 * Whether CL account pages get the small-screen fixes (assets/css/account.css).
+		 * Whether CL account pages get the small-screen fixes and lose the Price column (assets/css/account.css).
 		 *
 		 * @param bool $enabled Default true.
 		 */
