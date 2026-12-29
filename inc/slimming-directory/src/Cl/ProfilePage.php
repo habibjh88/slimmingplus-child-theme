@@ -46,6 +46,9 @@ final class ProfilePage {
 	/** Coverage values that mean "serves everywhere" and get a chip in the hero (sp_coverage options). */
 	const WIDE_COVERAGE = [ 'nationwide', 'online' ];
 
+	/** Coverage areas field (data/forms.php). */
+	const AREAS_FIELD = 'sp_coverage_areas';
+
 	/** Most gallery photos shown. */
 	const MAX_GALLERY = 30;
 
@@ -78,6 +81,32 @@ final class ProfilePage {
 		add_filter( 'body_class', [ __CLASS__, 'body_class' ] );
 		// After CL, Pro and Claim Listing registered their hooks.
 		add_action( 'wp', [ __CLASS__, 'adjust_hooks' ] );
+		add_filter( 'rtcl_fb_formatted_custom_field_value', [ __CLASS__, 'coverage_areas_inline' ], 10, 2 );
+	}
+
+	/**
+	 * Coverage areas are typed one per line; show them on one line, separated by commas.
+	 * Display only: the saved text is not changed, and CL escapes the value when it prints it.
+	 *
+	 * @param mixed  $value Field value.
+	 * @param object $field CL form field.
+	 *
+	 * @return mixed
+	 */
+	public static function coverage_areas_inline( $value, $field ) {
+		if ( ! is_string( $value ) || ! is_object( $field ) || ! method_exists( $field, 'getName' ) || self::AREAS_FIELD !== $field->getName() ) {
+			return $value;
+		}
+		$areas = [];
+		foreach ( explode( "\n", str_replace( "\r", "\n", $value ) ) as $line ) {
+			// A line may already end with its own comma.
+			$line = trim( $line, " \t,;" );
+			if ( '' !== $line ) {
+				$areas[] = $line;
+			}
+		}
+
+		return implode( ', ', $areas );
 	}
 
 	/**
