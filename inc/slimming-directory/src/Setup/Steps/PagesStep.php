@@ -29,7 +29,7 @@ final class PagesStep extends Step {
 	const LEGACY_EDIT_WINDOW = 120;
 
 	/** Shortcodes a page's content may hold (nothing else is accepted). */
-	const SHORTCODES = [ 'spd_professional_join' ];
+	const SHORTCODES = [ 'spd_professional_join', 'spd_community_join' ];
 
 	/** Page settings from an export that must not overwrite the page itself. */
 	const LOCKED_SETTINGS = [ 'post_title', 'post_status', 'post_name', 'post_excerpt', 'post_featured_image', 'comment_status' ];

@@ -1,4 +1,4 @@
-/* Professional registration page ([spd_professional_join]). Scoped to .spd-join. */
+/* Sign-up pages ([spd_professional_join], [spd_community_join]). Scoped to .spd-join. */
 .spd-join {
 	max-width: 640px;
 	margin: 0 auto;
@@ -48,8 +48,45 @@
 	margin-bottom: 6px;
 }
 .spd-join__field input[type="text"],
-.spd-join__field input[type="email"] {
+.spd-join__field input[type="email"],
+.spd-join__field input[type="password"] {
 	width: 100%;
+}
+.spd-join__password {
+	position: relative;
+}
+.spd-join .spd-join__password input {
+	padding-right: 72px;
+}
+.spd-join .spd-join__toggle,
+.spd-join .spd-join__toggle:hover,
+.spd-join .spd-join__toggle:focus {
+	background: none;
+	border: 0;
+	box-shadow: none;
+	color: #005ea0;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	min-height: 0;
+	padding: 10px;
+	position: absolute;
+	right: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+.spd-join .spd-join__toggle[hidden] {
+	display: none;
+}
+.spd-join .spd-join__toggle:focus-visible {
+	outline: 2px solid #0078c8;
+}
+.spd-join__hint {
+	color: #6b7280;
+	display: block;
+	font-size: 14px;
+	margin-top: 4px;
 }
 .spd-join__field--check label {
 	font-weight: 400;

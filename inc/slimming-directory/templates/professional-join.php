@@ -68,6 +68,11 @@ $spd_link = static function ( $key ) use ( $spd_links ) {
 						<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'my_account' ) ); ?>"><?php esc_html_e( 'My account', 'slimming-plus' ); ?></a>
 					</li>
 				<?php endif; ?>
+				<li>
+					<strong><?php esc_html_e( 'Community', 'slimming-plus' ); ?></strong>
+					<?php esc_html_e( 'Your account also opens the community, with the same login.', 'slimming-plus' ); ?>
+					<a class="spd-join__link" href="<?php echo esc_url( $spd_link( 'home' ) ); ?>"><?php esc_html_e( 'Go to the community', 'slimming-plus' ); ?></a>
+				</li>
 			</ol>
 		</div>
 
@@ -85,75 +90,28 @@ $spd_link = static function ( $key ) use ( $spd_links ) {
 	<?php else : ?>
 		<div class="spd-join__card">
 			<h2 class="spd-join__title"><?php esc_html_e( 'Join the directory as a professional', 'slimming-plus' ); ?></h2>
-			<p><?php esc_html_e( 'Create your account, then claim your listing or add a new one.', 'slimming-plus' ); ?></p>
+			<p><?php esc_html_e( 'Create your account, then claim your listing or add a new one. The same account and login also open the Slimming Plus community.', 'slimming-plus' ); ?></p>
 			<p class="spd-join__muted">
 				<?php esc_html_e( 'Already have an account?', 'slimming-plus' ); ?>
 				<a href="<?php echo esc_url( $spd_link( 'login' ) ); ?>"><?php esc_html_e( 'Sign in', 'slimming-plus' ); ?></a>
+				<?php esc_html_e( 'and choose "Become a professional". You do not need a second account.', 'slimming-plus' ); ?>
 			</p>
+			<?php if ( $spd_link( 'community' ) ) : ?>
+				<p class="spd-join__muted">
+					<?php esc_html_e( 'Not a professional?', 'slimming-plus' ); ?>
+					<a href="<?php echo esc_url( $spd_link( 'community' ) ); ?>"><?php esc_html_e( 'Join the community', 'slimming-plus' ); ?></a>
+				</p>
+			<?php endif; ?>
 
 			<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form" novalidate>
 				<input type="hidden" name="spd_join_action" value="join">
 				<input type="hidden" name="spd_join_nonce" value="<?php echo esc_attr( $spd_nonce ); ?>">
 				<input type="hidden" name="spd_t" value="<?php echo esc_attr( $spd_started ); ?>">
 
-				<div class="spd-join__row">
-					<div class="spd-join__field">
-						<label for="spd_first_name"><?php esc_html_e( 'First name', 'slimming-plus' ); ?></label>
-						<input type="text" id="spd_first_name" name="spd_first_name" maxlength="50" autocomplete="given-name" required
-							value="<?php echo esc_attr( isset( $spd_values['first_name'] ) ? $spd_values['first_name'] : '' ); ?>"
-							<?php echo ! empty( $spd_errors['first_name'] ) ? 'aria-invalid="true" aria-describedby="spd_first_name_error"' : ''; ?>>
-						<?php if ( ! empty( $spd_errors['first_name'] ) ) : ?>
-							<span class="spd-join__error" id="spd_first_name_error"><?php echo esc_html( $spd_errors['first_name'] ); ?></span>
-						<?php endif; ?>
-					</div>
-					<div class="spd-join__field">
-						<label for="spd_last_name"><?php esc_html_e( 'Last name', 'slimming-plus' ); ?></label>
-						<input type="text" id="spd_last_name" name="spd_last_name" maxlength="50" autocomplete="family-name" required
-							value="<?php echo esc_attr( isset( $spd_values['last_name'] ) ? $spd_values['last_name'] : '' ); ?>"
-							<?php echo ! empty( $spd_errors['last_name'] ) ? 'aria-invalid="true" aria-describedby="spd_last_name_error"' : ''; ?>>
-						<?php if ( ! empty( $spd_errors['last_name'] ) ) : ?>
-							<span class="spd-join__error" id="spd_last_name_error"><?php echo esc_html( $spd_errors['last_name'] ); ?></span>
-						<?php endif; ?>
-					</div>
-				</div>
-
-				<div class="spd-join__field">
-					<label for="spd_email"><?php esc_html_e( 'E-mail', 'slimming-plus' ); ?></label>
-					<input type="email" id="spd_email" name="spd_email" maxlength="100" autocomplete="email" required
-						value="<?php echo esc_attr( isset( $spd_values['email'] ) ? $spd_values['email'] : '' ); ?>"
-						<?php echo ! empty( $spd_errors['email'] ) ? 'aria-invalid="true" aria-describedby="spd_email_error"' : ''; ?>>
-					<?php if ( ! empty( $spd_errors['email'] ) ) : ?>
-						<span class="spd-join__error" id="spd_email_error"><?php echo esc_html( $spd_errors['email'] ); ?></span>
-					<?php endif; ?>
-				</div>
-
-				<div class="spd-join__hp" aria-hidden="true">
-					<label for="spd_website"><?php esc_html_e( 'Leave this field empty', 'slimming-plus' ); ?></label>
-					<input type="text" id="spd_website" name="spd_website" value="" tabindex="-1" autocomplete="off">
-				</div>
-
-				<div class="spd-join__field spd-join__field--check">
-					<label>
-						<input type="checkbox" name="spd_terms" value="1" required <?php echo ! empty( $spd_errors['terms'] ) ? 'aria-invalid="true"' : ''; ?>>
-						<?php if ( $spd_link( 'terms' ) ) : ?>
-							<?php
-							printf(
-								/* translators: %s: link to the terms page */
-								esc_html__( 'I accept the %s.', 'slimming-plus' ),
-								'<a href="' . esc_url( $spd_link( 'terms' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Terms and Conditions', 'slimming-plus' ) . '</a>'
-							);
-							?>
-						<?php else : ?>
-							<?php esc_html_e( 'I accept the Terms and Conditions.', 'slimming-plus' ); ?>
-						<?php endif; ?>
-						<?php if ( $spd_link( 'privacy' ) ) : ?>
-							<a href="<?php echo esc_url( $spd_link( 'privacy' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Privacy policy', 'slimming-plus' ); ?></a>
-						<?php endif; ?>
-					</label>
-					<?php if ( ! empty( $spd_errors['terms'] ) ) : ?>
-						<span class="spd-join__error"><?php echo esc_html( $spd_errors['terms'] ); ?></span>
-					<?php endif; ?>
-				</div>
+				<?php
+				include SPD_PATH . 'templates/join-person-fields.php';
+				include SPD_PATH . 'templates/join-terms-field.php';
+				?>
 
 				<button type="submit" class="spd-join__button"><?php esc_html_e( 'Create my account', 'slimming-plus' ); ?></button>
 				<p class="spd-join__muted"><?php esc_html_e( 'We will e-mail you a link to choose your password.', 'slimming-plus' ); ?></p>

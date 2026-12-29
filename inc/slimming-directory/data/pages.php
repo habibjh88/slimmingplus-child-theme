@@ -29,6 +29,13 @@ return [
 		'content' => "<!-- wp:shortcode -->\n[spd_professional_join]\n<!-- /wp:shortcode -->",
 	],
 	[
+		'key'     => 'community-join',
+		'slug'    => 'join-community',
+		'title'   => 'Join the community',
+		'content' => "<!-- wp:shortcode -->\n[spd_community_join]\n<!-- /wp:shortcode -->",
+		'public'  => true,
+	],
+	[
 		'key'       => 'partnerships',
 		'slug'      => 'partnerships',
 		'title'     => 'National partnerships',
@@ -52,7 +59,8 @@ return [
 		// 10: links are spd:url: tokens, so they work when WordPress lives in a subfolder.
 		// 11: tighter spacing (login card, search card, section headers), wider hero badges, no content zoom on the partnerships banner.
 		// 12: same space above and below the "Ready to start your journey?" panel.
-		'revision'  => 12,
+		// 13: open registration: JOIN NOW opens the join form, "Request to join" section removed.
+		'revision'  => 13,
 	],
 	[
 		'key'     => 'login',

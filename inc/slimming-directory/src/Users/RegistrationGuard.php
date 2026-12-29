@@ -1,13 +1,13 @@
 <?php
 /**
- * Classified Listing self-registration follows the site's sign-up policy.
+ * Classified Listing self-registration is always closed.
  *
- * The community is private and its sign-up is closed (WordPress "Anyone can register" off,
- * BuddyBoss registration off). CL has its own registration switch (on by default) and
- * registers visitors through admin-ajax with the general CL nonce printed on every public
- * directory page, then logs them in: a visitor could open an account and enter the private
- * community. While the site's own sign-up is closed, every CL registration path is refused:
- * My Account form, AJAX popup, guest listing form, Pro mobile signup / social sign-up.
+ * Visitors join through our own forms, which check the e-mail address first: CommunityJoin and
+ * ProfessionalJoin. CL has its own registration switch (on by default) and registers visitors
+ * through admin-ajax with the general CL nonce printed on every public directory page, then signs
+ * them in: anyone could enter the private community without a real address. Every CL registration
+ * path is refused, also when WordPress or BuddyBoss sign-up is switched on later: My Account form,
+ * AJAX popup, guest listing form, Pro mobile signup / social sign-up.
  *
  * The answer is the same for a known and an unknown e-mail (no account probing): the first
  * filter runs before CL looks the e-mail up.
@@ -28,7 +28,7 @@ final class RegistrationGuard {
 	 */
 	public static function init() {
 		/**
-		 * Whether CL self-registration is refused while the site's sign-up is closed.
+		 * Whether CL self-registration is refused.
 		 *
 		 * @param bool $enabled Default true.
 		 */
@@ -43,22 +43,18 @@ final class RegistrationGuard {
 	}
 
 	/**
-	 * Is visitor self-registration open on this site?
+	 * May visitors open an account through Classified Listing? No, whatever the site's own sign-up
+	 * switches say: CL signs a visitor in at once, without an e-mail check.
 	 *
 	 * @return bool
 	 */
 	public static function is_open() {
-		$open = (bool) get_option( 'users_can_register' );
-		if ( ! $open && function_exists( 'bp_get_signup_allowed' ) ) {
-			$open = (bool) bp_get_signup_allowed();
-		}
-
 		/**
 		 * Whether visitors may open an account through Classified Listing.
 		 *
-		 * @param bool $open True when WordPress or BuddyBoss sign-up is on.
+		 * @param bool $open Default false.
 		 */
-		return (bool) apply_filters( 'spd_cl_self_registration_open', $open );
+		return (bool) apply_filters( 'spd_cl_self_registration_open', false );
 	}
 
 	/**

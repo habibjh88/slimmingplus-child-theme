@@ -55,6 +55,7 @@ final class Plugin {
 		Users\ListingAccess::init();
 		Users\RegistrationGuard::init();
 		Users\ProfessionalJoin::init();
+		Users\CommunityJoin::init();
 		Users\PasswordNotice::init();
 
 		if ( is_admin() ) {
