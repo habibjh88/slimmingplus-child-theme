@@ -1,0 +1,76 @@
+/**
+ * CL checkout (Cl/PageLayout.php, loaded on the checkout page only): one light payment box instead of
+ * grey boxes in grey boxes, and a card field the size of the other fields.
+ */
+
+#rtcl-payment-methods ul.rtcl-list-group li.rtcl-list-group-item {
+	padding: 16px 20px;
+	border-color: #e2e6ea;
+}
+
+#rtcl-payment-methods .payment_box {
+	margin-top: 14px;
+	padding: 18px 20px;
+	background: #f5f9fc;
+	border: 1px solid #e2e6ea;
+	border-radius: 10px;
+}
+
+#rtcl-payment-methods .payment_box p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+#rtcl-payment-methods .payment_box p:empty {
+	display: none;
+}
+
+#rtcl-payment-methods .payment_box fieldset {
+	margin: 16px 0 0;
+	padding: 0;
+	background: none;
+}
+
+#rtcl-payment-methods .payment_box fieldset label {
+	display: block;
+	margin: 0 0 8px;
+	font-weight: 500;
+}
+
+#rtcl-payment-methods .rtcl-payment-form .rtcl-stripe-elements-field {
+	margin: 0;
+	padding: 13px 14px;
+	background: #fff;
+	border: 1px solid #d5dbe1;
+	border-radius: 6px;
+}
+
+#rtcl-payment-methods .rtcl-payment-form .rtcl-stripe-elements-field.StripeElement--focus {
+	border-color: #0078c8;
+	box-shadow: 0 0 0 3px rgba(0, 120, 200, 0.15);
+}
+
+#rtcl-payment-methods .rtcl-payment-form .rtcl-stripe-elements-field.StripeElement--invalid {
+	border-color: #c62828;
+}
+
+#rtcl-payment-methods .rtcl-payment-form ul.rtcl-stripe-error {
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	list-style: none;
+	color: #a61b1b;
+	background: #fdf0f0;
+	border: 1px solid #f2c9c9;
+	border-radius: 6px;
+}
+
+@media (max-width: 575px) {
+	#rtcl-payment-methods ul.rtcl-list-group li.rtcl-list-group-item {
+		padding: 14px;
+	}
+
+	#rtcl-payment-methods .payment_box {
+		padding: 14px;
+	}
+}

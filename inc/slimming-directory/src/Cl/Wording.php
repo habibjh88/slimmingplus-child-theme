@@ -9,6 +9,7 @@
  *   "No category found" (listing form)                 → "No profession found"
  *   "You have 1 free ads." (Store, My Listings)        → "You have 1 free listing."
  *   "You have 5 regular ads." (Store, My Listings)     → "You have 5 regular listings."
+ *   Stripe's default checkout text (Pro)               → "Your card details go straight to Stripe…"
  *   "Classified Listings Archive" (Yoast archive title) → "Find a professional"
  *
  * Each change applies only while CL's own text is still there: a page the admin renamed, a Yoast
@@ -58,9 +59,25 @@ final class Wording {
 		add_filter( 'rtcl_fb_localized_public_strings', [ __CLASS__, 'form_strings' ] );
 		add_filter( 'rtcl_remaining_free_ads_success_text', [ __CLASS__, 'free_listings_left' ], 10, 2 );
 		add_filter( 'rtcl_remaining_regular_ads_success_text', [ __CLASS__, 'regular_listings_left' ], 10, 2 );
+		add_filter( 'rtcl_stripe_description', [ __CLASS__, 'stripe_description' ] );
 		add_filter( 'rtcl_page_title', [ __CLASS__, 'page_title' ] );
 		add_filter( 'wpseo_title', [ __CLASS__, 'seo_title' ] );
 		add_filter( 'wpseo_opengraph_title', [ __CLASS__, 'seo_title' ] );
+	}
+
+	/**
+	 * Clearer text above the card field, only while Pro's default text is still there.
+	 *
+	 * @param mixed $html Description HTML.
+	 *
+	 * @return mixed
+	 */
+	public static function stripe_description( $html ) {
+		if ( ! is_string( $html ) || false === strpos( $html, 'we do not store any card details' ) ) {
+			return $html;
+		}
+
+		return '<p>' . esc_html__( 'Your card details go straight to Stripe, our payment provider. They are never stored on this website.', 'slimming-plus' ) . '</p>';
 	}
 
 	/**

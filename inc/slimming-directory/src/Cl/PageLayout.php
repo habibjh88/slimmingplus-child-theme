@@ -24,11 +24,15 @@
  *    area): one flat card, without the inner shadow and the doubled padding. Up to 1030 px (tablets)
  *    the filter sits behind CL's "Show Filter" bar, as on phones, and the results use the full width.
  *
+ * 5. Checkout (assets/css/checkout.css, CL checkout page only): one light payment box and a full-size
+ *    card field for Stripe.
+ *
  * Display only: no request input, no writes.
  *
  * Off switches: add_filter( 'spd_archive_hide_theme_sidebar', '__return_false' );
  *               add_filter( 'spd_account_mobile_css', '__return_false' );
  *               add_filter( 'spd_archive_filter_css', '__return_false' );
+ *               add_filter( 'spd_checkout_css', '__return_false' );
  *
  * @package SlimmingPlus\Directory
  */
@@ -75,7 +79,28 @@ final class PageLayout {
 			add_action( 'wp_enqueue_scripts', [ __CLASS__, 'archive_filter_assets' ], 20 );
 		}
 
+		/**
+		 * Whether the checkout page gets the payment box styles (assets/css/checkout.css).
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		if ( apply_filters( 'spd_checkout_css', true ) ) {
+			add_action( 'wp_enqueue_scripts', [ __CLASS__, 'checkout_assets' ], 20 );
+		}
+
 		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'membership_report_assets' ], 20 );
+	}
+
+	/**
+	 * Load the payment box CSS on CL's checkout page.
+	 *
+	 * @return void
+	 */
+	public static function checkout_assets() {
+		$functions = self::FUNCTIONS;
+		if ( class_exists( $functions ) && method_exists( $functions, 'is_checkout_page' ) && $functions::is_checkout_page() ) {
+			wp_enqueue_style( 'spd-checkout', SPD_URL . 'assets/css/checkout.css', [], SPD_VERSION );
+		}
 	}
 
 	/**

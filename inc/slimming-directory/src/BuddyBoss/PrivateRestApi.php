@@ -11,6 +11,9 @@
  * Only these routes are opened; each keeps its own checks. BuddyBoss itself already leaves sign-up,
  * social login and the e-mail unsubscribe link open.
  *
+ * Classified Listing Pro also keeps an older Stripe address (?rtcl-api=rtcl_gateway_stripe) that, without
+ * a saved webhook secret, trusts anyone who calls themselves "Stripe". Here it needs the secret too.
+ *
  * Off switch: add_filter( 'spd_open_rest_webhooks', '__return_false' );
  *
  * @package SlimmingPlus\Directory
@@ -30,6 +33,7 @@ final class PrivateRestApi {
 	 */
 	public static function init() {
 		add_filter( 'bb_exclude_endpoints_from_restriction', [ __CLASS__, 'allow_webhooks' ], 20, 2 );
+		add_filter( 'rtcl_stripe_webhook_is_user_agent_valid', '__return_false', 99 );
 	}
 
 	/**
