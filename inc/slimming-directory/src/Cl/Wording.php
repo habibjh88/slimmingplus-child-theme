@@ -13,6 +13,10 @@
  *   "1 Featured Ads" (Store, package cards)            → "Featured listings: 1"
  *   "Remaining ads" (Store, promotion cards)           → "Listings left"
  *   "Ads" (Store, package summary on orders, e-mails)  → "Listings"
+ *   "You have no free ads remaining…" (Store, listing form)  → "You have no free listings left…"
+ *   "You have no remaining ads…" (Store, listing form)  → "You have no listings left in your membership…"
+ *   "You can buy a membership to post ad…" (Store, listing form) → "…to add a listing…"
+ *   "Thank you for submitting your ad!" (listing form)  → "Thank you for submitting your listing!"
  *   Stripe's default checkout text (Pro)               → "Your card details go straight to Stripe…"
  *   "Classified Listings Archive" (Yoast archive title) → "Find a professional"
  *
@@ -95,12 +99,16 @@ final class Wording {
 		if ( 'Related Listing' === $text ) {
 			return __( 'Similar professionals', 'slimming-plus' );
 		}
+		// Only CL's own text; a translation or another filter's text is kept.
+		if ( 'Thank you for submitting your ad!' === $text && $translation === $text ) {
+			return __( 'Thank you for submitting your listing!', 'slimming-plus' );
+		}
 
 		return $translation;
 	}
 
 	/**
-	 * Store's package cards and package summaries. The number stands after the words, because the
+	 * Store's package cards, package summaries and listing form messages. The number stands after the words, because the
 	 * count is not known here and "1 regular listings" would be wrong.
 	 *
 	 * @param string $translation Translated text.
@@ -127,6 +135,20 @@ final class Wording {
 				return __( 'Listings left', 'slimming-plus' );
 			case 'Ads':
 				return __( 'Listings', 'slimming-plus' );
+
+			// Listing form messages (on the page and in Store's category check).
+			case 'You have %s free ads as unregistered user.':
+				/* translators: %s: number of free listings. */
+				return __( 'Free listings without an account: %s', 'slimming-plus' );
+			case 'You have no free ads remaining. You can buy a membership to post ad. <a href="%s">Buy a Membership.</a>':
+				/* translators: %s: URL of the membership packages. */
+				return __( 'You have no free listings left. You can buy a membership to add a listing. <a href="%s">Buy a membership</a>.', 'slimming-plus' );
+			case 'You have no remaining ads at your current membership. <a href="%s">Update your membership</a>.':
+				/* translators: %s: URL of the membership packages. */
+				return __( 'You have no listings left in your current membership. <a href="%s">Update your membership</a>.', 'slimming-plus' );
+			case 'You can buy a membership to post ad. <a href="%s">Buy a Membership</a>':
+				/* translators: %s: URL of the membership packages. */
+				return __( 'You can buy a membership to add a listing. <a href="%s">Buy a membership</a>.', 'slimming-plus' );
 		}
 
 		return $translation;
