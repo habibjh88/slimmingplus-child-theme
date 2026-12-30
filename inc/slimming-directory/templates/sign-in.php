@@ -22,7 +22,7 @@ $spd_args        = isset( $args ) && is_array( $args ) ? $args : [];
 $spd_redirect_to = isset( $spd_args['redirect_to'] ) && is_string( $spd_args['redirect_to'] ) ? $spd_args['redirect_to'] : '';
 $spd_message     = isset( $spd_args['message'] ) && is_string( $spd_args['message'] ) ? $spd_args['message'] : '';
 $spd_join_url    = class_exists( ProfessionalJoin::class ) && ProfessionalJoin::page_id() ? ProfessionalJoin::url() : '';
-$spd_member_url  = class_exists( CommunityJoin::class ) && CommunityJoin::available() ? CommunityJoin::url() : '';
+$spd_member_url  = class_exists( CommunityJoin::class ) && CommunityJoin::available() ? CommunityJoin::form_url() : '';
 
 wp_enqueue_style( 'spd-sign-in' );
 ?>

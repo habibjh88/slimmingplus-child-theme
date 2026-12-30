@@ -2,19 +2,7 @@
  * Landing page (src/Elementor/LandingSections.php): resets the widgets have no control for.
  */
 
-/* BuddyBoss gives every form a 2rem bottom margin; here it adds to the spacing set in Elementor. */
-.spd-landing-login .elementor-login,
-.spd-landing-search .rtcl-widget-search-form {
-	margin-bottom: 0;
-}
-
 /* Listing cards: the price/button row keeps its divider line even when it is empty. */
 .spd-if-featured .rtcl-listings .listing-item .rtin-right:not(:has(*)) {
 	display: none !important; /* CL sets display with a much longer selector. */
-}
-
-/* Footer: the white page ends where the footer's own background starts, so the line above the
-   columns is not needed here. Other pages keep it: page and footer share one background there. */
-body .footer-widget-area.bb-footer .container::before {
-	content: none;
 }

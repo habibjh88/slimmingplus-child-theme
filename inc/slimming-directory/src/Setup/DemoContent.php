@@ -520,7 +520,7 @@ final class DemoContent {
 			return $uid;
 		}
 		update_user_meta( $uid, self::META_KEY, $pro['key'] );
-		update_user_meta( $uid, '_rtcl_user_type', 'seller' );
+		update_user_meta( $uid, '_rtcl_user_type', \SlimmingPlus\Directory\Users\AccountType::PROFESSIONAL );
 
 		return (int) $uid;
 	}

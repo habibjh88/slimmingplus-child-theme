@@ -1,11 +1,14 @@
 <?php
 /**
- * The one joining form, for community members and professionals (Phase 10, client 2026-12-29):
- * /join-community/.
+ * Registration for everyone (Phase 10; one page with the account type, client 2026-12-30).
  *
- * Name, e-mail, password, terms → an e-mail with a confirmation link → the visitor enters the same
- * password on the confirmation page → the account is created and signed in. No admin approval.
- * Then the new member chooses a profile: community member or professional (once, META_CHOOSE).
+ * The form is on the site's home page, next to the login (Elementor\LoginRegisterWidget): account
+ * type (Community Member or Professional / Advertiser), name, e-mail, password, terms → an e-mail
+ * with a confirmation link → the visitor enters the same password on /join-community/ → the account
+ * is created with the chosen type and signed in. No admin approval.
+ *
+ * /join-community/ holds the steps after the form. Its own copy of the form only shows while the
+ * home page does not have the widget (setup not run yet, or an admin took it off).
  *
  * - No account exists until the link is confirmed. The request waits in a transient for a day:
  *   key = keyed hash of the token, password = WordPress hash. Nothing to clean up, and WP Fusion /
@@ -14,10 +17,10 @@
  *   somebody whose address was typed by a stranger, never opens an account a stranger can enter.
  * - An address that already has an account gets a "you already have an account" e-mail; the screen
  *   answer is the same. Attempts are limited per IP and per e-mail, counted before the lookup.
- * - New members are CL "buyer" (community member) with a role that cannot publish, also while they
- *   have not chosen yet. They can become a professional later with the same account (ProfessionalJoin).
+ * - Both types get a role that cannot publish. A community member can become a professional later
+ *   with the same account (ProfessionalJoin).
  * - The site's own sign-up switches (WordPress, BuddyBoss) stay off: this form is the only door.
- *   BuddyBoss's register page and register links lead here.
+ *   BuddyBoss's register page and register links lead to it.
  *
  * Page: created by the setup step "pages" (data/pages.php), shortcode [spd_community_join].
  * Off switch: add_filter( 'spd_community_join', '__return_false' );
@@ -27,7 +30,9 @@
 
 namespace SlimmingPlus\Directory\Users;
 
+use SlimmingPlus\Directory\BuddyBoss\HomeLanding;
 use SlimmingPlus\Directory\Cl\UpgradeCta;
+use SlimmingPlus\Directory\Elementor\Widgets;
 use SlimmingPlus\Directory\Setup\Steps\PagesStep;
 
 defined( 'ABSPATH' ) || exit;
@@ -44,8 +49,14 @@ final class CommunityJoin {
 	/** User meta: when the account was opened and the terms accepted. */
 	const META_JOINED = 'spd_joined_community';
 
-	/** User meta: 1 while a new member has not chosen a profile yet. */
-	const META_CHOOSE = 'spd_choose_profile';
+	/** Query key that opens the form with an account type selected (/?join=professional). */
+	const TYPE_KEY = 'join';
+
+	/** Short names used in that link => account type. */
+	const TYPE_LINKS = [
+		'community'    => AccountType::COMMUNITY,
+		'professional' => AccountType::PROFESSIONAL,
+	];
 
 	/** Query key of the confirmation link. */
 	const CONFIRM_KEY = 'spd_confirm';
@@ -99,6 +110,7 @@ final class CommunityJoin {
 		add_shortcode( self::SHORTCODE, [ __CLASS__, 'render' ] );
 		add_action( 'template_redirect', [ __CLASS__, 'headers' ], 0 );
 		add_action( 'template_redirect', [ __CLASS__, 'from_register_page' ], 1 );
+		add_action( 'template_redirect', [ __CLASS__, 'to_home_form' ], 1 );
 		add_action( 'template_redirect', [ __CLASS__, 'handle_post' ], 1 );
 		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'enqueue' ] );
 		add_filter( 'register_url', [ __CLASS__, 'register_url' ], 90 );
@@ -125,14 +137,65 @@ final class CommunityJoin {
 	}
 
 	/**
-	 * Does this user still have to choose a profile?
+	 * Account types a visitor can choose (only community member while the professional route is off).
 	 *
-	 * @param int $user_id User.
+	 * @return array<string, array{label:string, text:string}>
+	 */
+	public static function types() {
+		$types = AccountType::types();
+		if ( ! ProfessionalJoin::available() ) {
+			unset( $types[ AccountType::PROFESSIONAL ] );
+		}
+
+		return $types;
+	}
+
+	/**
+	 * Does the visitors' home page hold the login and registration widget?
 	 *
 	 * @return bool
 	 */
-	private static function must_choose( $user_id ) {
-		return $user_id && get_user_meta( $user_id, self::META_CHOOSE, true ) && ! AccountType::can_list( $user_id ) && ProfessionalJoin::available();
+	private static function on_home() {
+		if ( ! function_exists( 'buddypress' ) || ! HomeLanding::enabled() || ! did_action( 'elementor/loaded' ) ) {
+			return false;
+		}
+
+		return false !== strpos( (string) get_post_meta( HomeLanding::landing_id(), '_elementor_data', true ), '"' . Widgets::LOGIN_REGISTER . '"' );
+	}
+
+	/**
+	 * Address of the registration form: the home page, or the join page without the widget there.
+	 *
+	 * @param string $type Optional key of TYPE_LINKS to select; '' leaves the choice open.
+	 *
+	 * @return string
+	 */
+	public static function form_url( $type = '' ) {
+		$type = isset( self::TYPE_LINKS[ $type ] ) ? $type : '';
+		if ( ! self::on_home() ) {
+			return '' !== $type ? add_query_arg( self::TYPE_KEY, $type, self::url() ) : self::url();
+		}
+
+		// On small screens the home page opens on the login; the key opens the form.
+		return add_query_arg( self::TYPE_KEY, '' !== $type ? $type : 'now', home_url( '/' ) );
+	}
+
+	/**
+	 * Is the main query a page with the registration form (home page of visitors, or the join page)?
+	 *
+	 * @return bool
+	 */
+	private static function is_form_page() {
+		return self::is_join_page() || ( self::on_home() && is_page( HomeLanding::landing_id() ) );
+	}
+
+	/**
+	 * Address the form posts to and comes back to: the page it is shown on.
+	 *
+	 * @return string
+	 */
+	private static function here() {
+		return self::is_join_page() ? self::url() : home_url( '/' );
 	}
 
 	/**
@@ -168,8 +231,9 @@ final class CommunityJoin {
 	 * @return void
 	 */
 	private static function assets() {
-		wp_enqueue_style( 'spd-professional-join', SPD_URL . 'assets/css/professional-join.css', [], SPD_VERSION );
-		wp_enqueue_script( 'spd-join', SPD_URL . 'assets/js/join.js', [], SPD_VERSION, true );
+		Widgets::register_assets();
+		wp_enqueue_style( 'spd-professional-join' );
+		wp_enqueue_script( 'spd-join' );
 	}
 
 	/**
@@ -179,7 +243,7 @@ final class CommunityJoin {
 	 * @return void
 	 */
 	public static function headers() {
-		if ( ! self::is_join_page() ) {
+		if ( ! self::is_form_page() ) {
 			return;
 		}
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
@@ -207,18 +271,18 @@ final class CommunityJoin {
 	}
 
 	/**
-	 * Register links (wp_registration_url()) → the join page.
+	 * Register links (wp_registration_url()) → the registration form.
 	 *
 	 * @param string $url Register URL.
 	 *
 	 * @return string
 	 */
 	public static function register_url( $url ) {
-		return self::page_id() ? self::url() : $url;
+		return self::page_id() ? self::form_url() : $url;
 	}
 
 	/**
-	 * Visitor on BuddyBoss's register page (closed) → the join page.
+	 * Visitor on BuddyBoss's register page (closed) → the registration form.
 	 *
 	 * @return void
 	 */
@@ -230,9 +294,24 @@ final class CommunityJoin {
 		$register = is_array( $bp_pages ) && ! empty( $bp_pages['register'] ) ? absint( $bp_pages['register'] ) : 0;
 		if ( $register && self::page_id() !== $register && is_page( $register ) ) {
 			nocache_headers();
-			wp_safe_redirect( self::url() );
+			wp_safe_redirect( self::form_url() );
 			exit;
 		}
+	}
+
+	/**
+	 * Visitor on the join page without a confirmation link → the form on the home page.
+	 *
+	 * @return void
+	 */
+	public static function to_home_form() {
+		if ( is_user_logged_in() || 'GET' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' )
+			|| ! self::is_join_page() || '' !== self::token() || 'sent' === self::flag() || ! self::on_home() ) {
+			return;
+		}
+		nocache_headers();
+		wp_safe_redirect( self::form_url( (string) array_search( self::linked_type(), self::TYPE_LINKS, true ) ) );
+		exit;
 	}
 
 	/* -------------------------------------------------------------------------
@@ -240,28 +319,20 @@ final class CommunityJoin {
 	 * ---------------------------------------------------------------------- */
 
 	/**
-	 * Handle the form posts on the join page (Post/Redirect/Get on success).
+	 * Handle the form posts on the home page and the join page (Post/Redirect/Get on success).
 	 *
 	 * @return void
 	 */
 	public static function handle_post() {
-		if ( 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' ) || ! self::is_join_page() ) {
+		if ( 'POST' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' ) || is_user_logged_in() || ! self::is_form_page() ) {
 			return;
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- each handler verifies its nonce.
 		$action = isset( $_POST['spd_join_action'] ) && is_string( $_POST['spd_join_action'] ) ? sanitize_key( wp_unslash( $_POST['spd_join_action'] ) ) : '';
 
-		if ( is_user_logged_in() ) {
-			if ( 'choose' === $action ) {
-				self::handle_choose();
-			}
-
-			return;
-		}
-
 		if ( 'community' === $action ) {
 			self::handle_join();
-		} elseif ( 'confirm' === $action ) {
+		} elseif ( 'confirm' === $action && self::is_join_page() ) {
 			self::handle_confirm();
 		}
 	}
@@ -272,7 +343,7 @@ final class CommunityJoin {
 	 * @return void
 	 */
 	private static function handle_join() {
-		$sent = add_query_arg( 'spd_join', 'sent', self::url() );
+		$sent = add_query_arg( 'spd_join', 'sent', self::here() );
 
 		// Every attempt counts against the IP, before anything else is looked at.
 		if ( ! self::rate_ok( 'ip', self::client_ip(), 20, HOUR_IN_SECONDS ) ) {
@@ -290,9 +361,13 @@ final class CommunityJoin {
 
 		$values                = self::person_values();
 		$password              = self::posted_password();
-		self::$state['values'] = $values;
+		$type                  = self::posted_type();
+		self::$state['values'] = $values + [ 'type' => $type ];
 
-		$errors   = self::person_errors( $values );
+		$errors = self::person_errors( $values );
+		if ( '' === $type ) {
+			$errors['type'] = __( 'Please choose an account type.', 'slimming-plus' );
+		}
 		$pw_error = self::password_error( $password, $values );
 		if ( '' !== $pw_error ) {
 			$errors['password'] = $pw_error;
@@ -318,12 +393,13 @@ final class CommunityJoin {
 		$hash     = wp_hash_password( $password );
 		$existing = get_user_by( 'email', $values['email'] );
 		if ( $existing instanceof \WP_User ) {
-			$mailed = self::mail_existing( $existing );
+			$mailed = self::mail_existing( $existing, $type );
 		} else {
 			$token = bin2hex( random_bytes( 32 ) );
 			set_transient(
 				self::pending_key( $token ),
 				$values + [
+					'type'  => $type,
 					'hash'  => $hash,
 					'time'  => time(),
 					'wrong' => 0,
@@ -402,43 +478,13 @@ final class CommunityJoin {
 				'remember'      => false,
 			]
 		);
-		wp_safe_redirect( is_wp_error( $signed ) ? wp_login_url( self::welcome_url() ) : self::welcome_url() );
+		$next = AccountType::is_professional( $user_id ) ? ProfessionalJoin::welcome_url() : self::welcome_url();
+		wp_safe_redirect( is_wp_error( $signed ) ? wp_login_url( $next ) : $next );
 		exit;
 	}
 
 	/**
-	 * Step 3: the new member chooses a profile for their own account.
-	 *
-	 * @return void
-	 */
-	private static function handle_choose() {
-		$user_id = get_current_user_id();
-		if ( ! self::nonce_ok( 'spd_choose_profile_' . $user_id ) ) {
-			return;
-		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
-		$profile = isset( $_POST['spd_profile'] ) && is_string( $_POST['spd_profile'] ) ? sanitize_key( wp_unslash( $_POST['spd_profile'] ) ) : '';
-		if ( ! in_array( $profile, [ 'member', 'professional' ], true ) ) {
-			self::$state['errors']['form'] = __( 'Please choose one of the two profiles.', 'slimming-plus' );
-
-			return;
-		}
-
-		// Only the open choice counts; an old tab shows the next steps and changes nothing.
-		if ( self::must_choose( $user_id ) ) {
-			if ( 'professional' === $profile ) {
-				ProfessionalJoin::make_professional( $user_id, 'choice' );
-			} else {
-				delete_user_meta( $user_id, self::META_CHOOSE );
-			}
-		}
-
-		wp_safe_redirect( AccountType::is_professional( $user_id ) && ProfessionalJoin::available() ? ProfessionalJoin::welcome_url() : self::welcome_url() );
-		exit;
-	}
-
-	/**
-	 * This page with the choice, or the "Welcome" next steps.
+	 * The join page with the "Welcome" next steps.
 	 *
 	 * @return string
 	 */
@@ -447,9 +493,9 @@ final class CommunityJoin {
 	}
 
 	/**
-	 * Create the confirmed community account.
+	 * Create the confirmed account with the chosen type.
 	 *
-	 * @param array  $pending  Request (first_name, last_name, email, time).
+	 * @param array  $pending  Request (first_name, last_name, email, time, type).
 	 * @param string $password Password, slashed like WordPress's own login and reset forms.
 	 *
 	 * @return int|\WP_Error
@@ -471,7 +517,6 @@ final class CommunityJoin {
 		}
 
 		update_user_meta( $user_id, AccountType::META_KEY, AccountType::COMMUNITY );
-		update_user_meta( $user_id, self::META_CHOOSE, 1 );
 		update_user_meta( $user_id, self::META_JOINED, [ 'terms' => absint( $pending['time'] ), 'time' => time() ] );
 
 		// What BuddyBoss runs for a confirmed sign-up: default profile type, invitations, "new member".
@@ -486,8 +531,13 @@ final class CommunityJoin {
 			}
 		}
 
+		// Requests from before the type was on the form have none: community member.
+		if ( isset( $pending['type'] ) && AccountType::PROFESSIONAL === $pending['type'] && ProfessionalJoin::available() ) {
+			ProfessionalJoin::make_professional( $user_id, 'join' );
+		}
+
 		/**
-		 * A visitor opened a community account (address confirmed).
+		 * A visitor opened an account (address confirmed). Its type: AccountType::is_professional().
 		 *
 		 * @param int $user_id User.
 		 */
@@ -532,10 +582,11 @@ final class CommunityJoin {
 	 * Address already has an account: tell its owner how to sign in. Nothing is changed.
 	 *
 	 * @param \WP_User $user Existing user.
+	 * @param string   $type Account type chosen on the form.
 	 *
 	 * @return bool
 	 */
-	private static function mail_existing( \WP_User $user ) {
+	private static function mail_existing( \WP_User $user, $type ) {
 		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 
 		/* translators: %s: site name */
@@ -551,8 +602,13 @@ final class CommunityJoin {
 			__( 'Forgot your password? Reset it here:', 'slimming-plus' ),
 			wp_lostpassword_url(),
 			'',
-			__( 'If you did not ask for this, you can ignore this e-mail.', 'slimming-plus' ),
 		];
+		if ( AccountType::PROFESSIONAL === $type && ! AccountType::can_list( $user->ID ) ) {
+			$lines[] = __( 'To add or claim a directory listing, use the same account. Sign in and choose "Become a professional":', 'slimming-plus' );
+			$lines[] = wp_login_url( ProfessionalJoin::url() );
+			$lines[] = '';
+		}
+		$lines[] = __( 'If you did not ask for this, you can ignore this e-mail.', 'slimming-plus' );
 
 		return (bool) wp_mail( $user->user_email, $subject, implode( "\n", $lines ) );
 	}
@@ -567,7 +623,7 @@ final class CommunityJoin {
 	public static function render() {
 		self::assets();
 
-		$flag    = isset( $_GET['spd_join'] ) && is_string( $_GET['spd_join'] ) ? sanitize_key( wp_unslash( $_GET['spd_join'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only.
+		$flag    = self::flag();
 		$user_id = get_current_user_id();
 		$token   = self::token();
 
@@ -580,17 +636,12 @@ final class CommunityJoin {
 			'links'        => self::links( $user_id ),
 			'nonce'        => '',
 			'started'      => '',
-			'min_password' => self::MIN_PASSWORD,
 			'can_list'     => $user_id && AccountType::can_list( $user_id ),
 			'name'         => $user_id ? (string) get_user_meta( $user_id, 'first_name', true ) : '',
 		];
 
 		if ( $user_id ) {
 			$args['view'] = 'member';
-			if ( self::must_choose( $user_id ) ) {
-				$args['view']  = 'choose';
-				$args['nonce'] = wp_create_nonce( 'spd_choose_profile_' . $user_id );
-			}
 		} elseif ( '' !== $token ) {
 			$pending      = self::pending( $token );
 			$args['view'] = $pending ? 'confirm' : 'expired';
@@ -602,8 +653,7 @@ final class CommunityJoin {
 		} elseif ( 'sent' === $flag ) {
 			$args['view'] = 'sent';
 		} else {
-			$args['nonce']   = wp_create_nonce( 'spd_community_join' );
-			$args['started'] = self::sign_started( time() );
+			$args = self::form_args() + $args;
 		}
 
 		ob_start();
@@ -613,6 +663,52 @@ final class CommunityJoin {
 		}
 
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Everything templates/registration-form.php needs, for the join page and the home page widget.
+	 *
+	 * @return array
+	 */
+	public static function form_args() {
+		$values = wp_parse_args( self::$state['values'], [ 'first_name' => '', 'last_name' => '', 'email' => '', 'type' => self::linked_type() ] );
+
+		return [
+			'errors'       => self::$state['errors'],
+			'values'       => $values,
+			'types'        => self::types(),
+			'action'       => self::here(),
+			'links'        => self::legal_links(),
+			'nonce'        => wp_create_nonce( 'spd_community_join' ),
+			'started'      => self::sign_started( time() ),
+			'min_password' => self::MIN_PASSWORD,
+		];
+	}
+
+	/**
+	 * Which part of the home page a visitor asked for: 'sent' (form was sent), 'form' (registration
+	 * link or a form with errors) or '' (nothing special).
+	 *
+	 * @return string
+	 */
+	public static function home_view() {
+		if ( self::$state['errors'] ) {
+			return 'form';
+		}
+		if ( 'sent' === self::flag() ) {
+			return 'sent';
+		}
+
+		return isset( $_GET[ self::TYPE_KEY ] ) ? 'form' : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only.
+	}
+
+	/**
+	 * Can the registration form be used on this request?
+	 *
+	 * @return bool
+	 */
+	public static function active() {
+		return shortcode_exists( self::SHORTCODE ) && self::available();
 	}
 
 	/**
@@ -651,6 +747,37 @@ final class CommunityJoin {
 	/* -------------------------------------------------------------------------
 	 * Helpers
 	 * ---------------------------------------------------------------------- */
+
+	/**
+	 * @return string "sent", "welcome" or another display flag from the address.
+	 */
+	private static function flag() {
+		return isset( $_GET['spd_join'] ) && is_string( $_GET['spd_join'] ) ? sanitize_key( wp_unslash( $_GET['spd_join'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only.
+	}
+
+	/**
+	 * Account type named in the link (/?join=professional), or '' (the visitor chooses).
+	 *
+	 * @return string
+	 */
+	private static function linked_type() {
+		$key  = isset( $_GET[ self::TYPE_KEY ] ) && is_string( $_GET[ self::TYPE_KEY ] ) ? sanitize_key( wp_unslash( $_GET[ self::TYPE_KEY ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- preselects a radio button only.
+		$type = isset( self::TYPE_LINKS[ $key ] ) ? self::TYPE_LINKS[ $key ] : '';
+
+		return isset( self::types()[ $type ] ) ? $type : '';
+	}
+
+	/**
+	 * Posted account type: one a visitor may choose, or ''.
+	 *
+	 * @return string
+	 */
+	private static function posted_type() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- callers verify the nonce first.
+		$type = isset( $_POST['spd_account_type'] ) && is_string( $_POST['spd_account_type'] ) ? sanitize_key( wp_unslash( $_POST['spd_account_type'] ) ) : '';
+
+		return isset( self::types()[ $type ] ) ? $type : '';
+	}
 
 	/**
 	 * Check the posted nonce; sets the "expired" error when it is wrong.

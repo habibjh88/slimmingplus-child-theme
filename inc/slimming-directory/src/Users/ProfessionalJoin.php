@@ -5,8 +5,8 @@
  * Decision (Mamun, 2026-12-21): own form with an e-mail check; one account for the directory
  * and the community.
  *
- * One joining form (client, 2026-12-29): while CommunityJoin is open, visitors on this page go to
- * its form and choose "Professional" once their account is open. The visitor form below is only
+ * One registration form (client, 2026-12-30): while CommunityJoin is open, visitors on this page go
+ * to its form with "Professional / Advertiser" selected. The visitor form below is only
  * used when CommunityJoin is off or its page is missing.
  *
  * Visitors: first name, last name, e-mail, terms. A Professional account is created with a
@@ -160,7 +160,7 @@ final class ProfessionalJoin {
 	}
 
 	/**
-	 * Visitor (GET or an old form's POST) → the one joining form.
+	 * Visitor (GET or an old form's POST) → the one registration form, professional selected.
 	 *
 	 * @return void
 	 */
@@ -169,7 +169,7 @@ final class ProfessionalJoin {
 			return;
 		}
 		nocache_headers();
-		wp_safe_redirect( CommunityJoin::url() );
+		wp_safe_redirect( CommunityJoin::form_url( 'professional' ) );
 		exit;
 	}
 
@@ -229,7 +229,7 @@ final class ProfessionalJoin {
 	 * user's own account.
 	 *
 	 * @param int    $user_id User.
-	 * @param string $via     How: "become" (this page) or "choice" (first choice after joining).
+	 * @param string $via     How: "become" (this page) or "join" (chosen on the registration form).
 	 *
 	 * @return void
 	 */
@@ -256,7 +256,6 @@ final class ProfessionalJoin {
 			 */
 			do_action( 'spd_became_professional', $user_id );
 		}
-		delete_user_meta( $user_id, CommunityJoin::META_CHOOSE );
 	}
 
 	/**
@@ -523,7 +522,7 @@ final class ProfessionalJoin {
 			self::legal_links(),
 			[
 				'login'     => wp_login_url( self::url() ),
-				'community' => class_exists( CommunityJoin::class ) && CommunityJoin::page_id() ? CommunityJoin::url() : '',
+				'community' => class_exists( CommunityJoin::class ) && CommunityJoin::available() ? CommunityJoin::form_url() : '',
 				'home'      => home_url( '/' ),
 			],
 			self::listing_links()

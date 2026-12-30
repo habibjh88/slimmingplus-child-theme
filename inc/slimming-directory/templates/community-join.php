@@ -1,10 +1,10 @@
 <?php
 /**
- * The joining page for everyone ([spd_community_join]).
+ * The steps after the registration form ([spd_community_join]).
  *
  * Reads everything from $args (set by CommunityJoin::render()):
- * view (form|sent|confirm|expired|choose|member), flag, errors, values, action, links, nonce, started,
- * min_password, can_list, name.
+ * view (form|sent|confirm|expired|member), flag, errors, values, action, links, nonce, can_list, name;
+ * view "form" also passes them on to registration-form.php.
  *
  * @package SlimmingPlus\Directory
  */
@@ -18,8 +18,6 @@ $spd_values   = isset( $args['values'] ) && is_array( $args['values'] ) ? $args[
 $spd_links    = isset( $args['links'] ) && is_array( $args['links'] ) ? $args['links'] : [];
 $spd_action   = isset( $args['action'] ) ? (string) $args['action'] : '';
 $spd_nonce    = isset( $args['nonce'] ) ? (string) $args['nonce'] : '';
-$spd_started  = isset( $args['started'] ) ? (string) $args['started'] : '';
-$spd_min      = isset( $args['min_password'] ) ? absint( $args['min_password'] ) : 8;
 $spd_can_list = ! empty( $args['can_list'] );
 $spd_name     = isset( $args['name'] ) ? trim( (string) $args['name'] ) : '';
 $spd_email    = isset( $spd_values['email'] ) ? (string) $spd_values['email'] : '';
@@ -30,24 +28,11 @@ $spd_link = static function ( $key ) use ( $spd_links ) {
 $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['password'] : '';
 ?>
 <div class="spd-join">
-	<?php if ( ! empty( $spd_errors['form'] ) ) : ?>
+	<?php if ( ! empty( $spd_errors['form'] ) && 'form' !== $spd_view ) : ?>
 		<div class="spd-join__notice spd-join__notice--error" role="alert"><?php echo esc_html( $spd_errors['form'] ); ?></div>
 	<?php endif; ?>
 
-	<?php if ( 'choose' === $spd_view ) : ?>
-		<?php
-		load_template(
-			SPD_PATH . 'templates/join-choose.php',
-			false,
-			[
-				'name'   => $spd_name,
-				'action' => $spd_action,
-				'nonce'  => $spd_nonce,
-			]
-		);
-		?>
-
-	<?php elseif ( 'member' === $spd_view ) : ?>
+	<?php if ( 'member' === $spd_view ) : ?>
 		<?php
 		$spd_new = 'welcome' === $spd_flag;
 		if ( ! $spd_new ) {
@@ -167,47 +152,14 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 			</form>
 		</div>
 
-	<?php else : ?>
-		<div class="spd-signup">
-			<?php load_template( SPD_PATH . 'templates/join-aside.php', false, [ 'professional' => '' !== $spd_link( 'professional' ) ] ); ?>
-			<div class="spd-signup__main">
-				<h2 class="spd-join__title"><?php esc_html_e( 'Create your account', 'slimming-plus' ); ?></h2>
-				<p class="spd-join__muted">
-					<?php esc_html_e( 'Already have an account?', 'slimming-plus' ); ?>
-					<a href="<?php echo esc_url( $spd_link( 'login' ) ); ?>"><?php esc_html_e( 'Sign in', 'slimming-plus' ); ?></a>
-				</p>
-
-				<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form" novalidate>
-					<input type="hidden" name="spd_join_action" value="community">
-					<input type="hidden" name="spd_join_nonce" value="<?php echo esc_attr( $spd_nonce ); ?>">
-					<input type="hidden" name="spd_t" value="<?php echo esc_attr( $spd_started ); ?>">
-
-					<?php include SPD_PATH . 'templates/join-person-fields.php'; ?>
-
-					<div class="spd-join__field">
-						<label for="spd_password"><?php esc_html_e( 'Password', 'slimming-plus' ); ?></label>
-						<div class="spd-join__password">
-							<input type="password" id="spd_password" name="spd_password" minlength="<?php echo esc_attr( (string) $spd_min ); ?>" maxlength="128" autocomplete="new-password" required
-								aria-describedby="spd_password_hint<?php echo '' !== $spd_pw_error ? ' spd_password_error' : ''; ?>" <?php echo '' !== $spd_pw_error ? 'aria-invalid="true"' : ''; ?>>
-							<button type="button" class="spd-join__toggle" data-spd-toggle="spd_password" data-show="<?php esc_attr_e( 'Show', 'slimming-plus' ); ?>" data-hide="<?php esc_attr_e( 'Hide', 'slimming-plus' ); ?>" aria-label="<?php esc_attr_e( 'Show password', 'slimming-plus' ); ?>" aria-pressed="false" hidden><?php esc_html_e( 'Show', 'slimming-plus' ); ?></button>
-						</div>
-						<?php if ( '' !== $spd_pw_error ) : ?>
-							<span class="spd-join__error" id="spd_password_error"><?php echo esc_html( $spd_pw_error ); ?></span>
-						<?php endif; ?>
-						<span class="spd-join__hint" id="spd_password_hint" data-spd-min="<?php echo esc_attr( (string) $spd_min ); ?>">
-							<?php
-							/* translators: %d: number of characters */
-							echo esc_html( sprintf( __( 'At least %d characters.', 'slimming-plus' ), $spd_min ) );
-							?>
-						</span>
-					</div>
-
-					<?php include SPD_PATH . 'templates/join-terms-field.php'; ?>
-
-					<button type="submit" class="spd-join__button"><?php esc_html_e( 'Join now', 'slimming-plus' ); ?></button>
-					<p class="spd-join__muted"><?php esc_html_e( 'We will e-mail you a link to confirm your address.', 'slimming-plus' ); ?></p>
-				</form>
-			</div>
+	<?php else : // Only while the home page does not have the login and registration widget. ?>
+		<div class="spd-join__card">
+			<h2 class="spd-join__title"><?php esc_html_e( 'Create your account', 'slimming-plus' ); ?></h2>
+			<p class="spd-join__muted">
+				<?php esc_html_e( 'Already have an account?', 'slimming-plus' ); ?>
+				<a href="<?php echo esc_url( wp_login_url() ); ?>"><?php esc_html_e( 'Sign in', 'slimming-plus' ); ?></a>
+			</p>
+			<?php load_template( SPD_PATH . 'templates/registration-form.php', false, $args ); ?>
 		</div>
 	<?php endif; ?>
 </div>

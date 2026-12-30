@@ -1,5 +1,5 @@
 /* Sign-up forms: show / hide the password (the button is hidden until this script runs), tick the
-   length hint, and go to the first field with an error. */
+   length hint, switch between login and registration on the home page, and go to the first field with an error. */
 ( function () {
 	'use strict';
 
@@ -32,7 +32,26 @@
 		update();
 	} );
 
-	var invalid = document.querySelector( '.spd-join__form [aria-invalid="true"]' );
+	// Home page on small screens: switch between the login and the registration form. Without this
+	// script the two links reload the page with the other form open.
+	document.querySelectorAll( '.spd-home' ).forEach( function ( home ) {
+		var links = home.querySelectorAll( '[data-spd-open]' );
+		links.forEach( function ( link ) {
+			link.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				home.setAttribute( 'data-spd-view', link.getAttribute( 'data-spd-open' ) );
+				links.forEach( function ( other ) {
+					if ( other === link ) {
+						other.setAttribute( 'aria-current', 'true' );
+					} else {
+						other.removeAttribute( 'aria-current' );
+					}
+				} );
+			} );
+		} );
+	} );
+
+	var invalid = document.querySelector( '.spd-join__form input[aria-invalid="true"], .spd-join__types[aria-invalid="true"] input' );
 	if ( invalid ) {
 		invalid.focus();
 	}

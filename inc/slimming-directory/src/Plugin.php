@@ -31,6 +31,9 @@ final class Plugin {
 		// Landing page: no empty "Featured professionals" band (no-op without Elementor).
 		Elementor\LandingSections::init();
 
+		// Login and registration widget (home page). The registration half needs Classified Listing.
+		Elementor\Widgets::init();
+
 		// Privacy: no YouTube / Vimeo cookies on pages without an AutomatorWP video (no-op without AutomatorWP Pro).
 		Privacy\VideoScripts::init();
 
@@ -53,6 +56,7 @@ final class Plugin {
 		Cl\VerifiedBadge::init();
 		Cl\PageLayout::init();
 		Cl\GuestSession::init();
+		Users\AccountType::init();
 		Users\ListingAccess::init();
 		Users\RegistrationGuard::init();
 		Users\ProfessionalJoin::init();

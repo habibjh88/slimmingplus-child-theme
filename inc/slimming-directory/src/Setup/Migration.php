@@ -19,7 +19,7 @@ final class Migration {
 	/**
 	 * Bump when steps or their data change, so admins see "setup has pending changes".
 	 */
-	const SETUP_VERSION = '1.42.0';
+	const SETUP_VERSION = '1.43.0';
 
 	const OPTION_VERSION = 'spd_setup_version';
 	const OPTION_LOG     = 'spd_setup_log';
@@ -35,6 +35,7 @@ final class Migration {
 	public static function steps() {
 		$steps = [
 			new Steps\ClSettingsStep(),
+			new Steps\AccountTypesStep(),
 			new Steps\TermsStep(),
 			new Steps\PricingStep(), // Before FormsStep: fields limited to a plan need its package.
 			new Steps\FormsStep(),

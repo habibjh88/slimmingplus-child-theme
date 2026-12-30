@@ -221,8 +221,9 @@ return [
 		'choices' => [ 'yes', 'no' ],
 		'default' => [ 'yes', '' ],
 	],
-	// Phase 2: CL account types. Seller = Professional (may list/claim), Buyer = Community member.
-	// The child theme treats an empty type as Community member (src/Users/AccountType.php).
+	// CL account types on. The types themselves (Community Member, Professional / Advertiser) replace
+	// Seller and Buyer in src/Users/AccountType.php; an empty type counts as Community Member there.
+	// The two labels below are CL's own and only show if those types are ever switched off.
 	[
 		'option'  => 'rtcl_account_settings',
 		'key'     => 'enable_user_type',

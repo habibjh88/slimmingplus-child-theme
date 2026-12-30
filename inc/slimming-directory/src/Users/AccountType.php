@@ -1,14 +1,17 @@
 <?php
 /**
- * Account types: Professional vs Community Member (Phase 2).
+ * Account types of Slimming Plus: Community Member and Professional / Advertiser (client, 2026-12-30).
  *
- * Built on Classified Listing's own account type (user meta `_rtcl_user_type`, setting
- * `rtcl_account_settings › enable_user_type`, labels set by the setup step):
- * - `seller` = Professional: may create, claim and own listings.
- * - anything else (empty, `buyer`, unknown) = Community Member.
+ * They replace Classified Listing's own "Seller" and "Buyer" through its filter `rtcl_user_types`
+ * (CL 6.3.3.1+), so registration, the Users screen, the user profile and CL's own posting checks all
+ * use these two. Stored in CL's user meta `_rtcl_user_type`:
+ * - `professional`     = may create, claim and own listings (and use the community);
+ * - `community_member` = community only. Anything else (empty, unknown) counts as this one.
+ * Accounts from before setup 1.43.0 may still hold "seller" / "buyer" until setup renames them
+ * (Setup\Steps\AccountTypesStep); "seller" is read as professional.
  *
- * CL itself treats an empty type as a seller; we do not. Every BuddyBoss user starts with no
- * CL type, so a new community member can never list by accident (fail closed).
+ * CL itself lets an empty type post; we do not. Every BuddyBoss user starts with no type, so a new
+ * community member can never list by accident (fail closed).
  * Directory staff (CL listing editors / CL managers / admins) may always list.
  *
  * @package SlimmingPlus\Directory
@@ -23,14 +26,76 @@ final class AccountType {
 	/** CL user meta holding the account type. */
 	const META_KEY = '_rtcl_user_type';
 
-	/** CL type value meaning "Professional". */
-	const PROFESSIONAL = 'seller';
+	const PROFESSIONAL = 'professional';
+	const COMMUNITY    = 'community_member';
 
-	/** CL type value meaning "Community member". */
-	const COMMUNITY = 'buyer';
+	/** CL's own types => ours (accounts created before setup 1.43.0). */
+	const LEGACY = [
+		'seller' => self::PROFESSIONAL,
+		'buyer'  => self::COMMUNITY,
+	];
 
 	/**
-	 * Is the user a professional (CL type "seller")?
+	 * @return void
+	 */
+	public static function init() {
+		add_filter( 'rtcl_user_types', [ __CLASS__, 'cl_types' ] );
+		add_filter( 'rtcl_acf_user_account_type', [ __CLASS__, 'acf_type' ], 10, 2 );
+	}
+
+	/**
+	 * The two account types a visitor chooses from.
+	 *
+	 * @return array<string, array{label:string, text:string}>
+	 */
+	public static function types() {
+		return [
+			self::COMMUNITY    => [
+				'label' => __( 'Community Member', 'slimming-plus' ),
+				'text'  => __( 'Free access to the Slimming Plus community.', 'slimming-plus' ),
+			],
+			self::PROFESSIONAL => [
+				'label' => __( 'Professional / Advertiser', 'slimming-plus' ),
+				'text'  => __( 'Create or claim your directory listing.', 'slimming-plus' ),
+			],
+		];
+	}
+
+	/**
+	 * Classified Listing's account types: ours instead of Seller and Buyer.
+	 *
+	 * @return array<string, array{label:string, can_post:bool}>
+	 */
+	public static function cl_types() {
+		$types = [];
+		foreach ( self::types() as $slug => $type ) {
+			$types[ $slug ] = [
+				'label'    => $type['label'],
+				'can_post' => self::PROFESSIONAL === $slug,
+			];
+		}
+
+		return $types;
+	}
+
+	/**
+	 * Account Fields Builder shows a field to "seller", "buyer" or both: translate our types.
+	 *
+	 * @param string $type    Type the addon found ('' for ours).
+	 * @param int    $user_id User id.
+	 *
+	 * @return string
+	 */
+	public static function acf_type( $type, $user_id = 0 ) {
+		if ( '' !== $type || ! $user_id ) {
+			return $type;
+		}
+
+		return self::is_professional( $user_id ) ? 'seller' : 'buyer';
+	}
+
+	/**
+	 * Is the user a professional?
 	 *
 	 * @param int $user_id User id.
 	 *
@@ -42,7 +107,7 @@ final class AccountType {
 			return false;
 		}
 
-		return self::PROFESSIONAL === get_user_meta( $user_id, self::META_KEY, true );
+		return in_array( get_user_meta( $user_id, self::META_KEY, true ), [ self::PROFESSIONAL, 'seller' ], true );
 	}
 
 	/**

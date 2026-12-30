@@ -48,6 +48,8 @@ final class LandingSections {
 		$landing = PagesStep::page_id( 'landing' );
 		if ( $landing && (int) get_queried_object_id() === $landing ) {
 			wp_enqueue_style( 'spd-landing', SPD_URL . 'assets/css/landing.css', [], SPD_VERSION );
+			// In the head, not when the widget prints: no unstyled first paint.
+			wp_enqueue_style( 'spd-login-register' );
 		}
 	}
 

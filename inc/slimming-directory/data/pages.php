@@ -13,8 +13,8 @@
  * revision  Optional (Elementor pages, default 1): raise it when the export changes. A page built
  *           from an older revision is rebuilt only while nobody has edited it.
  *
- * "landing" is the visitors' home page: served at / (src/BuddyBoss/HomeLanding.php), with the
- * member login form; its own address is /welcome/. "login" is the short /login/ link to that
+ * "landing" is the visitors' home page: served at / (src/BuddyBoss/HomeLanding.php), login and
+ * registration on one screen (src/Elementor/LoginRegisterWidget.php); its own address is /welcome/. "login" is the short /login/ link to that
  * login screen (src/BuddyBoss/CleanLogin.php).
  *
  * @package SlimmingPlus\Directory
@@ -63,7 +63,8 @@ return [
 		// 12: same space above and below the "Ready to start your journey?" panel.
 		// 13: open registration: JOIN NOW opens the join form, "Request to join" section removed.
 		// 14: login, JOIN NOW and the search only; the eight sections below were removed (client 2026-12-29).
-		'revision'  => 14,
+		// 15: login and registration only, on one screen, no header or footer (client 2026-12-30).
+		'revision'  => 15,
 	],
 	[
 		'key'     => 'login',
