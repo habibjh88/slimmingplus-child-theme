@@ -19,6 +19,10 @@
  * On their own profile, members get a last sub-tab "Find a professional" that opens the public directory.
  * Off switch: add_filter( 'spd_bp_directory_link', '__return_false' );
  *
+ * The tab is the first one and opens by default on /members/<name>/ (client, 2026-12-30). When the viewer
+ * gets no Listings tab on that profile, BuddyBoss' own default (Profile) stays.
+ * Off switch: add_filter( 'spd_bp_listings_default_tab', '__return_false' );
+ *
  * Also loads assets/css/profile-listings.css on that tab: CL's account layout follows the window
  * width and overflowed the narrower BuddyBoss column; this CSS follows the column width instead.
  * Off switch: add_filter( 'spd_bp_listings_css', '__return_false' );
@@ -56,11 +60,68 @@ final class ProfileListingsTab {
 			add_action( 'bp_setup_nav', [ __CLASS__, 'directory_link' ], 110 );
 		}
 
+		if ( apply_filters( 'spd_bp_listings_default_tab', true ) ) {
+			add_filter( 'bp_member_default_component', [ __CLASS__, 'default_tab' ], 20 );
+			add_action( 'bp_setup_nav', [ __CLASS__, 'first_tab' ], 120 );
+			add_filter( 'get_pagenum_link', [ __CLASS__, 'page_link' ] );
+		}
+
 		if ( ! apply_filters( 'spd_bp_profile_tab_trim', true ) ) {
 			return;
 		}
 		add_filter( 'rtcl_bp_show_logout_nav', '__return_false', 20 );
 		add_filter( 'rtcl_bp_listings_subnav_items', [ __CLASS__, 'subnav_items' ], 20, 3 );
+	}
+
+	/**
+	 * Open a profile on its Listings tab. Runs before BuddyBoss builds the tabs, so it checks the same
+	 * conditions as hide_empty_tab() instead of looking for the tab.
+	 *
+	 * @param mixed $component Default tab slug.
+	 *
+	 * @return mixed
+	 */
+	public static function default_tab( $component ) {
+		// rtcl-buddyboss adds the tab; without it the profile would open on nothing.
+		if ( ! function_exists( 'RtclBBoss' ) || ! function_exists( 'bp_displayed_user_id' ) || ! bp_displayed_user_id() ) {
+			return $component;
+		}
+		// Hidden by the admin in BuddyBoss' profile navigation settings.
+		$hidden = function_exists( 'bp_nouveau_get_appearance_settings' ) ? bp_nouveau_get_appearance_settings( 'user_nav_hide' ) : [];
+		if ( is_array( $hidden ) && in_array( 'listings', $hidden, true ) ) {
+			return $component;
+		}
+
+		return self::is_tab_empty() ? $component : 'listings';
+	}
+
+	/**
+	 * Listings as the first tab, so the open tab is not hidden in the "more" menu. A tab order that
+	 * includes Listings, saved in BuddyBoss' settings, still wins.
+	 *
+	 * @return void
+	 */
+	public static function first_tab() {
+		$nav = function_exists( 'buddypress' ) && isset( buddypress()->members->nav ) ? buddypress()->members->nav : null;
+		if ( $nav && $nav->get_primary( [ 'slug' => 'listings' ], false ) ) {
+			$nav->edit_nav( [ 'position' => 1 ], 'listings' );
+		}
+	}
+
+	/**
+	 * Page links on the bare profile address: /members/<name>/page/2/ does not exist, the tab's own does.
+	 *
+	 * @param string $link Page link.
+	 *
+	 * @return string
+	 */
+	public static function page_link( $link ) {
+		if ( ! is_string( $link ) || ! function_exists( 'bp_is_user' ) || ! bp_is_user() || ! bp_is_current_component( 'listings' ) ) {
+			return $link;
+		}
+		$root = bp_displayed_user_domain();
+
+		return 0 === strpos( $link, $root . 'page/' ) ? $root . 'listings/' . substr( $link, strlen( $root ) ) : $link;
 	}
 
 	/**
@@ -155,14 +216,23 @@ final class ProfileListingsTab {
 	 * @return void
 	 */
 	public static function hide_empty_tab() {
-		if ( ! function_exists( 'bp_core_remove_nav_item' ) || ! self::is_other_member_view() ) {
-			return;
+		if ( function_exists( 'bp_core_remove_nav_item' ) && self::is_tab_empty() ) {
+			bp_core_remove_nav_item( 'listings' );
+		}
+	}
+
+	/**
+	 * Is there nothing of this member that the viewer may see on the Listings tab?
+	 *
+	 * @return bool
+	 */
+	private static function is_tab_empty() {
+		if ( ! self::is_other_member_view() ) {
+			return false;
 		}
 		$owner = absint( bp_displayed_user_id() );
-		if ( ! AccountType::is_staff( $owner ) && self::has_published_listing( $owner ) ) {
-			return;
-		}
-		bp_core_remove_nav_item( 'listings' );
+
+		return AccountType::is_staff( $owner ) || ! self::has_published_listing( $owner );
 	}
 
 	/**
