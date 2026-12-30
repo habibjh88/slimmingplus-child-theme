@@ -4,11 +4,15 @@
  *
  * Shown to a professional who looks at their own list and owns no listing at all. A filter or search
  * without results does not count as empty. The card takes the place of CL's search form and
- * "No listing found." text. Community members, staff and other people's lists are unchanged.
+ * "No listing found." text. Staff and other people's lists are unchanged.
+ *
+ * A community member (who can't add listings) gets a "Become a professional" panel in the same place.
+ * Its button posts to the join page; ProfessionalJoin checks the nonce and switches the account.
  *
  * Display only: it changes no data and handles no request.
  *
- * Off switch: add_filter( 'spd_empty_listings_card', '__return_false' );
+ * Off switches: add_filter( 'spd_empty_listings_card', '__return_false' ); (both)
+ *               add_filter( 'spd_become_professional_panel', '__return_false' ); (the panel only)
  *
  * @package SlimmingPlus\Directory
  */
@@ -48,11 +52,18 @@ final class EmptyListings {
 		if ( ! $user_id || ! $query instanceof \WP_Query || $query->post_count || absint( $query->get( 'author' ) ) !== $user_id ) {
 			return;
 		}
-		if ( ! AccountType::is_professional( $user_id ) || AccountType::is_staff( $user_id )
-			|| ! AccountType::can_list( $user_id ) || UpgradeCta::user_has_listing( $user_id ) ) {
+		if ( AccountType::is_staff( $user_id ) || UpgradeCta::user_has_listing( $user_id ) ) {
 			return;
 		}
 		$links = ProfessionalJoin::listing_links();
+		if ( ! AccountType::can_list( $user_id ) ) {
+			self::render_become( $user_id, $links['listings'] );
+
+			return;
+		}
+		if ( ! AccountType::is_professional( $user_id ) ) {
+			return;
+		}
 		if ( '' === $links['form'] ) {
 			return;
 		}
@@ -65,6 +76,42 @@ final class EmptyListings {
 			[
 				'form'     => $links['form'],
 				'listings' => $links['listings'],
+			]
+		);
+	}
+
+	/**
+	 * "Become a professional" panel for a community member. Nothing when they can't switch here.
+	 *
+	 * @param int    $user_id  Current user.
+	 * @param string $listings URL of the directory, or ''.
+	 *
+	 * @return void
+	 */
+	private static function render_become( $user_id, $listings ) {
+		/**
+		 * Whether community members get the "Become a professional" panel on their empty Listings page.
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		if ( ! apply_filters( 'spd_become_professional_panel', true ) || AccountType::is_professional( $user_id ) ) {
+			return;
+		}
+		// The join page handles the form: it must exist, be switched on and accept this user.
+		if ( ! ProfessionalJoin::available()
+			/** This filter is documented in src/Users/ProfessionalJoin.php */
+			|| ! apply_filters( 'spd_can_become_professional', true, $user_id ) ) {
+			return;
+		}
+
+		wp_enqueue_style( 'spd-become-professional', SPD_URL . 'assets/css/become-professional.css', [], SPD_VERSION );
+		load_template(
+			SPD_PATH . 'templates/become-professional.php',
+			false,
+			[
+				'action'   => ProfessionalJoin::url(),
+				'nonce'    => wp_create_nonce( 'spd_become_professional_' . $user_id ),
+				'listings' => $listings,
 			]
 		);
 	}
