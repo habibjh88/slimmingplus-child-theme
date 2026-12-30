@@ -6,7 +6,7 @@
 
 .spd-mreport {
 	--spd-mr-text: var(--bb-headings-color, #122b46);
-	--spd-mr-muted: var(--bb-alternate-text-color, #6b7280);
+	--spd-mr-muted: #5a6b7d;
 	--spd-mr-border: var(--bb-content-border-color, #e7e9ec);
 	--spd-mr-soft: #f6f8fa;
 	--spd-mr-primary: var(--bb-primary-color, #0078c8);
@@ -26,8 +26,29 @@
 	box-sizing: border-box;
 }
 
+/* CL's account CSS pulls this block 10px past the other dashboard cards and sets the padding to 0 10px. */
+.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-membership-statistics-report:has(> .spd-mreport) {
+	margin: 10px 0 0;
+}
+
+/* The listing totals above already have 10px of their own; the plain user card (community member) has not. */
+.rtcl-MyAccount-wrap .rtcl-MyAccount-content .rtcl-user-info + .rtcl-membership-statistics-report:has(> .spd-mreport) {
+	margin-top: 20px;
+}
+
+body .rtcl-MyAccount-wrap .rtcl-MyAccount-content .membership-statistic-report-outer.spd-mreport.spd-mreport {
+	max-width: 100%;
+	padding: 24px;
+}
+
+body.rtcl-account .rtcl-MyAccount-wrap .rtcl-MyAccount-content .spd-mreport.spd-mreport {
+	border-color: transparent;
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(16, 24, 40, .1);
+}
+
 /* Inside the BuddyBoss Listings tab the content area already is the white card: no box in a box. */
-body.bp-user .rtcl-MyAccount-content .spd-mreport {
+body.bp-user .rtcl-MyAccount-wrap .rtcl-MyAccount-content .membership-statistic-report-outer.spd-mreport.spd-mreport {
 	padding: 4px 0 0;
 	border: 0;
 	border-radius: 0;
@@ -93,16 +114,11 @@ body.bp-user .rtcl-MyAccount-content .spd-mreport {
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 12px 24px;
-	padding: 18px 20px;
+	gap: 12px 16px;
+	padding: 20px;
 	background: linear-gradient(135deg, #f2f8fd 0%, #f8fbfe 100%);
 	border: 1px solid #d6e7f5;
 	border-radius: var(--spd-mr-radius);
-}
-
-.spd-mreport--free .spd-mreport__plan {
-	background: var(--spd-mr-soft);
-	border-color: var(--spd-mr-border);
 }
 
 .spd-mreport--expired .spd-mreport__plan {
@@ -110,7 +126,25 @@ body.bp-user .rtcl-MyAccount-content .spd-mreport {
 	border-color: #f5dcc0;
 }
 
+.spd-mreport__icon {
+	display: flex;
+	flex: 0 0 48px;
+	align-items: center;
+	justify-content: center;
+	height: 48px;
+	color: var(--spd-mr-primary);
+	background: #fff;
+	border: 1px solid #d6e7f5;
+	border-radius: 12px;
+}
+
+.spd-mreport--expired .spd-mreport__icon {
+	color: #b54708;
+	border-color: #f5dcc0;
+}
+
 .spd-mreport__plan-main {
+	flex: 1 1 0;
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
@@ -190,7 +224,7 @@ body.bp-user .rtcl-MyAccount-content .spd-mreport {
 
 .spd-mreport__stats {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 	gap: 12px;
 }
 
@@ -264,23 +298,68 @@ body.bp-user .rtcl-MyAccount-content .spd-mreport {
 
 /* ---------- Note ---------- */
 
+.spd-mreport__more {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
 .spd-mreport.spd-mreport .spd-mreport__note {
 	margin: 0;
-	padding: 12px 16px;
-	font-size: 14px;
+	font-size: 15px;
 	line-height: 1.55;
 	color: var(--spd-mr-muted);
-	background: var(--spd-mr-soft);
-	border-radius: 8px;
+}
+
+.spd-mreport.spd-mreport .spd-mreport__benefits {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.spd-mreport.spd-mreport .spd-mreport__benefit {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	line-height: 1.4;
+	list-style: none;
+	color: var(--spd-mr-text);
+}
+
+.spd-mreport__benefit svg {
+	flex: none;
+	color: #067647;
 }
 
 /* ---------- Narrow ---------- */
 
 @container (max-width: 520px) {
-	.spd-mreport__head,
-	.spd-mreport__plan {
+	.spd-mreport__head {
 		flex-direction: column;
 		align-items: stretch;
+	}
+
+	.spd-mreport__plan-meta {
+		flex: 1 0 100%;
+		justify-content: space-between;
+		padding-top: 12px;
+		border-top: 1px solid #d6e7f5;
+	}
+
+	.spd-mreport--expired .spd-mreport__plan-meta {
+		border-top-color: #f5dcc0;
+	}
+
+	.spd-mreport.spd-mreport .spd-mreport__benefits {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px 12px;
 	}
 
 	.spd-mreport .spd-mreport__button {
@@ -305,7 +384,12 @@ body.bp-user .rtcl-MyAccount-content .spd-mreport {
 }
 
 @media (max-width: 480px) {
-	.spd-mreport {
+	.spd-mreport,
+	body .rtcl-MyAccount-wrap .rtcl-MyAccount-content .membership-statistic-report-outer.spd-mreport.spd-mreport {
 		padding: 16px;
+	}
+
+	body.bp-user .rtcl-MyAccount-wrap .rtcl-MyAccount-content .membership-statistic-report-outer.spd-mreport.spd-mreport {
+		padding: 4px 0 0;
 	}
 }

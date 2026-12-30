@@ -101,6 +101,15 @@ $spd_button_label = [
 	'expired' => __( 'Renew your plan', 'slimming-plus' ),
 ];
 
+// What a paid plan adds to the listing (shown without a plan and after it has run out).
+$spd_benefits = [
+	__( 'Full bio', 'slimming-plus' ),
+	__( 'Services', 'slimming-plus' ),
+	__( 'Qualifications', 'slimming-plus' ),
+	__( 'More photos', 'slimming-plus' ),
+	__( 'Video', 'slimming-plus' ),
+];
+
 wp_enqueue_style( 'spd-membership-report' );
 ?>
 <section class="membership-statistic-report-outer spd-mreport spd-mreport--<?php echo esc_attr( $spd_state ); ?>">
@@ -115,6 +124,9 @@ wp_enqueue_style( 'spd-membership-report' );
 	</header>
 
 	<div class="spd-mreport__plan">
+		<span class="spd-mreport__icon" aria-hidden="true">
+			<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>
+		</span>
 		<div class="spd-mreport__plan-main">
 			<span class="spd-mreport__eyebrow"><?php esc_html_e( 'Current plan', 'slimming-plus' ); ?></span>
 			<span class="spd-mreport__plan-name"><?php echo esc_html( $spd_plan_name ); ?></span>
@@ -186,12 +198,22 @@ wp_enqueue_style( 'spd-membership-report' );
 	<?php endif; ?>
 
 	<?php if ( 'active' !== $spd_state ) : ?>
-		<p class="spd-mreport__note">
-			<?php
-			echo 'expired' === $spd_state
-				? esc_html__( 'Your listing shows the free details only. Nothing you entered has been deleted: renew to show it all again.', 'slimming-plus' )
-				: esc_html__( 'Upgrade to show your full bio, services, qualifications, more photos and video on your listing.', 'slimming-plus' );
-			?>
-		</p>
+		<div class="spd-mreport__more">
+			<p class="spd-mreport__note">
+				<?php
+				echo 'expired' === $spd_state
+					? esc_html__( 'Your listing shows the free details only. Nothing you entered has been deleted: renew to show it all again.', 'slimming-plus' )
+					: esc_html__( 'Upgrade to show more on your listing:', 'slimming-plus' );
+				?>
+			</p>
+			<ul class="spd-mreport__benefits">
+				<?php foreach ( $spd_benefits as $spd_benefit ) : ?>
+					<li class="spd-mreport__benefit">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+						<?php echo esc_html( $spd_benefit ); ?>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
 	<?php endif; ?>
 </section>
