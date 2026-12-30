@@ -3,9 +3,10 @@
  * Elementor widget "Login and registration": the whole visitors' home page (client 2026-12-30:
  * "very simple, like Facebook.com": login and registration only, no scrolling).
  *
- * Wide screens: logo, one line of text and the login on the left, the registration form on the right.
- * Small screens: one of the two at a time, with a "Log in" / "Create account" switch. The switch is
- * made of links, so it also works without JavaScript (assets/js/join.js only saves the page load).
+ * Wide screens: logo and form on the white left half, a welcome panel in the brand colours on the
+ * right. Small screens: the form, with the welcome panel under the login while there is room for it.
+ * The login shows first; "Create an account" swaps in the registration form. The swap is made of
+ * links, so it also works without JavaScript (assets/js/join.js only saves the page load).
  *
  * The login posts to wp-login.php (WordPress checks it, CleanLogin picks the next page). The
  * registration form belongs to Users\CommunityJoin; without it only the login shows.
@@ -89,7 +90,7 @@ final class LoginRegisterWidget extends Widget_Base {
 	protected function register_controls() {
 		$types = AccountType::types();
 
-		$this->start_controls_section( 'section_brand', [ 'label' => __( 'Logo and text', 'slimming-plus' ) ] );
+		$this->start_controls_section( 'section_brand', [ 'label' => __( 'Logo', 'slimming-plus' ) ] );
 		$this->add_control(
 			'logo',
 			[
@@ -98,7 +99,20 @@ final class LoginRegisterWidget extends Widget_Base {
 				'description' => __( 'Empty: the logo from the theme options.', 'slimming-plus' ),
 			]
 		);
-		$this->text_control( 'tagline', __( 'Text under the logo', 'slimming-plus' ), __( 'Healthier living, together.', 'slimming-plus' ) );
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_welcome', [ 'label' => __( 'Welcome panel', 'slimming-plus' ) ] );
+		$this->text_control( 'welcome_title', __( 'Title', 'slimming-plus' ), __( 'Welcome to Slimming Plus', 'slimming-plus' ) );
+		$this->text_control( 'welcome_text', __( 'Text', 'slimming-plus' ), __( 'A welcoming community bringing people and professionals together to share support, inspiration and advice for healthier living.', 'slimming-plus' ), Controls_Manager::TEXTAREA );
+		$this->add_control(
+			'welcome_image',
+			[
+				'label'       => __( 'Picture', 'slimming-plus' ),
+				'type'        => Controls_Manager::MEDIA,
+				'description' => __( 'Empty: the plus tiles from the logo.', 'slimming-plus' ),
+				'selectors'   => [ '{{WRAPPER}} .spd-home' => '--spd-h-art: url("{{URL}}");' ],
+			]
+		);
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_login', [ 'label' => __( 'Login', 'slimming-plus' ) ] );
@@ -108,6 +122,7 @@ final class LoginRegisterWidget extends Widget_Base {
 		$this->text_control( 'login_remember', __( 'Tick box', 'slimming-plus' ), __( 'Remember me', 'slimming-plus' ) );
 		$this->text_control( 'login_button', __( 'Button', 'slimming-plus' ), __( 'Log in', 'slimming-plus' ) );
 		$this->text_control( 'login_lost', __( 'Password link', 'slimming-plus' ), __( 'Forgotten password?', 'slimming-plus' ) );
+		$this->text_control( 'login_prompt', __( 'Text above the registration button', 'slimming-plus' ), __( 'New to Slimming Plus?', 'slimming-plus' ) );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_register', [ 'label' => __( 'Registration', 'slimming-plus' ) ] );
@@ -119,6 +134,7 @@ final class LoginRegisterWidget extends Widget_Base {
 		$this->text_control( 'professional_text', __( 'Professional: explanation', 'slimming-plus' ), $types[ AccountType::PROFESSIONAL ]['text'], Controls_Manager::TEXTAREA );
 		$this->text_control( 'register_button', __( 'Button', 'slimming-plus' ), __( 'Create account', 'slimming-plus' ) );
 		$this->text_control( 'register_note', __( 'Text under the button', 'slimming-plus' ), __( 'We will e-mail you a link to confirm your address.', 'slimming-plus' ) );
+		$this->text_control( 'register_prompt', __( 'Text before the login link', 'slimming-plus' ), __( 'Already have an account?', 'slimming-plus' ) );
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -128,8 +144,8 @@ final class LoginRegisterWidget extends Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
-		$this->color_control( 'color_background', __( 'Page background', 'slimming-plus' ), '--spd-h-background' );
-		$this->color_control( 'color_panel', __( 'Registration panel', 'slimming-plus' ), '--spd-h-panel' );
+		$this->color_control( 'color_background', __( 'Form side', 'slimming-plus' ), '--spd-h-background' );
+		$this->color_control( 'color_panel', __( 'Welcome panel', 'slimming-plus' ), '--spd-h-panel' );
 		$this->color_control( 'color_heading', __( 'Headings and labels', 'slimming-plus' ), '--spd-j-heading' );
 		$this->color_control( 'color_button', __( 'Buttons', 'slimming-plus' ), '--spd-h-button' );
 		$this->color_control( 'color_button_hover', __( 'Buttons (hover)', 'slimming-plus' ), '--spd-h-button-hover' );

@@ -15,15 +15,20 @@ $spd_register = $args['register'];
 $spd_view     = $args['view'];
 $spd_open     = $spd_register && '' !== $spd_view ? 'register' : 'login';
 $spd_home     = home_url( '/' );
+$spd_join_url = add_query_arg( 'join', 'now', $spd_home );
+$spd_links    = isset( $spd_register['links'] ) && is_array( $spd_register['links'] ) ? $spd_register['links'] : [];
+$spd_legal    = [];
+if ( ! empty( $spd_links['terms'] ) ) {
+	$spd_legal[ $spd_links['terms'] ] = __( 'Terms and Conditions', 'slimming-plus' );
+}
+if ( ! empty( $spd_links['privacy'] ) ) {
+	$spd_legal[ $spd_links['privacy'] ] = __( 'Privacy policy', 'slimming-plus' );
+}
 ?>
-<div class="spd-join spd-home<?php echo $spd_register ? '' : ' spd-home--login-only'; ?>" data-spd-view="<?php echo esc_attr( $spd_open ); ?>">
-	<div class="spd-home__inner">
-		<div class="spd-home__brand">
+<div class="spd-join spd-home" data-spd-view="<?php echo esc_attr( $spd_open ); ?>">
+	<div class="spd-home__main">
+		<div class="spd-home__inner">
 			<?php echo $args['logo']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped in LoginRegisterWidget::logo_html(). ?>
-			<?php if ( '' !== $spd_text( 'tagline' ) ) : ?>
-				<h1 class="spd-home__tagline"><?php echo esc_html( $spd_text( 'tagline' ) ); ?></h1>
-			<?php endif; ?>
-		</div>
 
 		<?php if ( $args['signed_in'] ) : ?>
 			<div class="spd-home__login">
@@ -31,13 +36,6 @@ $spd_home     = home_url( '/' );
 				<a class="button spd-join__button" href="<?php echo esc_url( $spd_home ); ?>"><?php esc_html_e( 'Go to the community', 'slimming-plus' ); ?></a>
 			</div>
 		<?php else : ?>
-			<?php if ( $spd_register ) : ?>
-				<nav class="spd-home__switch" aria-label="<?php esc_attr_e( 'Log in or create an account', 'slimming-plus' ); ?>">
-					<a href="<?php echo esc_url( $spd_home ); ?>" data-spd-open="login" <?php echo 'login' === $spd_open ? 'aria-current="true"' : ''; ?>><?php echo esc_html( $spd_text( 'login_title' ) ); ?></a>
-					<a href="<?php echo esc_url( add_query_arg( 'join', 'now', $spd_home ) ); ?>" data-spd-open="register" <?php echo 'register' === $spd_open ? 'aria-current="true"' : ''; ?>><?php echo esc_html( $spd_text( 'register_title' ) ); ?></a>
-				</nav>
-			<?php endif; ?>
-
 			<section class="spd-home__login" aria-label="<?php echo esc_attr( $spd_text( 'login_title' ) ); ?>">
 				<h2 class="spd-join__title"><?php echo esc_html( $spd_text( 'login_title' ) ); ?></h2>
 				<form method="post" action="<?php echo esc_url( site_url( 'wp-login.php', 'login_post' ) ); ?>" class="spd-home__form">
@@ -59,6 +57,19 @@ $spd_home     = home_url( '/' );
 					</div>
 					<button type="submit" class="spd-join__button"><?php echo esc_html( $spd_text( 'login_button' ) ); ?></button>
 				</form>
+				<?php if ( $spd_register ) : ?>
+					<?php if ( '' !== $spd_text( 'login_prompt' ) ) : ?>
+						<p class="spd-home__divider"><span><?php echo esc_html( $spd_text( 'login_prompt' ) ); ?></span></p>
+					<?php endif; ?>
+					<a class="spd-home__create" href="<?php echo esc_url( $spd_join_url ); ?>" data-spd-open="register"><?php echo esc_html( $spd_text( 'register_title' ) ); ?></a>
+				<?php endif; ?>
+				<?php if ( $spd_legal ) : ?>
+					<p class="spd-home__legal">
+						<?php foreach ( $spd_legal as $spd_url => $spd_label ) : ?>
+							<a href="<?php echo esc_url( $spd_url ); ?>"><?php echo esc_html( $spd_label ); ?></a>
+						<?php endforeach; ?>
+					</p>
+				<?php endif; ?>
 			</section>
 
 			<?php if ( $spd_register ) : ?>
@@ -70,15 +81,31 @@ $spd_home     = home_url( '/' );
 							<p><?php esc_html_e( 'We have sent you an e-mail. Click the link in it to open your account. The link works for 24 hours.', 'slimming-plus' ); ?></p>
 							<p class="spd-join__muted">
 								<?php esc_html_e( 'No e-mail after a few minutes? Check your spam folder, or', 'slimming-plus' ); ?>
-								<a href="<?php echo esc_url( add_query_arg( 'join', 'now', $spd_home ) ); ?>"><?php esc_html_e( 'fill in the form again', 'slimming-plus' ); ?></a>.
+								<a href="<?php echo esc_url( $spd_join_url ); ?>"><?php esc_html_e( 'fill in the form again', 'slimming-plus' ); ?></a>.
 							</p>
 						</div>
 					<?php else : ?>
 						<h2 class="spd-join__title"><?php echo esc_html( $spd_text( 'register_title' ) ); ?></h2>
 						<?php load_template( SPD_PATH . 'templates/registration-form.php', false, $spd_register ); ?>
 					<?php endif; ?>
+					<p class="spd-home__back">
+						<?php echo esc_html( $spd_text( 'register_prompt' ) ); ?>
+						<a href="<?php echo esc_url( $spd_home ); ?>" data-spd-open="login"><?php echo esc_html( $spd_text( 'login_title' ) ); ?></a>
+					</p>
 				</section>
 			<?php endif; ?>
 		<?php endif; ?>
+		</div>
+	</div>
+
+	<div class="spd-home__welcome">
+		<div class="spd-home__words">
+			<?php if ( '' !== $spd_text( 'welcome_title' ) ) : ?>
+				<h1 class="spd-home__title"><?php echo esc_html( $spd_text( 'welcome_title' ) ); ?></h1>
+			<?php endif; ?>
+			<?php if ( '' !== $spd_text( 'welcome_text' ) ) : ?>
+				<p><?php echo esc_html( $spd_text( 'welcome_text' ) ); ?></p>
+			<?php endif; ?>
+		</div>
 	</div>
 </div>

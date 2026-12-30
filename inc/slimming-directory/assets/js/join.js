@@ -32,7 +32,7 @@
 		update();
 	} );
 
-	// Home page on small screens: switch between the login and the registration form. Without this
+	// Home page: switch between the login and the registration form. Without this
 	// script the two links reload the page with the other form open.
 	document.querySelectorAll( '.spd-home' ).forEach( function ( home ) {
 		var links = home.querySelectorAll( '[data-spd-open]' );
@@ -40,13 +40,12 @@
 			link.addEventListener( 'click', function ( event ) {
 				event.preventDefault();
 				home.setAttribute( 'data-spd-view', link.getAttribute( 'data-spd-open' ) );
-				links.forEach( function ( other ) {
-					if ( other === link ) {
-						other.setAttribute( 'aria-current', 'true' );
-					} else {
-						other.removeAttribute( 'aria-current' );
-					}
-				} );
+				// The link just used is hidden now: move on to the first field of the form that shows.
+				var field = home.querySelector( '.spd-home__' + link.getAttribute( 'data-spd-open' ) + ' input:not([type="hidden"])' );
+				if ( field ) {
+					field.focus( { preventScroll: true } );
+				}
+				window.scrollTo( 0, 0 );
 			} );
 		} );
 	} );
