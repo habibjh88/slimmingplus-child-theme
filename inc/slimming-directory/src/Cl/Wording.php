@@ -9,6 +9,10 @@
  *   "No category found" (listing form)                 → "No profession found"
  *   "You have 1 free ads." (Store, My Listings)        → "You have 1 free listing."
  *   "You have 5 regular ads." (Store, My Listings)     → "You have 5 regular listings."
+ *   "1 Regular Ads" (Store, package cards)             → "Regular listings: 1"
+ *   "1 Featured Ads" (Store, package cards)            → "Featured listings: 1"
+ *   "Remaining ads" (Store, promotion cards)           → "Listings left"
+ *   "Ads" (Store, package summary on orders, e-mails)  → "Listings"
  *   Stripe's default checkout text (Pro)               → "Your card details go straight to Stripe…"
  *   "Classified Listings Archive" (Yoast archive title) → "Find a professional"
  *
@@ -55,6 +59,7 @@ final class Wording {
 		}
 
 		add_filter( 'gettext_classified-listing', [ __CLASS__, 'gettext' ], 10, 2 );
+		add_filter( 'gettext_classified-listing-store', [ __CLASS__, 'store_gettext' ], 10, 2 );
 		add_filter( 'rtcl_single_listing_email_button_text', [ __CLASS__, 'email_button' ] );
 		add_filter( 'rtcl_fb_localized_public_strings', [ __CLASS__, 'form_strings' ] );
 		add_filter( 'rtcl_remaining_free_ads_success_text', [ __CLASS__, 'free_listings_left' ], 10, 2 );
@@ -89,6 +94,39 @@ final class Wording {
 	public static function gettext( $translation, $text ) {
 		if ( 'Related Listing' === $text ) {
 			return __( 'Similar professionals', 'slimming-plus' );
+		}
+
+		return $translation;
+	}
+
+	/**
+	 * Store's package cards and package summaries. The number stands after the words, because the
+	 * count is not known here and "1 regular listings" would be wrong.
+	 *
+	 * @param string $translation Translated text.
+	 * @param string $text        Original text.
+	 *
+	 * @return string
+	 */
+	public static function store_gettext( $translation, $text ) {
+		// Only Store's own text; a translation or another filter's text is kept.
+		if ( $translation !== $text ) {
+			return $translation;
+		}
+
+		switch ( $text ) {
+			case 'Unlimited Regular Ads':
+				return __( 'Unlimited regular listings', 'slimming-plus' );
+			case '%d Regular Ads':
+				/* translators: %d: number of regular listings in the package. */
+				return __( 'Regular listings: %d', 'slimming-plus' );
+			case '%1$d %2$s Ads':
+				/* translators: 1: number of listings, 2: promotion name, e.g. Featured. */
+				return __( '%2$s listings: %1$d', 'slimming-plus' );
+			case 'Remaining ads':
+				return __( 'Listings left', 'slimming-plus' );
+			case 'Ads':
+				return __( 'Listings', 'slimming-plus' );
 		}
 
 		return $translation;
