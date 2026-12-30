@@ -8,6 +8,8 @@
  *
  * A community member (who can't add listings) gets a "Become a professional" panel in the same place.
  * Its button posts to the join page; ProfessionalJoin checks the nonce and switches the account.
+ * The listing form page shows them the same panel instead of CL's "no permission" bar; the form itself
+ * is not run at all (ListingAccess still refuses their form requests).
  *
  * Display only: it changes no data and handles no request.
  *
@@ -39,6 +41,33 @@ final class EmptyListings {
 			return;
 		}
 		add_action( 'rtcl_my_account_after_my_listing', [ __CLASS__, 'render' ] );
+		add_filter( 'pre_do_shortcode_tag', [ __CLASS__, 'form_page' ], 10, 2 );
+	}
+
+	/**
+	 * Listing form page of a community member: the panel in place of the form.
+	 *
+	 * @param mixed  $output Output so far, false to run the shortcode.
+	 * @param string $tag    Shortcode name.
+	 *
+	 * @return mixed
+	 */
+	public static function form_page( $output, $tag ) {
+		/** This filter is documented in Classified Listing (app/Controllers/Shortcodes.php) */
+		if ( false !== $output || apply_filters( 'rtcl_listing_form_shortcode_tag', 'rtcl_listing_form' ) !== $tag ) {
+			return $output;
+		}
+		$user_id = get_current_user_id();
+		/** This filter is documented in src/Users/ListingAccess.php */
+		if ( ! $user_id || AccountType::can_list( $user_id ) || ! apply_filters( 'spd_listing_access', true ) ) {
+			return $output;
+		}
+		ob_start();
+		self::render_become( $user_id, ProfessionalJoin::listing_links()['listings'] );
+		$panel = trim( (string) ob_get_clean() );
+
+		// Nothing to offer (panel or join page off): CL's own message.
+		return '' === $panel ? $output : '<div class="spd-become-page">' . $panel . '</div>';
 	}
 
 	/**
@@ -90,7 +119,7 @@ final class EmptyListings {
 	 */
 	private static function render_become( $user_id, $listings ) {
 		/**
-		 * Whether community members get the "Become a professional" panel on their empty Listings page.
+		 * Whether community members get the "Become a professional" panel (empty Listings page, listing form page).
 		 *
 		 * @param bool $enabled Default true.
 		 */

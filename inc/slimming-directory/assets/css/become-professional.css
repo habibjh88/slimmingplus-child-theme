@@ -135,6 +135,14 @@
 .spd-become .spd-become__other a:hover {
 	color: var(--spd-b-heading);
 }
+/* Listing form page: no card around it there, so it gets the one My Listings has. */
+.spd-become-page {
+	background: #fff;
+	border: 1px solid #e3e8ee;
+	border-radius: 16px;
+	margin: 0 0 40px;
+	padding: 20px;
+}
 @container spd-become (max-width: 559.98px) {
 	.spd-become .spd-become__head {
 		gap: 16px;
@@ -170,6 +178,9 @@
 @media (max-width: 480px) {
 	.spd-become {
 		padding: 6px;
+	}
+	.spd-become-page {
+		padding: 14px;
 	}
 }
 @media (prefers-reduced-motion: reduce) {

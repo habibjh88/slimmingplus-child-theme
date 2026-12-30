@@ -47,6 +47,7 @@ final class Plugin {
 		Cl\PlanGatingSeo::init();
 		Cl\UpgradeCta::init();
 		Cl\PlanPromotions::init();
+		Cl\PromoteButton::init();
 		Cl\EmptyListings::init();
 		Cl\ListingLimit::init();
 		Cl\EmptyResults::init();
