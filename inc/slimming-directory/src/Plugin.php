@@ -47,6 +47,7 @@ final class Plugin {
 		Cl\PlanGatingSeo::init();
 		Cl\UpgradeCta::init();
 		Cl\EmptyListings::init();
+		Cl\EmptyResults::init();
 		Cl\LockedSectionNote::init();
 		Cl\ProfilePage::init();
 		Cl\Wording::init();
@@ -75,6 +76,7 @@ final class Plugin {
 			BuddyBoss\HomeLanding::init();
 			BuddyBoss\CleanLogin::init();
 			BuddyBoss\ProfileListingsTab::init();
+			BuddyBoss\ProfileDirectory::init();
 		}
 	}
 

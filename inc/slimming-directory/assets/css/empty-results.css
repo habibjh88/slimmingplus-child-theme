@@ -1,0 +1,27 @@
+/* Hint and button in CL's empty result box (src/Cl/EmptyResults.php, assets/js/empty-results.js). */
+.rtcl-ajax-listings .spd-empty__hint {
+	color: #5a6b7d;
+	font-size: 15px;
+	line-height: 1.55;
+	margin: 8px auto 20px;
+	max-width: 46ch;
+}
+.rtcl-ajax-listings a.spd-empty__button {
+	background: var(--bb-primary-button-background-regular, #0078c8);
+	border-radius: var(--bb-button-radius, 6px);
+	color: #fff;
+	display: inline-block;
+	font-size: 15px;
+	line-height: 20px;
+	padding: 12px 24px;
+	text-decoration: none;
+}
+.rtcl-ajax-listings a.spd-empty__button:hover,
+.rtcl-ajax-listings a.spd-empty__button:focus {
+	background: var(--bb-primary-button-background-hover, #00548d);
+	color: #fff;
+}
+.rtcl-ajax-listings a.spd-empty__button:focus-visible {
+	outline: 3px solid #00a9e8;
+	outline-offset: 2px;
+}

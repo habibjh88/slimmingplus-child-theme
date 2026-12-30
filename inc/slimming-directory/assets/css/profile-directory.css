@@ -1,0 +1,162 @@
+/* "Professional Directory" panel on member profiles (src/BuddyBoss/ProfileDirectory.php).
+   Scoped to .spd-dirbox. The card and title of the sidebar copy are BuddyBoss' own widget styles.
+   1030 px: below it BuddyBoss moves the profile sidebar under the content, so the compact panel takes over.
+   BuddyBoss has no bold Inter file: the main categories use the 600 file the home page forms ship. */
+@font-face {
+	font-display: swap;
+	font-family: "SPD Inter";
+	font-style: normal;
+	font-weight: 600;
+	src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+.spd-dirbox {
+	--spd-d-heading: var(--bb-headings-color, #001058);
+	--spd-d-accent: var(--bb-primary-color, #0078c8);
+	--spd-d-line: var(--bb-content-border-color, #d6d9dd);
+	color: #465668;
+}
+.spd-dirbox .spd-dirbox__text {
+	font-size: 14px;
+	line-height: 1.5;
+	margin: 0 0 16px;
+}
+.spd-dirbox .spd-dirbox__groups,
+.spd-dirbox .spd-dirbox__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.spd-dirbox .spd-dirbox__groups li {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.spd-dirbox .spd-dirbox__groups .spd-dirbox__group {
+	border-top: 1px solid var(--spd-d-line);
+	padding: 10px 0 12px;
+}
+.spd-dirbox ul a.spd-dirbox__main.spd-dirbox__main,
+.spd-dirbox ul a.spd-dirbox__link.spd-dirbox__link {
+	border-radius: 6px;
+	display: block;
+	letter-spacing: normal;
+	margin: 0 -8px;
+	overflow-wrap: anywhere;
+	padding: 4px 8px;
+	text-decoration: none;
+	transition: background-color 0.15s, color 0.15s;
+}
+.spd-dirbox ul a.spd-dirbox__main.spd-dirbox__main {
+	color: var(--spd-d-heading);
+	font-family: "SPD Inter", Inter, sans-serif;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+.spd-dirbox ul a.spd-dirbox__link.spd-dirbox__link {
+	color: #465668;
+	font-size: 14px;
+	line-height: 1.4;
+}
+.spd-dirbox ul a.spd-dirbox__main.spd-dirbox__main:hover,
+.spd-dirbox ul a.spd-dirbox__link.spd-dirbox__link:hover {
+	background: #edf5fc;
+	color: #005ea0;
+}
+.spd-dirbox a.spd-dirbox__all {
+	background: var(--bb-primary-button-background-regular, #0078c8);
+	border-radius: var(--bb-button-radius, 6px);
+	color: #fff;
+	display: block;
+	font-size: 14px;
+	line-height: 20px;
+	margin-top: 4px;
+	padding: 11px 16px;
+	text-align: center;
+	text-decoration: none;
+	transition: background-color 0.15s;
+}
+.spd-dirbox a.spd-dirbox__all:hover,
+.spd-dirbox a.spd-dirbox__all:focus {
+	background: var(--bb-primary-button-background-hover, #00548d);
+	color: #fff;
+}
+.spd-dirbox a:focus-visible,
+.spd-dirbox .spd-dirbox__summary:focus-visible {
+	outline: 2px solid var(--spd-d-accent);
+	outline-offset: 2px;
+}
+
+/* Compact panel: tablets and phones. */
+.spd-dirbox--compact {
+	background: var(--bb-content-background-color, #fff);
+	border: 1px solid var(--spd-d-line);
+	border-radius: var(--bb-block-radius, 10px);
+	display: none;
+	margin: 0 0 20px;
+	padding: 0;
+}
+.spd-dirbox .spd-dirbox__summary {
+	align-items: center;
+	border-radius: inherit;
+	box-sizing: border-box;
+	color: var(--spd-d-heading);
+	cursor: pointer;
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	list-style: none;
+	min-height: 56px;
+	padding: 14px 20px;
+}
+.spd-dirbox .spd-dirbox__summary::-webkit-details-marker {
+	display: none;
+}
+.spd-dirbox .spd-dirbox__title {
+	font-size: 18px;
+	line-height: 1.4;
+}
+.spd-dirbox .spd-dirbox__arrow {
+	color: var(--spd-d-accent);
+	flex: 0 0 20px;
+	transition: transform 0.15s;
+}
+.spd-dirbox[open] .spd-dirbox__arrow {
+	transform: rotate(180deg);
+}
+.spd-dirbox .spd-dirbox__panel {
+	padding: 0 20px 20px;
+}
+@media (max-width: 1030px) {
+	.spd-dirbox--compact {
+		display: block;
+	}
+	.profile-widget-area .widget_spd_directory {
+		display: none;
+	}
+	.spd-dirbox--compact ul a.spd-dirbox__main.spd-dirbox__main,
+	.spd-dirbox--compact ul a.spd-dirbox__link.spd-dirbox__link {
+		padding-bottom: 10px;
+		padding-top: 10px;
+	}
+}
+@media (min-width: 600px) and (max-width: 1030px) {
+	.spd-dirbox--compact .spd-dirbox__groups {
+		column-gap: 32px;
+		columns: 2;
+	}
+	.spd-dirbox--compact .spd-dirbox__group {
+		break-inside: avoid;
+	}
+	.spd-dirbox--compact a.spd-dirbox__all {
+		display: inline-block;
+		padding-left: 24px;
+		padding-right: 24px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.spd-dirbox a,
+	.spd-dirbox .spd-dirbox__arrow {
+		transition: none;
+	}
+}

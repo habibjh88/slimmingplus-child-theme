@@ -19,7 +19,7 @@ final class Migration {
 	/**
 	 * Bump when steps or their data change, so admins see "setup has pending changes".
 	 */
-	const SETUP_VERSION = '1.43.0';
+	const SETUP_VERSION = '1.44.0';
 
 	const OPTION_VERSION = 'spd_setup_version';
 	const OPTION_LOG     = 'spd_setup_log';
@@ -45,6 +45,7 @@ final class Migration {
 			new Steps\LegalPagesStep(),
 			new Steps\FooterMenusStep(), // After PagesStep and LegalPagesStep: links to their pages.
 			new Steps\PrivateRestApiStep(),
+			new Steps\ProfileDirectoryStep(),
 		];
 
 		/**
