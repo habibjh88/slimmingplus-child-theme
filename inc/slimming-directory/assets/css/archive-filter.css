@@ -12,6 +12,48 @@
 }
 
 /*
+ * Checkbox rows. BuddyBoss' ".widget label" rule turns CL's flex labels into inline blocks with a 15 px bottom
+ * margin: long names wrapped under the checkbox and the rows were unevenly spaced. The checkbox stays on the
+ * first line, long names wrap beside it, and the list gap alone sets the distance between rows.
+ */
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-ajax-filter-data,
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-ajax-filter-data-item {
+	row-gap: 14px;
+}
+
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-ajax-filter-item .rtcl-ajax-filter-data .rtcl-ajax-filter-data-item .rtcl-ajax-filter-diiWrap {
+	align-items: flex-start;
+	min-height: 0;
+}
+
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-ajax-filter-diiWrap .rtcl-load-sub-list {
+	margin-top: -2px;
+	margin-bottom: -2px;
+}
+
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-filter-checkbox-item label.rtcl-filter-checkbox-label {
+	display: flex;
+	align-items: flex-start;
+	margin: 0;
+}
+
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-filter-checkbox-item label.rtcl-filter-checkbox-label::before {
+	align-self: flex-start;
+	margin-top: 1px;
+}
+
+/* Tick: centred in the checkbox, not in the whole (possibly two-line) label. */
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-filter-checkbox-item label.rtcl-filter-checkbox-label::after {
+	top: 4px;
+	margin-top: 0;
+}
+
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-filter-checkbox-text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/*
  * "Show All" on category, location and tag pages. CL's script adds it after the padded filter content,
  * so it touched the card's edge. Same inset as the content above it, same look as CL's "show more" link.
  */
