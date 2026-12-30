@@ -21,7 +21,8 @@
  *    head on CL account pages and the BuddyBoss profile Listings tab (the template also enqueues it).
  *
  * 4. Filter sidebar (assets/css/archive-filter.css, directory archives with a widget in CL's archive
- *    area): one flat card, without the inner shadow and the doubled padding.
+ *    area): one flat card, without the inner shadow and the doubled padding. Up to 1030 px (tablets)
+ *    the filter sits behind CL's "Show Filter" bar, as on phones, and the results use the full width.
  *
  * Display only: no request input, no writes.
  *
