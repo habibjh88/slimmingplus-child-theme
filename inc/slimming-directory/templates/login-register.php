@@ -84,7 +84,6 @@ if ( ! empty( $spd_links['privacy'] ) ) {
 				<section class="spd-home__register" aria-label="<?php echo esc_attr( $spd_text( 'register_title' ) ); ?>">
 					<?php if ( 'sent' === $spd_view ) : ?>
 						<div class="spd-home__sent" role="status">
-							<span class="spd-join__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></span>
 							<h2 class="spd-join__title"><?php esc_html_e( 'Check your inbox', 'slimming-plus' ); ?></h2>
 							<p><?php esc_html_e( 'We have sent you an e-mail. Click the link in it to open your account. The link works for 24 hours.', 'slimming-plus' ); ?></p>
 							<p class="spd-join__muted">

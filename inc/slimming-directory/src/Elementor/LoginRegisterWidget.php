@@ -20,6 +20,7 @@ namespace SlimmingPlus\Directory\Elementor;
 use Elementor\Controls_Manager;
 use Elementor\Utils;
 use Elementor\Widget_Base;
+use SlimmingPlus\Directory\SiteLogo;
 use SlimmingPlus\Directory\Users\AccountType;
 use SlimmingPlus\Directory\Users\CommunityJoin;
 
@@ -269,20 +270,8 @@ final class LoginRegisterWidget extends Widget_Base {
 		if ( Utils::get_placeholder_image_src() === $url ) {
 			$url = '';
 		}
-		if ( ! $id && '' === $url && function_exists( 'buddyboss_theme_get_option' ) ) {
-			$id = absint( buddyboss_theme_get_option( 'logo', 'id' ) );
-		}
-		$attr = [
-			'class'   => 'spd-home__logo',
-			'alt'     => get_bloginfo( 'name', 'display' ),
-			'loading' => 'eager',
-		];
-		$html = $id ? wp_get_attachment_image( $id, 'medium_large', false, $attr ) : '';
-		if ( '' === $html && '' !== $url ) {
-			$html = '<img class="spd-home__logo" src="' . esc_url( $url ) . '" alt="' . esc_attr( $attr['alt'] ) . '">';
-		}
 
-		return '' !== $html ? $html : '<span class="spd-home__name">' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
+		return SiteLogo::html( 'spd-home__logo', 'spd-home__name', $id, $url );
 	}
 
 	/**

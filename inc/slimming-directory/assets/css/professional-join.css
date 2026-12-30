@@ -32,16 +32,20 @@ body:has(.spd-join__card--solo) .entry-header {
 	max-width: 520px;
 	padding: 24px 0 48px;
 }
-.spd-join__badge {
-	align-items: center;
-	background: #e3f0fa;
-	border-radius: 14px;
-	color: #006bb3;
-	display: flex;
-	height: 56px;
-	justify-content: center;
+/* The logo file has empty space around it: the negative margins line it up with the text. */
+.spd-join .spd-join__logo {
+	display: block;
+	height: auto;
+	margin: -14px 0 10px -7px;
+	max-width: 100%;
+	width: 190px;
+}
+.spd-join__name {
+	color: var(--spd-j-heading);
+	display: block;
+	font-size: 20px;
+	font-weight: 600;
 	margin-bottom: 20px;
-	width: 56px;
 }
 .spd-join .spd-join__title {
 	color: var(--spd-j-heading);

@@ -25,6 +25,7 @@ $spd_email    = isset( $spd_values['email'] ) ? (string) $spd_values['email'] : 
 $spd_link = static function ( $key ) use ( $spd_links ) {
 	return isset( $spd_links[ $key ] ) ? (string) $spd_links[ $key ] : '';
 };
+$spd_logo     = \SlimmingPlus\Directory\SiteLogo::html( 'spd-join__logo', 'spd-join__name' );
 $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['password'] : '';
 ?>
 <div class="spd-join">
@@ -101,7 +102,7 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 
 	<?php elseif ( 'sent' === $spd_view ) : ?>
 		<div class="spd-join__card spd-join__card--solo">
-			<span class="spd-join__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></span>
+			<?php echo $spd_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in SiteLogo::html(). ?>
 			<h1 class="spd-join__title"><?php esc_html_e( 'Check your inbox', 'slimming-plus' ); ?></h1>
 			<p><?php esc_html_e( 'We have sent you an e-mail. Click the link in it to open your account. The link works for 24 hours.', 'slimming-plus' ); ?></p>
 			<p class="spd-join__muted">
@@ -112,7 +113,7 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 
 	<?php elseif ( 'expired' === $spd_view ) : ?>
 		<div class="spd-join__card spd-join__card--solo">
-			<span class="spd-join__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+			<?php echo $spd_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in SiteLogo::html(). ?>
 			<h1 class="spd-join__title"><?php esc_html_e( 'This link no longer works', 'slimming-plus' ); ?></h1>
 			<p><?php esc_html_e( 'It was already used, or it is too old. If you have opened your account, sign in. If not, please fill in the form again.', 'slimming-plus' ); ?></p>
 			<p>
@@ -123,7 +124,7 @@ $spd_pw_error = isset( $spd_errors['password'] ) ? (string) $spd_errors['passwor
 
 	<?php elseif ( 'confirm' === $spd_view ) : ?>
 		<div class="spd-join__card spd-join__card--solo">
-			<span class="spd-join__badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+			<?php echo $spd_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in SiteLogo::html(). ?>
 			<h1 class="spd-join__title"><?php esc_html_e( 'Open your account', 'slimming-plus' ); ?></h1>
 			<p><?php esc_html_e( 'Enter the password you chose when you joined. You will be signed in straight away.', 'slimming-plus' ); ?></p>
 			<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form" novalidate>
