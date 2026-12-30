@@ -4,7 +4,7 @@
  * (Elementor\LoginRegisterWidget) and, as a fallback, by community-join.php.
  *
  * Reads everything from $args (CommunityJoin::form_args()): errors, values, types, action, links,
- * nonce, started, min_password; optional texts legend, button, note.
+ * nonce, started, min_password; optional texts legend, button, note; optional placeholders (bool).
  *
  * @package SlimmingPlus\Directory
  */
@@ -63,6 +63,7 @@ $spd_pw_error   = isset( $spd_errors['password'] ) ? (string) $spd_errors['passw
 		<label for="spd_password"><?php esc_html_e( 'Password', 'slimming-plus' ); ?></label>
 		<div class="spd-join__password">
 			<input type="password" id="spd_password" name="spd_password" minlength="<?php echo esc_attr( (string) $spd_min ); ?>" maxlength="128" autocomplete="new-password" required
+				<?php echo ! empty( $args['placeholders'] ) ? 'placeholder="' . esc_attr__( 'Password', 'slimming-plus' ) . '"' : ''; ?>
 				aria-describedby="spd_password_hint<?php echo '' !== $spd_pw_error ? ' spd_password_error' : ''; ?>" <?php echo '' !== $spd_pw_error ? 'aria-invalid="true"' : ''; ?>>
 			<button type="button" class="spd-join__toggle" data-spd-toggle="spd_password" data-show="<?php esc_attr_e( 'Show', 'slimming-plus' ); ?>" data-hide="<?php esc_attr_e( 'Hide', 'slimming-plus' ); ?>" aria-label="<?php esc_attr_e( 'Show password', 'slimming-plus' ); ?>" aria-pressed="false" hidden><?php esc_html_e( 'Show', 'slimming-plus' ); ?></button>
 		</div>

@@ -3,7 +3,8 @@
  * Elementor widget "Login and registration": the whole visitors' home page (client 2026-12-30:
  * "very simple, like Facebook.com": login and registration only, no scrolling).
  *
- * Wide screens: logo and form on the white left half, a welcome panel with the brand artwork on
+ * Wide screens: logo and form on the white left half (laid out like the BuddyBoss sign-in screen:
+ * centred logo, large title, fields with an icon), a welcome panel with the brand artwork on
  * the right. Small screens: the form, with the welcome panel under the login while there is room for it.
  * The login shows first; "Create an account" swaps in the registration form. The swap is made of
  * links, so it also works without JavaScript (assets/js/join.js only saves the page load).
@@ -116,12 +117,13 @@ final class LoginRegisterWidget extends Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_login', [ 'label' => __( 'Login', 'slimming-plus' ) ] );
-		$this->text_control( 'login_title', __( 'Title', 'slimming-plus' ), __( 'Log in', 'slimming-plus' ) );
-		$this->text_control( 'login_user', __( 'First field', 'slimming-plus' ), __( 'E-mail or username', 'slimming-plus' ) );
+		$this->text_control( 'login_title', __( 'Title', 'slimming-plus' ), __( 'Sign in', 'slimming-plus' ) );
+		$this->text_control( 'login_user', __( 'First field', 'slimming-plus' ), __( 'Email Address', 'slimming-plus' ) );
 		$this->text_control( 'login_password', __( 'Second field', 'slimming-plus' ), __( 'Password', 'slimming-plus' ) );
-		$this->text_control( 'login_remember', __( 'Tick box', 'slimming-plus' ), __( 'Remember me', 'slimming-plus' ) );
-		$this->text_control( 'login_button', __( 'Button', 'slimming-plus' ), __( 'Log in', 'slimming-plus' ) );
-		$this->text_control( 'login_lost', __( 'Password link', 'slimming-plus' ), __( 'Forgotten password?', 'slimming-plus' ) );
+		$this->text_control( 'login_remember', __( 'Tick box', 'slimming-plus' ), __( 'Remember Me', 'slimming-plus' ) );
+		$this->text_control( 'login_help', __( 'Help next to the tick box', 'slimming-plus' ), __( 'Stay signed in on this device. Do not use this on a shared computer.', 'slimming-plus' ) );
+		$this->text_control( 'login_button', __( 'Button', 'slimming-plus' ), __( 'Log In', 'slimming-plus' ) );
+		$this->text_control( 'login_lost', __( 'Password link', 'slimming-plus' ), __( 'Forgot Password?', 'slimming-plus' ) );
 		$this->text_control( 'login_prompt', __( 'Text above the registration button', 'slimming-plus' ), __( 'New to Slimming Plus?', 'slimming-plus' ) );
 		$this->end_controls_section();
 
@@ -236,6 +238,8 @@ final class LoginRegisterWidget extends Widget_Base {
 				}
 			}
 			$register['note'] = $text( 'register_note' );
+			// The home page shows the field names inside the fields (the labels stay for screen readers).
+			$register['placeholders'] = true;
 		}
 
 		load_template(

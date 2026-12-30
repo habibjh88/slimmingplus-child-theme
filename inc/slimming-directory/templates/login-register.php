@@ -22,7 +22,7 @@ if ( ! empty( $spd_links['terms'] ) ) {
 	$spd_legal[ $spd_links['terms'] ] = __( 'Terms and Conditions', 'slimming-plus' );
 }
 if ( ! empty( $spd_links['privacy'] ) ) {
-	$spd_legal[ $spd_links['privacy'] ] = __( 'Privacy policy', 'slimming-plus' );
+	$spd_legal[ $spd_links['privacy'] ] = __( 'Privacy Policy', 'slimming-plus' );
 }
 ?>
 <div class="spd-join spd-home" data-spd-view="<?php echo esc_attr( $spd_open ); ?>">
@@ -42,17 +42,22 @@ if ( ! empty( $spd_links['privacy'] ) ) {
 					<input type="hidden" name="redirect_to" value="<?php echo esc_url( $spd_home ); ?>">
 					<div class="spd-join__field">
 						<label for="spd_login_user"><?php echo esc_html( $spd_text( 'login_user' ) ); ?></label>
-						<input type="text" id="spd_login_user" name="log" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+						<input type="text" id="spd_login_user" name="log" placeholder="<?php echo esc_attr( $spd_text( 'login_user' ) ); ?>" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 					</div>
 					<div class="spd-join__field">
 						<label for="spd_login_password"><?php echo esc_html( $spd_text( 'login_password' ) ); ?></label>
 						<div class="spd-join__password">
-							<input type="password" id="spd_login_password" name="pwd" autocomplete="current-password" required>
+							<input type="password" id="spd_login_password" name="pwd" placeholder="<?php echo esc_attr( $spd_text( 'login_password' ) ); ?>" autocomplete="current-password" required>
 							<button type="button" class="spd-join__toggle" data-spd-toggle="spd_login_password" data-show="<?php esc_attr_e( 'Show', 'slimming-plus' ); ?>" data-hide="<?php esc_attr_e( 'Hide', 'slimming-plus' ); ?>" aria-label="<?php esc_attr_e( 'Show password', 'slimming-plus' ); ?>" aria-pressed="false" hidden><?php esc_html_e( 'Show', 'slimming-plus' ); ?></button>
 						</div>
 					</div>
 					<div class="spd-home__row">
-						<label class="spd-home__remember"><input type="checkbox" name="rememberme" value="forever"> <span><?php echo esc_html( $spd_text( 'login_remember' ) ); ?></span></label>
+						<span class="spd-home__keep">
+							<label class="spd-home__remember"><input type="checkbox" name="rememberme" value="forever"> <span><?php echo esc_html( $spd_text( 'login_remember' ) ); ?></span></label>
+							<?php if ( '' !== $spd_text( 'login_help' ) ) : ?>
+								<button type="button" class="spd-home__help" aria-label="<?php echo esc_attr( $spd_text( 'login_help' ) ); ?>">?</button>
+							<?php endif; ?>
+						</span>
 						<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php echo esc_html( $spd_text( 'login_lost' ) ); ?></a>
 					</div>
 					<button type="submit" class="spd-join__button"><?php echo esc_html( $spd_text( 'login_button' ) ); ?></button>
@@ -66,6 +71,9 @@ if ( ! empty( $spd_links['privacy'] ) ) {
 				<?php if ( $spd_legal ) : ?>
 					<p class="spd-home__legal">
 						<?php foreach ( $spd_legal as $spd_url => $spd_label ) : ?>
+							<?php if ( array_key_first( $spd_legal ) !== $spd_url ) : ?>
+								<?php esc_html_e( 'and', 'slimming-plus' ); ?>
+							<?php endif; ?>
 							<a href="<?php echo esc_url( $spd_url ); ?>"><?php echo esc_html( $spd_label ); ?></a>
 						<?php endforeach; ?>
 					</p>
