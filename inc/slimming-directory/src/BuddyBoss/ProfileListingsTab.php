@@ -19,9 +19,6 @@
  * On their own profile, members get a last sub-tab "Find a professional" that opens the public directory.
  * Off switch: add_filter( 'spd_bp_directory_link', '__return_false' );
  *
- * Above the content of every sub-tab they get a "Go to My Account" bar (the full account area).
- * Off switch: add_filter( 'spd_bp_my_account_bar', '__return_false' );
- *
  * Also loads assets/css/profile-listings.css on that tab: CL's account layout follows the window
  * width and overflowed the narrower BuddyBoss column; this CSS follows the column width instead.
  * Off switch: add_filter( 'spd_bp_listings_css', '__return_false' );
@@ -31,7 +28,6 @@
 
 namespace SlimmingPlus\Directory\BuddyBoss;
 
-use Rtcl\Helpers\Functions;
 use SlimmingPlus\Directory\Users\AccountType;
 
 defined( 'ABSPATH' ) || exit;
@@ -58,11 +54,6 @@ final class ProfileListingsTab {
 		if ( apply_filters( 'spd_bp_directory_link', true ) ) {
 			// After rtcl-buddyboss adds its tab (priority 100).
 			add_action( 'bp_setup_nav', [ __CLASS__, 'directory_link' ], 110 );
-		}
-
-		if ( apply_filters( 'spd_bp_my_account_bar', true ) ) {
-			// Before the sub-tab's own content (priority 10).
-			add_action( 'bp_template_content', [ __CLASS__, 'my_account_bar' ], 5 );
 		}
 
 		if ( ! apply_filters( 'spd_bp_profile_tab_trim', true ) ) {
@@ -109,26 +100,6 @@ final class ProfileListingsTab {
 		$url = SingleLogin::directory_url();
 		wp_safe_redirect( '' !== $url ? $url : home_url( '/' ) );
 		exit;
-	}
-
-	/**
-	 * Link to the full account area, on the member's own Listings tab only.
-	 *
-	 * @return void
-	 */
-	public static function my_account_bar() {
-		if ( ! function_exists( 'bp_is_my_profile' ) || ! function_exists( 'bp_is_current_component' )
-			|| ! bp_is_my_profile() || ! bp_is_current_component( 'listings' )
-			|| ! class_exists( Functions::class ) || ! method_exists( Functions::class, 'get_page_id' ) ) {
-			return;
-		}
-		// Not CL's Link helper: rtcl-buddyboss points that one back to this very tab.
-		$page_id = absint( Functions::get_page_id( 'myaccount' ) );
-		$url     = $page_id && 'publish' === get_post_status( $page_id ) ? get_permalink( $page_id ) : '';
-		if ( ! $url ) {
-			return;
-		}
-		load_template( SPD_PATH . 'templates/profile/my-account-bar.php', false, [ 'url' => $url ] );
 	}
 
 	/**
