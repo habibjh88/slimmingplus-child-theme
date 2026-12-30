@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget "Slimming Plus: Professional Directory": every listing category as a link, no search bar.
+ * Widget "Slimming Plus: Professional Directory": listing locations and categories as links, no search bar.
  *
  * Made for the BuddyBoss profile sidebar, see ProfileDirectory. Display only.
  *
@@ -17,9 +17,10 @@ final class DirectoryWidget extends \WP_Widget {
 
 	/** Settings: text fields and their maximum length. */
 	const FIELDS = [
-		'title'  => 80,
-		'text'   => 200,
-		'button' => 60,
+		'title'    => 80,
+		'location' => 60,
+		'text'     => 200,
+		'button'   => 60,
 	];
 
 	public function __construct() {
@@ -28,7 +29,7 @@ final class DirectoryWidget extends \WP_Widget {
 			__( 'Slimming Plus: Professional Directory', 'slimming-plus' ),
 			[
 				'classname'             => 'widget_spd_directory',
-				'description'           => __( 'All directory categories as links. Made for member profiles.', 'slimming-plus' ),
+				'description'           => __( 'All directory categories and locations as links. Made for member profiles.', 'slimming-plus' ),
 				'show_instance_in_rest' => true,
 			]
 		);
@@ -70,9 +71,10 @@ final class DirectoryWidget extends \WP_Widget {
 	public function form( $instance ) {
 		$instance = self::clean( $instance );
 		$labels   = [
-			'title'  => __( 'Title', 'slimming-plus' ),
-			'text'   => __( 'Text under the title', 'slimming-plus' ),
-			'button' => __( 'Button to all professionals (empty = no button)', 'slimming-plus' ),
+			'title'    => __( 'Title', 'slimming-plus' ),
+			'location' => __( 'Heading of the location list (empty = no locations)', 'slimming-plus' ),
+			'text'     => __( 'Text above the categories', 'slimming-plus' ),
+			'button'   => __( 'Button to all professionals (empty = no button)', 'slimming-plus' ),
 		];
 		foreach ( self::FIELDS as $key => $max ) {
 			printf(
@@ -84,7 +86,7 @@ final class DirectoryWidget extends \WP_Widget {
 				absint( $max )
 			);
 		}
-		echo '<p>' . esc_html__( 'The categories come from Listings › Categories, in their order there.', 'slimming-plus' ) . '</p>';
+		echo '<p>' . esc_html__( 'The categories and locations come from Listings › Categories and Listings › Locations.', 'slimming-plus' ) . '</p>';
 
 		return '';
 	}
@@ -102,9 +104,13 @@ final class DirectoryWidget extends \WP_Widget {
 	/**
 	 * @param mixed $instance Raw settings.
 	 *
-	 * @return array{title:string, text:string, button:string}
+	 * @return array{title:string, location:string, text:string, button:string}
 	 */
 	public static function clean( $instance ) {
+		// Widgets saved before the location list existed have no such setting: show it.
+		if ( is_array( $instance ) && ! isset( $instance['location'] ) ) {
+			$instance['location'] = __( 'Browse by location', 'slimming-plus' );
+		}
 		$out = [];
 		foreach ( self::FIELDS as $key => $max ) {
 			$value       = is_array( $instance ) && isset( $instance[ $key ] ) && is_scalar( $instance[ $key ] ) ? sanitize_text_field( (string) $instance[ $key ] ) : '';

@@ -1,6 +1,6 @@
 <?php
 /**
- * "Professional Directory" panel on every member's profile: all listing categories, no search bar.
+ * "Professional Directory" panel on every member's profile: listing locations and categories, no search bar.
  *
  * Wide screens: a widget in BuddyBoss' "Members → Single Profile" sidebar (placed by the setup step
  * ProfileDirectoryStep, then managed in Appearance › Widgets). Below 1031 px BuddyBoss moves that
@@ -102,7 +102,7 @@ final class ProfileDirectory {
 	}
 
 	/**
-	 * Text, category list and button. '' when there is no category to show.
+	 * Location list, text, category list and button. '' when there is no category to show.
 	 *
 	 * @param array $instance Clean widget settings.
 	 *
@@ -118,10 +118,12 @@ final class ProfileDirectory {
 			SPD_PATH . 'templates/profile/directory-categories.php',
 			false,
 			[
-				'groups' => $groups,
-				'text'   => $instance['text'],
-				'button' => $instance['button'],
-				'url'    => SingleLogin::directory_url(),
+				'groups'         => $groups,
+				'locations'      => '' !== $instance['location'] ? self::locations() : [],
+				'location_title' => $instance['location'],
+				'text'           => $instance['text'],
+				'button'         => $instance['button'],
+				'url'            => SingleLogin::directory_url(),
 			]
 		);
 
@@ -177,6 +179,49 @@ final class ProfileDirectory {
 	}
 
 	/**
+	 * Top locations (the UK nations) in the admin's order, each with the areas directly below it, A to Z.
+	 * Towns are left out: there are hundreds, and an area's page includes its towns.
+	 *
+	 * @return array<int, array{name:string, url:string, children:array}>
+	 */
+	private static function locations() {
+		static $locations = null;
+		if ( null !== $locations ) {
+			return $locations;
+		}
+		$locations = [];
+		$taxonomy  = isset( rtcl()->location ) ? (string) rtcl()->location : '';
+		if ( '' === $taxonomy || ! taxonomy_exists( $taxonomy ) ) {
+			return $locations;
+		}
+		$query = [
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => false,
+			'orderby'    => 'name',
+		];
+		$tops  = get_terms( $query + [ 'parent' => 0 ] );
+		if ( ! is_array( $tops ) ) {
+			return $locations;
+		}
+		usort(
+			$tops,
+			static function ( $a, $b ) {
+				return [ (int) get_term_meta( $a->term_id, '_rtcl_order', true ), $a->term_id ] <=> [ (int) get_term_meta( $b->term_id, '_rtcl_order', true ), $b->term_id ];
+			}
+		);
+		foreach ( $tops as $top ) {
+			$item = self::item( $top );
+			if ( ! $item ) {
+				continue;
+			}
+			$areas       = get_terms( $query + [ 'parent' => $top->term_id ] );
+			$locations[] = $item + [ 'children' => array_values( array_filter( array_map( [ __CLASS__, 'item' ], is_array( $areas ) ? $areas : [] ) ) ) ];
+		}
+
+		return $locations;
+	}
+
+	/**
 	 * @param int   $parent    Term id.
 	 * @param array $by_parent Terms by parent id.
 	 * @param int   $depth     Guard against a broken term tree.
@@ -200,7 +245,7 @@ final class ProfileDirectory {
 	}
 
 	/**
-	 * @param \WP_Term $term Category.
+	 * @param \WP_Term $term Category or location.
 	 *
 	 * @return array{name:string, url:string}|array{} Plain text name (term names are stored HTML-escaped).
 	 */
@@ -234,7 +279,7 @@ final class ProfileDirectory {
 	/**
 	 * Settings of our widget in the profile sidebar, null when it isn't there.
 	 *
-	 * @return array{title:string, text:string, button:string}|null
+	 * @return array{title:string, location:string, text:string, button:string}|null
 	 */
 	private static function placed_widget() {
 		$sidebars = wp_get_sidebars_widgets();

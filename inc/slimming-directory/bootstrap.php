@@ -14,7 +14,7 @@ if ( defined( 'SPD_VERSION' ) ) {
 	return;
 }
 
-define( 'SPD_VERSION', '1.0.30' );
+define( 'SPD_VERSION', '1.0.31' );
 define( 'SPD_PATH', __DIR__ . '/' );
 define( 'SPD_URL', get_stylesheet_directory_uri() . '/inc/slimming-directory/' );
 
