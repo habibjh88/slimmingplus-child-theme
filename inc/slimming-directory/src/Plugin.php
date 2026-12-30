@@ -48,6 +48,7 @@ final class Plugin {
 		Cl\UpgradeCta::init();
 		Cl\PlanPromotions::init();
 		Cl\EmptyListings::init();
+		Cl\ListingLimit::init();
 		Cl\EmptyResults::init();
 		Cl\LockedSectionNote::init();
 		Cl\ProfilePage::init();

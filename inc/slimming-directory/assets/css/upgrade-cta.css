@@ -75,6 +75,26 @@
 	color: #0068ad;
 	text-decoration: underline;
 }
+/* No listing left (templates/listing-limit.php): two buttons, the second one outlined. */
+.spd-upgrade.spd-upgrade--limit .spd-upgrade__action.spd-upgrade__action {
+	display: flex;
+	margin: 0;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.spd-upgrade--limit a.spd-upgrade__button {
+	margin: 0;
+}
+.spd-upgrade--limit a.spd-upgrade__button--second {
+	color: #0068ad;
+	background: #fff;
+	border: 1px solid #0078c8;
+}
+.spd-upgrade--limit a.spd-upgrade__button--second:hover,
+.spd-upgrade--limit a.spd-upgrade__button--second:focus {
+	color: #fff;
+	background: #0078c8;
+}
 /* The row note gets its own line: CL keeps this row on one line, which hid the category and cut the note off. */
 .rtcl-MyAccount-content .rtcl-my-listing-table td .rtcl-ad-details .rtcl-meta.rtcl-meta:has(> .spd-upgrade-note) {
 	flex-wrap: wrap;

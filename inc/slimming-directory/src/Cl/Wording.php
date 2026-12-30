@@ -17,6 +17,9 @@
  *   "You have no remaining ads…" (Store, listing form)  → "You have no listings left in your membership…"
  *   "You can buy a membership to post ad…" (Store, listing form) → "…to add a listing…"
  *   "Thank you for submitting your ad!" (listing form)  → "Thank you for submitting your listing!"
+ *   "Promote your ad" (promotion checkout title)       → "Promote your listing"
+ *   "Membership Report" (BuddyBoss profile tab, Store) → "Membership"
+ *   "Remaining Ads", "Posted Ads", "Free Ads" (Store's own report) → "Listings left", "Listings posted", "Free listings left"
  *   Stripe's default checkout text (Pro)               → "Your card details go straight to Stripe…"
  *   "Classified Listings Archive" (Yoast archive title) → "Find a professional"
  *
@@ -64,6 +67,7 @@ final class Wording {
 
 		add_filter( 'gettext_classified-listing', [ __CLASS__, 'gettext' ], 10, 2 );
 		add_filter( 'gettext_classified-listing-store', [ __CLASS__, 'store_gettext' ], 10, 2 );
+		add_filter( 'gettext_rtcl-buddyboss', [ __CLASS__, 'buddyboss_gettext' ], 10, 2 );
 		add_filter( 'rtcl_single_listing_email_button_text', [ __CLASS__, 'email_button' ] );
 		add_filter( 'rtcl_fb_localized_public_strings', [ __CLASS__, 'form_strings' ] );
 		add_filter( 'rtcl_remaining_free_ads_success_text', [ __CLASS__, 'free_listings_left' ], 10, 2 );
@@ -103,8 +107,23 @@ final class Wording {
 		if ( 'Thank you for submitting your ad!' === $text && $translation === $text ) {
 			return __( 'Thank you for submitting your listing!', 'slimming-plus' );
 		}
+		if ( 'Promote your ad' === $text && $translation === $text ) {
+			return __( 'Promote your listing', 'slimming-plus' );
+		}
 
 		return $translation;
+	}
+
+	/**
+	 * Profile tab of rtcl-buddyboss: same name as the box it opens.
+	 *
+	 * @param string $translation Translated text.
+	 * @param string $text        Original text.
+	 *
+	 * @return string
+	 */
+	public static function buddyboss_gettext( $translation, $text ) {
+		return 'Membership Report' === $text && $translation === $text ? __( 'Membership', 'slimming-plus' ) : $translation;
 	}
 
 	/**
@@ -132,7 +151,16 @@ final class Wording {
 				/* translators: 1: number of listings, 2: promotion name, e.g. Featured. */
 				return __( '%2$s listings: %1$d', 'slimming-plus' );
 			case 'Remaining ads':
+			case 'Remaining Ads':
 				return __( 'Listings left', 'slimming-plus' );
+			case 'Remaining ads:':
+				return __( 'Listings left:', 'slimming-plus' );
+			case 'Posted Ads':
+				return __( 'Listings posted', 'slimming-plus' );
+			case 'Free Ads':
+				return __( 'Free listings left', 'slimming-plus' );
+			case 'Membership Report':
+				return __( 'Membership', 'slimming-plus' );
 			case 'Ads':
 				return __( 'Listings', 'slimming-plus' );
 
