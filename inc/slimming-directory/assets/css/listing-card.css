@@ -9,39 +9,30 @@
 	--spd-line: #e3e8ee;
 	--spd-soft: #f4f8fc;
 	--spd-band: linear-gradient(135deg, #eaf3fb 0%, #f6f9fc 100%);
-	--spd-photo: 104px;
+	--spd-photo: 104px; /* initials circle, when there is no photo */
 	border-color: var(--spd-line);
 	border-radius: 12px;
 }
 
-/* Photo: a soft band with a round portrait instead of a 4:3 product photo. */
+/* Photo: fills a 5:4 frame. Which part shows is set per listing (Cl/PhotoPosition.php, inline object-position). */
 .rtcl .rtcl-listings.rtcl-card-modern .listing-item.spd-card .listing-thumb .listing-thumb-inner {
-	aspect-ratio: auto;
-	height: 148px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	aspect-ratio: 5 / 4;
 	background: var(--spd-band);
 }
 
+/* Out of the flow, so a tall photo never stretches the frame (list view: the text sets the height). */
 .rtcl .rtcl-listings.rtcl-card-modern .listing-item.spd-card .listing-thumb a.rtcl-media {
+	position: absolute;
+	inset: 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: var(--spd-photo);
-	height: var(--spd-photo);
-	border-radius: 50%;
-	overflow: hidden;
-	background: #fff;
-	border: 4px solid #fff;
-	box-shadow: 0 4px 14px rgba(18, 43, 70, .12);
 	text-decoration: none;
 }
 
 .rtcl .rtcl-listings.rtcl-card-modern .listing-item.spd-card .listing-thumb img {
 	width: 100%;
 	height: 100%;
-	border-radius: 50%;
 	object-fit: cover;
 }
 
@@ -49,12 +40,20 @@
 	transform: none;
 }
 
+/* Grid view: Featured / Promoted at the bottom of the photo, so they don't cover the face. */
+.rtcl .rtcl-listings.rtcl-card-modern.rtcl-grid-view .listing-item.spd-card .listing-thumb .rtcl-listing-badge-wrap {
+	top: auto;
+	right: 12px;
+	bottom: 12px;
+}
+
 .spd-card .spd-card__initials {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 100%;
-	height: 100%;
+	width: var(--spd-photo);
+	height: var(--spd-photo);
+	border-radius: 50%;
 	background: var(--spd-accent);
 	color: #fff;
 	font-size: 32px;
@@ -168,15 +167,24 @@
 	width: 100%;
 }
 
-/* List view: portrait band on the left. */
+/* List view: photo on the left, as tall as the card. */
 .rtcl .rtcl-listings.rtcl-card-modern.rtcl-list-view .listing-item.spd-card .listing-thumb {
 	flex: 0 0 180px;
 }
 
 .rtcl .rtcl-listings.rtcl-card-modern.rtcl-list-view .listing-item.spd-card .listing-thumb .listing-thumb-inner {
+	aspect-ratio: auto;
 	height: 100%;
-	min-height: 148px;
+	min-height: 180px;
 	border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+	.rtcl .rtcl-listings.rtcl-card-modern.rtcl-list-view .listing-item.spd-card .listing-thumb .rtcl-listing-badge-wrap {
+		top: auto;
+		right: 12px;
+		bottom: 12px;
+	}
 }
 
 @media (max-width: 767px) {
@@ -189,8 +197,7 @@
 	}
 
 	.rtcl .rtcl-listings.rtcl-card-modern.rtcl-list-view .listing-item.spd-card .listing-thumb .listing-thumb-inner {
-		min-height: 96px;
-		aspect-ratio: auto;
+		min-height: 120px;
 	}
 
 	.rtcl .rtcl-listings.rtcl-card-modern.rtcl-list-view .listing-item.spd-card .spd-card__initials {

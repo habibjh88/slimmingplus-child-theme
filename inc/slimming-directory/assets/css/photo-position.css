@@ -1,0 +1,30 @@
+/* "Card photo position" box on the listing edit screen (Cl/PhotoPosition.php). Same 5:4 frame as listing-card.css. */
+.spd-photo-position__frame {
+	aspect-ratio: 5 / 4;
+	margin: 6px 0 12px;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #eaf3fb;
+}
+
+.spd-photo-position__frame img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.spd-photo-position input[type="range"] {
+	display: block;
+	width: 100%;
+	margin: 8px 0 4px;
+}
+
+.spd-photo-position__ends {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 8px;
+	color: #646970;
+	font-size: 12px;
+}

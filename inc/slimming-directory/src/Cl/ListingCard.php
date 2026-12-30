@@ -5,8 +5,10 @@
  * CL's own card (content-listing.php, Modern style) is kept, so the Ajax filter, Pro's Top block,
  * Store pages and the author page all get the same card. No template is copied. This class:
  *
- *   - adds the `spd-card` class (scopes assets/css/listing-card.css): a soft band with a round
- *     photo instead of the 4:3 product photo, centred in the grid, a row in the list view;
+ *   - adds the `spd-card` class (scopes assets/css/listing-card.css): the photo fills a 5:4 frame, centred
+ *     text in the grid, a row in the list view;
+ *   - prints the whole photo instead of CL's pre-cropped 4:3 one, at the vertical position the admin
+ *     chose for the listing (PhotoPosition);
  *   - shows initials when the listing has no photo, instead of CL's placeholder image;
  *   - adds an `spd_listing_card_badges` action under the title (for "Verified", R11), the
  *     Nationwide / Online coverage chips and a "View profile" button;
@@ -100,7 +102,8 @@ final class ListingCard {
 	}
 
 	/**
-	 * In a card: initials instead of CL's placeholder image when the listing has no photo.
+	 * In a card: the whole photo at its chosen position, or initials instead of CL's placeholder image
+	 * when the listing has no photo.
 	 *
 	 * @param string $html       Thumbnail HTML from CL.
 	 * @param int    $listing_id Listing id.
@@ -112,8 +115,11 @@ final class ListingCard {
 			return $html;
 		}
 		$listing_id = absint( $listing_id );
-		if ( ! $listing_id || has_post_thumbnail( $listing_id ) ) {
+		if ( ! $listing_id ) {
 			return $html;
+		}
+		if ( has_post_thumbnail( $listing_id ) ) {
+			return self::photo( get_post_thumbnail_id( $listing_id ), $listing_id, $html );
 		}
 		$listing = self::listing_by_id( $listing_id );
 		if ( ! $listing ) {
@@ -121,7 +127,9 @@ final class ListingCard {
 		}
 		$images = method_exists( $listing, 'get_images' ) ? $listing->get_images() : [];
 		if ( ! empty( $images ) ) {
-			return $html;
+			$first = is_array( $images ) ? reset( $images ) : null;
+
+			return self::photo( is_object( $first ) && isset( $first->ID ) ? $first->ID : 0, $listing_id, $html );
 		}
 		$title = wp_strip_all_tags( (string) get_the_title( $listing_id ) );
 
@@ -130,6 +138,21 @@ final class ListingCard {
 			esc_html( ProfilePage::initials( $title ) ),
 			esc_html( $title )
 		);
+	}
+
+	/**
+	 * Card photo, or CL's own image when the file can't be used.
+	 *
+	 * @param int    $attachment_id Photo.
+	 * @param int    $listing_id    Listing id.
+	 * @param string $fallback      Thumbnail HTML from CL.
+	 *
+	 * @return string
+	 */
+	private static function photo( $attachment_id, $listing_id, $fallback ) {
+		$photo = absint( $attachment_id ) ? PhotoPosition::image_html( absint( $attachment_id ), $listing_id ) : '';
+
+		return '' !== $photo ? $photo : $fallback;
 	}
 
 	/**

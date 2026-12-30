@@ -52,6 +52,7 @@ final class Plugin {
 		Cl\Wording::init();
 		Cl\SortOptions::init();
 		Cl\ListingCard::init();
+		Cl\PhotoPosition::init();
 		Cl\SearchForm::init();
 		Cl\VerifiedBadge::init();
 		Cl\PageLayout::init();
