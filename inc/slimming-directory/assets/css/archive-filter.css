@@ -10,3 +10,18 @@
 .rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-ajax-filter-wrap {
 	box-shadow: none;
 }
+
+/*
+ * "Show All" on category, location and tag pages. CL's script adds it after the padded filter content,
+ * so it touched the card's edge. Same inset as the content above it, same look as CL's "show more" link.
+ */
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-ajax-filter-item > .rtcl-show-all {
+	width: fit-content;
+	margin: 0 24px 12px;
+	color: var(--rtcl-primary-color, #0078c8);
+	font-weight: 500;
+}
+
+.rtcl-sidebar-wrapper .rtcl-widget-ajax-filter-class .rtcl-ajax-filter-item > .rtcl-show-all:hover {
+	text-decoration: underline;
+}
