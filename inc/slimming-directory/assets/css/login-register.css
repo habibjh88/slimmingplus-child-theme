@@ -1,6 +1,6 @@
 /*
- * Visitors' home page (templates/login-register.php): logo and form on the left, welcome panel in
- * the brand colours on the right. Fills the screen and is compact enough not to scroll; a very small
+ * Visitors' home page (templates/login-register.php): logo and form on the left, welcome panel
+ * with the brand artwork on the right. Fills the screen and is compact enough not to scroll; a very small
  * screen, or the form with errors, may still scroll. Fields and buttons start from professional-join.css.
  */
 /* Inter (SIL Open Font License 1.1), Latin. The theme loads the regular weight only. */
@@ -20,10 +20,10 @@
 }
 .spd-join.spd-home {
 	--spd-h-background: #fff;
-	--spd-h-panel: #001058;
+	--spd-h-shade: rgba(0, 0, 0, 0.3);
 	--spd-h-button: #006bb3;
 	--spd-h-button-hover: #00548d;
-	--spd-h-art: url("../img/brand-tiles.svg");
+	--spd-h-art: url("../img/welcome-background.png");
 	--spd-h-logo: 190px;
 	--spd-h-gap: 18px;
 	--spd-h-field: 48px;
@@ -76,46 +76,34 @@
 	margin: 0 0 22px;
 }
 
-/* Welcome panel */
+/* Welcome panel: the artwork of the BuddyBoss sign-in screen, slightly darkened, text in the middle. */
 .spd-home__welcome {
-	background: var(--spd-h-panel);
+	align-items: center;
+	background: linear-gradient(var(--spd-h-shade), var(--spd-h-shade)), var(--spd-h-art) center / cover no-repeat #03123f;
 	box-sizing: border-box;
 	color: #fff;
 	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	overflow: hidden;
+	justify-content: center;
 	padding: clamp(32px, 5vw, 80px);
-	position: relative;
-}
-.spd-home__welcome::before {
-	background: var(--spd-h-art) right top / contain no-repeat;
-	content: "";
-	height: min(54vh, 44vw);
-	position: absolute;
-	right: -9%;
-	top: 6vh;
-	width: 90%;
 }
 .spd-home__words {
-	max-width: 560px;
-	position: relative;
+	max-width: 545px;
+	width: 100%;
 }
 .spd-join .spd-home__title {
 	color: #fff;
-	font-size: clamp(34px, 3.9vw, 60px);
+	font-size: clamp(34px, 3.4vw, 56px);
 	font-weight: 600;
-	letter-spacing: -0.03em;
-	line-height: 1.08;
+	letter-spacing: -0.025em;
+	line-height: 1.1;
 	margin: 0 0 18px;
 	text-wrap: balance;
 }
 .spd-join .spd-home__words p {
-	color: #d5def5;
-	font-size: clamp(16px, 1.25vw, 19px);
-	line-height: 1.6;
+	color: #fff;
+	font-size: clamp(16px, 1.2vw, 19px);
+	line-height: 1.65;
 	margin: 0;
-	max-width: 30em;
 	text-wrap: pretty;
 }
 
@@ -412,14 +400,6 @@
 		box-sizing: border-box;
 		margin: 0 auto;
 		max-width: 460px;
-		padding-right: 96px;
-		width: 100%;
-	}
-	.spd-home__welcome::before {
-		height: 150px;
-		right: -28px;
-		top: 16px;
-		width: 120px;
 	}
 	.spd-join .spd-home__title {
 		font-size: 24px;
@@ -433,13 +413,6 @@
 	}
 	.spd-home[data-spd-view="register"] .spd-home__welcome {
 		display: none;
-	}
-}
-@media (min-width: 600px) and (max-width: 899px) {
-	.spd-home__welcome::before {
-		height: 210px;
-		right: 0;
-		width: 168px;
 	}
 }
 @media (max-width: 899px) and (max-height: 799px) {

@@ -3,8 +3,8 @@
  * Elementor widget "Login and registration": the whole visitors' home page (client 2026-12-30:
  * "very simple, like Facebook.com": login and registration only, no scrolling).
  *
- * Wide screens: logo and form on the white left half, a welcome panel in the brand colours on the
- * right. Small screens: the form, with the welcome panel under the login while there is room for it.
+ * Wide screens: logo and form on the white left half, a welcome panel with the brand artwork on
+ * the right. Small screens: the form, with the welcome panel under the login while there is room for it.
  * The login shows first; "Create an account" swaps in the registration form. The swap is made of
  * links, so it also works without JavaScript (assets/js/join.js only saves the page load).
  *
@@ -109,7 +109,7 @@ final class LoginRegisterWidget extends Widget_Base {
 			[
 				'label'       => __( 'Picture', 'slimming-plus' ),
 				'type'        => Controls_Manager::MEDIA,
-				'description' => __( 'Empty: the plus tiles from the logo.', 'slimming-plus' ),
+				'description' => __( 'Empty: the plus tiles of the sign-in screen. The picture fills the panel.', 'slimming-plus' ),
 				'selectors'   => [ '{{WRAPPER}} .spd-home' => '--spd-h-art: url("{{URL}}");' ],
 			]
 		);
@@ -145,7 +145,7 @@ final class LoginRegisterWidget extends Widget_Base {
 			]
 		);
 		$this->color_control( 'color_background', __( 'Form side', 'slimming-plus' ), '--spd-h-background' );
-		$this->color_control( 'color_panel', __( 'Welcome panel', 'slimming-plus' ), '--spd-h-panel' );
+		$this->color_control( 'color_shade', __( 'Shade over the welcome picture', 'slimming-plus' ), '--spd-h-shade' );
 		$this->color_control( 'color_heading', __( 'Headings and labels', 'slimming-plus' ), '--spd-j-heading' );
 		$this->color_control( 'color_button', __( 'Buttons', 'slimming-plus' ), '--spd-h-button' );
 		$this->color_control( 'color_button_hover', __( 'Buttons (hover)', 'slimming-plus' ), '--spd-h-button-hover' );
