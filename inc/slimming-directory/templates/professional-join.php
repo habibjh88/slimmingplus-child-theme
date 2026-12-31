@@ -71,10 +71,10 @@ $spd_link = static function ( $key ) use ( $spd_links ) {
 					],
 					[
 						'icon'  => 'settings',
-						'title' => __( 'Manage', 'slimming-plus' ),
-						'text'  => __( 'Your listings and upgrades are in your account.', 'slimming-plus' ),
+						'title' => __( 'Business area', 'slimming-plus' ),
+						'text'  => __( 'Manage your listing, your package and your payments.', 'slimming-plus' ),
 						'url'   => $spd_link( 'my_account' ),
-						'label' => __( 'My account', 'slimming-plus' ),
+						'label' => __( 'Open your business area', 'slimming-plus' ),
 					],
 					[
 						'icon'  => 'chat',
@@ -102,7 +102,7 @@ $spd_link = static function ( $key ) use ( $spd_links ) {
 	<?php else : ?>
 		<div class="spd-join__card">
 			<h2 class="spd-join__title"><?php esc_html_e( 'Join the directory as a professional', 'slimming-plus' ); ?></h2>
-			<p><?php esc_html_e( 'Create your account, then claim your listing or add a new one. The same account and login also open the Slimming Plus community.', 'slimming-plus' ); ?></p>
+			<p><?php esc_html_e( 'Create your account, then claim your listing or add a new one.', 'slimming-plus' ); ?></p>
 			<p class="spd-join__muted">
 				<?php esc_html_e( 'Already have an account?', 'slimming-plus' ); ?>
 				<a href="<?php echo esc_url( $spd_link( 'login' ) ); ?>"><?php esc_html_e( 'Sign in', 'slimming-plus' ); ?></a>

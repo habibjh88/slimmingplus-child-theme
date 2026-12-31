@@ -143,6 +143,13 @@
 	margin: 0 0 40px;
 	padding: 20px;
 }
+/* Account dashboard: CL's report box is a flex row and would shrink the card. */
+.rtcl-membership-statistics-report > .spd-become-page {
+	box-sizing: border-box;
+	flex: 1 1 100%;
+	margin: 0 10px 20px; /* CL's row has -10px sides. */
+	min-width: 0;
+}
 @container spd-become (max-width: 559.98px) {
 	.spd-become .spd-become__head {
 		gap: 16px;

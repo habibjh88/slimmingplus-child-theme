@@ -519,6 +519,13 @@ final class CommunityJoin {
 		update_user_meta( $user_id, AccountType::META_KEY, AccountType::COMMUNITY );
 		update_user_meta( $user_id, self::META_JOINED, [ 'terms' => absint( $pending['time'] ), 'time' => time() ] );
 
+		$professional = isset( $pending['type'] ) && AccountType::PROFESSIONAL === $pending['type'] && ProfessionalJoin::available();
+		if ( $professional && CommunityAccess::enabled() ) {
+			// No community: not announced in the news feed, not added to groups.
+			remove_action( 'bp_core_activated_user', 'bp_core_new_user_activity' );
+			remove_action( 'bp_core_activated_user', 'bp_member_add_auto_join_groups', 99 );
+		}
+
 		// What BuddyBoss runs for a confirmed sign-up: default profile type, invitations, "new member".
 		if ( function_exists( 'buddypress' ) ) {
 			// The hook copies the profile fields over the WordPress names: fill the fields first.
@@ -532,7 +539,7 @@ final class CommunityJoin {
 		}
 
 		// Requests from before the type was on the form have none: community member.
-		if ( isset( $pending['type'] ) && AccountType::PROFESSIONAL === $pending['type'] && ProfessionalJoin::available() ) {
+		if ( $professional ) {
 			ProfessionalJoin::make_professional( $user_id, 'join' );
 		}
 

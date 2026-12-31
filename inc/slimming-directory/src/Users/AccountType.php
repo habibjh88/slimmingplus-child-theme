@@ -5,7 +5,7 @@
  * They replace Classified Listing's own "Seller" and "Buyer" through its filter `rtcl_user_types`
  * (CL 6.3.3.1+), so registration, the Users screen, the user profile and CL's own posting checks all
  * use these two. Stored in CL's user meta `_rtcl_user_type`:
- * - `professional`     = may create, claim and own listings (and use the community);
+ * - `professional`     = may create, claim and own listings. Who also has the community: CommunityAccess;
  * - `community_member` = community only. Anything else (empty, unknown) counts as this one.
  * Accounts from before setup 1.43.0 may still hold "seller" / "buyer" until setup renames them
  * (Setup\Steps\AccountTypesStep); "seller" is read as professional.

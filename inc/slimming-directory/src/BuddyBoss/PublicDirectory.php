@@ -57,6 +57,15 @@ final class PublicDirectory {
 	}
 
 	/**
+	 * Is the current page open to everybody (directory, Partnerships, legal pages)?
+	 *
+	 * @return bool
+	 */
+	public static function is_open_request() {
+		return self::is_legal_request() || self::is_directory_request();
+	}
+
+	/**
 	 * Is the current main query the Privacy Policy or Terms page (LegalPagesStep)?
 	 *
 	 * @return bool
@@ -76,7 +85,7 @@ final class PublicDirectory {
 	 *
 	 * @return bool
 	 */
-	private static function is_community_request() {
+	public static function is_community_request() {
 		return ( function_exists( 'bp_current_component' ) && bp_current_component() )
 			|| ( function_exists( 'is_buddypress' ) && is_buddypress() );
 	}

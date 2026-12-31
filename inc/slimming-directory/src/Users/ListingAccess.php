@@ -35,8 +35,8 @@ final class ListingAccess {
 	/** admin-ajax action of the claim form (rtcl-claim-listing, logged-in only). */
 	const CLAIM_AJAX = 'rtcl_claim_form_submit';
 
-	/** Write routes of the CL Pro mobile API (and claim-listing's) that create or edit listings. */
-	const REST_ROUTES = '#^/rtcl/v1/(listing/form|listing/fb(/[a-z/]+)?|claim-listing|my/listing/renew|my/mark-as-sold|my/manage/listings/change-status)/?$#';
+	/** Write routes of the CL Pro mobile API (and claim-listing's) that create or edit listings or order a package. */
+	const REST_ROUTES = '#^/rtcl/v1/(checkout|listing/form|listing/fb(/[a-z/]+)?|claim-listing|my/listing/renew|my/mark-as-sold|my/manage/listings/change-status)/?$#';
 
 	/** CL account menu items a community member does not get. */
 	const MENU_ITEMS = [ 'listings', 'add-listing', 'payments' ];

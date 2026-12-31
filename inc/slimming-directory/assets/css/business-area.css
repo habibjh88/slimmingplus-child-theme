@@ -1,0 +1,274 @@
+/* Business area overview (templates/business-area.php, src/Cl/BusinessArea.php). Scoped to .spd-area.
+   Layout follows the column width: CL's account menu takes a part of the window.
+   The site font has no bold file, so size and colour carry the hierarchy.
+   Doubled classes: BuddyBoss sets heading margins with long selectors. */
+.spd-area {
+	--spd-a-heading: var(--bb-headings-color, #001058);
+	--spd-a-line: #e3e8ee;
+	color: #465668;
+	container-name: spd-area;
+	container-type: inline-size;
+	margin: 0 0 20px;
+}
+.spd-area .spd-area__info {
+	background: #edf5fc;
+	border: 1px solid #c9dff1;
+	border-radius: 12px;
+	color: #00395f;
+	font-size: 15px;
+	line-height: 1.5;
+	margin: 0 0 20px;
+	padding: 14px 18px;
+}
+.spd-area .spd-area__card,
+.spd-area .spd-area__tile {
+	background: #fff;
+	border: 1px solid var(--spd-a-line);
+	border-radius: 16px;
+	margin: 0 0 20px;
+	padding: 24px;
+}
+.spd-area .spd-area__title.spd-area__title {
+	color: var(--spd-a-heading);
+	font-size: 24px;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+	margin: 0 0 6px;
+}
+.spd-area .spd-area__text {
+	font-size: 16px;
+	line-height: 1.55;
+	margin: 0;
+	max-width: 60ch;
+}
+.spd-area .spd-area__listings {
+	border-top: 1px solid var(--spd-a-line);
+	list-style: none;
+	margin: 20px 0 0;
+	padding: 0;
+}
+.spd-area .spd-area__listing {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+	list-style: none;
+	margin: 0;
+	padding: 20px 0 0;
+}
+.spd-area .spd-area__listing + .spd-area__listing {
+	border-top: 1px solid var(--spd-a-line);
+	margin-top: 20px;
+}
+.spd-area .spd-area__photo {
+	align-items: center;
+	background: #edf5fc;
+	border-radius: 12px;
+	color: #0078c8;
+	display: flex;
+	flex: 0 0 64px;
+	height: 64px;
+	justify-content: center;
+	overflow: hidden;
+}
+.spd-area .spd-area__photo img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+.spd-area .spd-area__info-col {
+	flex: 1 1 0;
+	min-width: 0;
+}
+.spd-area .spd-area__name.spd-area__name {
+	color: var(--spd-a-heading);
+	font-size: 17px;
+	line-height: 1.4;
+	margin: 0 0 4px;
+	overflow-wrap: anywhere;
+}
+.spd-area .spd-area__state,
+.spd-area .spd-area__desc {
+	color: #5a6b7d;
+	font-size: 15px;
+	line-height: 1.5;
+	margin: 0;
+}
+.spd-area .spd-area__badge {
+	background: #eef1f5;
+	border-radius: 999px;
+	color: #465668;
+	display: inline-block;
+	font-size: 13px;
+	line-height: 20px;
+	margin-right: 6px;
+	padding: 2px 10px;
+}
+.spd-area .spd-area__badge--live {
+	background: #e3f5ea;
+	color: #0b6b34;
+}
+.spd-area .spd-area__badge--wait {
+	background: #fff3dc;
+	color: #7a4b00;
+}
+.spd-area .spd-area__badge--off {
+	background: #fdeaea;
+	color: #a11d1d;
+}
+.spd-area .spd-area__actions {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 10px;
+}
+.spd-area .spd-area__button {
+	background: #fff;
+	border: 1px solid #b9cfe2;
+	border-radius: var(--bb-button-radius, 6px);
+	box-sizing: border-box;
+	color: #005ea0;
+	display: inline-block;
+	font-size: 15px;
+	line-height: 22px;
+	min-height: 44px;
+	padding: 10px 18px;
+	text-align: center;
+	text-decoration: none;
+	transition: background-color 0.15s;
+}
+.spd-area .spd-area__button:hover {
+	background: #edf5fc;
+	color: #005ea0;
+}
+.spd-area .spd-area__button--main {
+	background: var(--bb-primary-button-background-regular, #0078c8);
+	border-color: transparent;
+	color: #fff;
+}
+.spd-area .spd-area__button--main:hover,
+.spd-area .spd-area__button--main:focus {
+	background: var(--bb-primary-button-background-hover, #00548d);
+	color: #fff;
+}
+.spd-area a:focus-visible {
+	outline: 3px solid #00a9e8;
+	outline-offset: 2px;
+}
+.spd-area .spd-area__start {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 24px;
+	margin-top: 20px;
+}
+.spd-area .spd-area__claim,
+.spd-area .spd-area__more,
+.spd-area .spd-area__community {
+	font-size: 15px;
+	line-height: 1.5;
+	margin: 0;
+}
+.spd-area .spd-area__more {
+	margin-top: 20px;
+}
+.spd-area .spd-area__claim a,
+.spd-area .spd-area__more a,
+.spd-area .spd-area__community a,
+.spd-area .spd-area__link {
+	color: #005ea0;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.spd-area .spd-area__claim a:hover,
+.spd-area .spd-area__more a:hover,
+.spd-area .spd-area__community a:hover,
+.spd-area .spd-area__link:hover {
+	color: var(--spd-a-heading);
+}
+.spd-area .spd-area__tiles {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	list-style: none;
+	margin: 0 0 20px;
+	padding: 0;
+}
+.spd-area .spd-area__tile {
+	display: flex;
+	flex-direction: column;
+	list-style: none;
+	margin: 0;
+}
+.spd-area .spd-area__icon {
+	align-items: center;
+	background: #edf5fc;
+	border-radius: 12px;
+	color: #0078c8;
+	display: flex;
+	height: 44px;
+	justify-content: center;
+	margin-bottom: 14px;
+	width: 44px;
+}
+.spd-area .spd-area__tile .spd-area__desc {
+	flex: 1 0 auto;
+	margin-bottom: 14px;
+}
+.spd-area .spd-area__link {
+	align-self: flex-start;
+	font-size: 15px;
+	line-height: 1.5;
+}
+@container spd-area (max-width: 679.98px) {
+	.spd-area .spd-area__tiles {
+		gap: 14px;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.spd-area .spd-area__tile {
+		column-gap: 16px;
+		display: grid;
+		grid-template-columns: 44px minmax(0, 1fr);
+		padding: 18px;
+	}
+	.spd-area .spd-area__icon {
+		grid-row: 1 / span 3;
+		margin: 0;
+	}
+	.spd-area .spd-area__tile .spd-area__desc {
+		margin-bottom: 8px;
+	}
+}
+@container spd-area (max-width: 559.98px) {
+	.spd-area .spd-area__card {
+		padding: 18px;
+	}
+	.spd-area .spd-area__title.spd-area__title {
+		font-size: 21px;
+	}
+	.spd-area .spd-area__listing {
+		flex-wrap: wrap;
+	}
+	.spd-area .spd-area__actions {
+		flex: 1 0 100%;
+	}
+	.spd-area .spd-area__actions .spd-area__button,
+	.spd-area .spd-area__start .spd-area__button {
+		flex: 1 1 0;
+	}
+	.spd-area .spd-area__start .spd-area__button,
+	.spd-area .spd-area__claim {
+		flex-basis: 100%;
+		text-align: center;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.spd-area .spd-area__button {
+		transition: none;
+	}
+}
+
+/* Account menu icon of "Packages" (an item CL does not know). */
+.rtcl-MyAccount-wrap .rtcl-MyAccount-navigation ul li.rtcl-MyAccount-navigation-link--packages a::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 7 22l5-3 5 3-1.5-8'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 7 22l5-3 5 3-1.5-8'/%3E%3C/svg%3E");
+}

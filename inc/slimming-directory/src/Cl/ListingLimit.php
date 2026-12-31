@@ -169,7 +169,7 @@ final class ListingLimit {
 	 *
 	 * @return string
 	 */
-	private static function packages_url() {
+	public static function packages_url() {
 		$functions = self::FUNCTIONS;
 		if ( ! method_exists( '\Rtcl\Helpers\Link', 'get_checkout_endpoint_url' )
 			|| ( method_exists( $functions, 'is_payment_disabled' ) && $functions::is_payment_disabled() ) ) {

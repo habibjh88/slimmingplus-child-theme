@@ -62,12 +62,10 @@ final class EmptyListings {
 		if ( ! $user_id || AccountType::can_list( $user_id ) || ! apply_filters( 'spd_listing_access', true ) ) {
 			return $output;
 		}
-		ob_start();
-		self::render_become( $user_id, ProfessionalJoin::listing_links()['listings'] );
-		$panel = trim( (string) ob_get_clean() );
+		$card = self::become_card( $user_id );
 
 		// Nothing to offer (panel or join page off): CL's own message.
-		return '' === $panel ? $output : '<div class="spd-become-page">' . $panel . '</div>';
+		return '' === $card ? $output : $card;
 	}
 
 	/**
@@ -107,6 +105,21 @@ final class EmptyListings {
 				'listings' => $links['listings'],
 			]
 		);
+	}
+
+	/**
+	 * The panel in its own white card, for pages without a card around it.
+	 *
+	 * @param int $user_id Current user, a community member.
+	 *
+	 * @return string '' when there is nothing to offer (panel or join page off).
+	 */
+	public static function become_card( $user_id ) {
+		ob_start();
+		self::render_become( $user_id, ProfessionalJoin::listing_links()['listings'] );
+		$panel = trim( (string) ob_get_clean() );
+
+		return '' === $panel ? '' : '<div class="spd-become-page">' . $panel . '</div>';
 	}
 
 	/**

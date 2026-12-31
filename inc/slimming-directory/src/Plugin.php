@@ -49,6 +49,8 @@ final class Plugin {
 		Cl\PlanPromotions::init();
 		Cl\PromoteButton::init();
 		Cl\EmptyListings::init();
+		Cl\MemberUpgrades::init();
+		Cl\BusinessArea::init();
 		Cl\ListingLimit::init();
 		Cl\EmptyResults::init();
 		Cl\LockedSectionNote::init();
@@ -73,6 +75,8 @@ final class Plugin {
 		}
 
 		if ( function_exists( 'buddypress' ) ) {
+			BuddyBoss\CommunityGuard::init();
+			BuddyBoss\BusinessMenus::init();
 			BuddyBoss\PublicDirectory::init();
 			BuddyBoss\PrivateRestApi::init();
 			BuddyBoss\SingleLogin::init();

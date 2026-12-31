@@ -20,7 +20,9 @@
 
 namespace SlimmingPlus\Directory\BuddyBoss;
 
+use SlimmingPlus\Directory\Cl\BusinessArea;
 use SlimmingPlus\Directory\Users\AccountType;
+use SlimmingPlus\Directory\Users\CommunityAccess;
 use SlimmingPlus\Directory\Users\ProfessionalJoin;
 
 defined( 'ABSPATH' ) || exit;
@@ -284,7 +286,8 @@ final class SingleLogin {
 	}
 
 	/**
-	 * The signed-in user's BuddyBoss account settings, '' when BuddyBoss doesn't offer them.
+	 * The signed-in user's BuddyBoss account settings, '' when BuddyBoss doesn't offer them or the user has
+	 * no community (they keep CL's own Account Details and Privacy Settings).
 	 *
 	 * @param string $tab '' for the login details, 'profile' for the privacy tab.
 	 *
@@ -292,7 +295,8 @@ final class SingleLogin {
 	 */
 	private static function settings_url( $tab = '' ) {
 		if ( ! function_exists( 'bp_is_active' ) || ! function_exists( 'bp_loggedin_user_domain' )
-			|| ! function_exists( 'bp_get_settings_slug' ) || ! bp_is_active( 'settings' ) ) {
+			|| ! function_exists( 'bp_get_settings_slug' ) || ! bp_is_active( 'settings' )
+			|| ! CommunityAccess::has_community() ) {
 			return '';
 		}
 		$url = trailingslashit( bp_loggedin_user_domain() . bp_get_settings_slug() );
@@ -319,7 +323,7 @@ final class SingleLogin {
 				'url'   => self::directory_url(), // Dropped below when empty.
 			],
 			[
-				'label' => __( 'My directory account', 'slimming-plus' ),
+				'label' => BusinessArea::is_for() ? BusinessArea::name() : __( 'My directory account', 'slimming-plus' ),
 				'url'   => \Rtcl\Helpers\Link::get_account_endpoint_url(),
 			],
 		];
