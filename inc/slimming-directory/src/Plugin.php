@@ -67,6 +67,7 @@ final class Plugin {
 		Users\ListingAccess::init();
 		Users\RegistrationGuard::init();
 		Users\ProfessionalJoin::init();
+		Users\CommunitySwitch::init();
 		Users\CommunityJoin::init();
 		Users\PasswordNotice::init();
 

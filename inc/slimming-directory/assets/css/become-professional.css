@@ -96,6 +96,9 @@
 	flex-wrap: wrap;
 	gap: 16px 24px;
 }
+.spd-become .spd-become__actions--alone {
+	margin-top: 24px;
+}
 .spd-become .spd-become__form {
 	margin: 0;
 }

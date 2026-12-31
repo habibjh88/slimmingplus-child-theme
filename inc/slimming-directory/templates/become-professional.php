@@ -3,7 +3,7 @@
  * "Become a professional" panel on a community member's empty Listings page (src/Cl/EmptyListings.php).
  *
  * Reads $args only: action (URL of the join page, which handles the form), nonce, listings (URL of
- * the directory, or '').
+ * the directory, or ''), returns (int, hidden listings that come back), leaves (bool, the community closes).
  *
  * @package SlimmingPlus\Directory
  */
@@ -18,10 +18,15 @@ if ( '' === $spd_action || '' === $spd_nonce ) {
 	return;
 }
 
+$spd_returns = isset( $args['returns'] ) ? absint( $args['returns'] ) : 0;
+$spd_leaves  = ! empty( $args['leaves'] );
+
 $spd_steps = [
 	[
 		'title' => __( 'Switch your account', 'slimming-plus' ),
-		'text'  => __( 'Your login and community profile stay the same.', 'slimming-plus' ),
+		'text'  => $spd_leaves
+			? __( 'Your login stays the same. The community closes for you.', 'slimming-plus' )
+			: __( 'Your login and community profile stay the same.', 'slimming-plus' ),
 	],
 	[
 		'title' => __( 'Create or claim a listing', 'slimming-plus' ),
@@ -39,11 +44,21 @@ $spd_steps = [
 			<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></svg>
 		</span>
 		<div class="spd-become__intro">
-			<h3 class="spd-become__title" id="spd-become-title"><?php esc_html_e( 'Do you offer professional services?', 'slimming-plus' ); ?></h3>
-			<p class="spd-become__text"><?php esc_html_e( 'You have a community account. To appear in the directory, switch to a professional account and create your free listing.', 'slimming-plus' ); ?></p>
+			<h3 class="spd-become__title" id="spd-become-title"><?php echo $spd_returns ? esc_html( _n( 'Your listing is hidden', 'Your listings are hidden', $spd_returns, 'slimming-plus' ) ) : esc_html__( 'Do you offer professional services?', 'slimming-plus' ); ?></h3>
+			<p class="spd-become__text">
+				<?php
+				if ( $spd_returns ) {
+					echo esc_html( _n( 'You switched to a community account. Become a professional again and your listing comes back as you left it.', 'You switched to a community account. Become a professional again and your listings come back as you left them.', $spd_returns, 'slimming-plus' ) );
+					echo $spd_leaves ? ' ' . esc_html__( 'The community then closes for you, as before.', 'slimming-plus' ) : '';
+				} else {
+					esc_html_e( 'You have a community account. To appear in the directory, switch to a professional account and create your free listing.', 'slimming-plus' );
+				}
+				?>
+			</p>
 		</div>
 	</header>
 
+	<?php if ( ! $spd_returns ) : ?>
 	<ol class="spd-become__steps">
 		<?php foreach ( $spd_steps as $spd_index => $spd_step ) : ?>
 			<li class="spd-become__step">
@@ -55,8 +70,9 @@ $spd_steps = [
 			</li>
 		<?php endforeach; ?>
 	</ol>
+	<?php endif; ?>
 
-	<div class="spd-become__actions">
+	<div class="spd-become__actions<?php echo $spd_returns ? ' spd-become__actions--alone' : ''; ?>">
 		<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-become__form">
 			<input type="hidden" name="spd_join_action" value="become">
 			<input type="hidden" name="spd_join_nonce" value="<?php echo esc_attr( $spd_nonce ); ?>">

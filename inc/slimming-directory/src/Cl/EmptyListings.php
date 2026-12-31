@@ -22,6 +22,8 @@
 namespace SlimmingPlus\Directory\Cl;
 
 use SlimmingPlus\Directory\Users\AccountType;
+use SlimmingPlus\Directory\Users\CommunityAccess;
+use SlimmingPlus\Directory\Users\CommunitySwitch;
 use SlimmingPlus\Directory\Users\ProfessionalJoin;
 
 defined( 'ABSPATH' ) || exit;
@@ -154,6 +156,8 @@ final class EmptyListings {
 				'action'   => ProfessionalJoin::url(),
 				'nonce'    => wp_create_nonce( 'spd_become_professional_' . $user_id ),
 				'listings' => $listings,
+				'returns'  => CommunitySwitch::hidden_count( $user_id ),
+				'leaves'   => CommunityAccess::loses_community( $user_id ),
 			]
 		);
 	}

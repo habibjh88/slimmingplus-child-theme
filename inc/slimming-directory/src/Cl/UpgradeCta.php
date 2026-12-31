@@ -299,6 +299,38 @@ final class UpgradeCta {
 	}
 
 	/**
+	 * The user's running package, for a warning before the account type changes.
+	 *
+	 * @param int $user_id User id.
+	 *
+	 * @return array{name:string, until:string, renews:bool}|array{} Empty without a running package.
+	 */
+	public static function active_plan( $user_id ) {
+		$user_id = absint( $user_id );
+		$renews  = $user_id && self::has_running_subscription( $user_id );
+		$active  = $user_id && Plugin::cl_store_active() && class_exists( self::MEMBERSHIP_GATE ) && method_exists( self::MEMBERSHIP_GATE, 'user_has_membership' )
+			&& call_user_func( [ self::MEMBERSHIP_GATE, 'user_has_membership' ], $user_id );
+		if ( ! $active && ! $renews ) {
+			return [];
+		}
+		$names = [];
+		$until = '';
+		if ( $active ) {
+			$ids        = method_exists( self::MEMBERSHIP_GATE, 'user_active_plan_ids' ) ? (array) call_user_func( [ self::MEMBERSHIP_GATE, 'user_active_plan_ids' ], $user_id ) : [];
+			$names      = array_filter( array_unique( array_map( [ __CLASS__, 'package_title' ], array_map( 'absint', $ids ) ) ) );
+			$membership = isset( rtclStore()->factory ) && method_exists( rtclStore()->factory, 'get_membership' ) ? rtclStore()->factory->get_membership( $user_id ) : null;
+			$date       = is_object( $membership ) && method_exists( $membership, 'get_expiry_date' ) ? (string) $membership->get_expiry_date() : '';
+			$until      = '' !== $date ? (string) mysql2date( get_option( 'date_format' ), $date ) : '';
+		}
+
+		return [
+			'name'   => $names ? implode( ', ', $names ) : __( 'Membership', 'slimming-plus' ),
+			'until'  => $until,
+			'renews' => $renews,
+		];
+	}
+
+	/**
 	 * Does the user have a subscription that can still charge?
 	 *
 	 * @param int $user_id User id.

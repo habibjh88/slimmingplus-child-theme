@@ -74,14 +74,28 @@ final class CommunityAccess {
 	}
 
 	/**
+	 * Did this person register as a professional? Stays true when they switch to a community account and
+	 * back (CommunitySwitch), so switching twice does not open the community to a professional.
+	 *
 	 * @param int $user_id User id.
 	 *
 	 * @return bool
 	 */
-	private static function registered_as_professional( $user_id ) {
+	public static function registered_as_professional( $user_id ) {
 		$joined = get_user_meta( $user_id, ProfessionalJoin::META_JOINED, true );
 
 		return is_array( $joined ) && isset( $joined['via'] ) && in_array( $joined['via'], self::REGISTERED, true );
+	}
+
+	/**
+	 * Does a community member lose the community when they become a professional (again)?
+	 *
+	 * @param int $user_id User id.
+	 *
+	 * @return bool
+	 */
+	public static function loses_community( $user_id ) {
+		return self::enabled() && ! AccountType::is_staff( $user_id ) && self::registered_as_professional( $user_id );
 	}
 
 	/**

@@ -3,7 +3,8 @@
  * Professional registration page ([spd_professional_join]).
  *
  * Reads everything from $args (set by ProfessionalJoin::render()):
- * view (form|sent|member|professional|staff), flag, errors, values, action, links, nonce, started.
+ * view (form|sent|member|professional|staff), flag, errors, values, action, links, nonce, started,
+ * returns (int, hidden listings that come back), leaves (bool, the community closes).
  *
  * Copy is placeholder until the client sends theirs.
  *
@@ -91,7 +92,18 @@ $spd_link = static function ( $key ) use ( $spd_links ) {
 	<?php elseif ( 'member' === $spd_view ) : ?>
 		<div class="spd-join__card">
 			<h2 class="spd-join__title"><?php esc_html_e( 'Become a professional', 'slimming-plus' ); ?></h2>
-			<p><?php esc_html_e( 'Use the same account to list your services in the directory. Your community profile stays as it is.', 'slimming-plus' ); ?></p>
+			<p>
+				<?php
+				$spd_returns = isset( $args['returns'] ) ? absint( $args['returns'] ) : 0;
+				echo $spd_returns
+					? esc_html( _n( 'Your hidden listing comes back as you left it.', 'Your hidden listings come back as you left them.', $spd_returns, 'slimming-plus' ) )
+					: esc_html__( 'Use the same account to list your services in the directory.', 'slimming-plus' );
+				echo ' ';
+				echo ! empty( $args['leaves'] )
+					? esc_html__( 'You get your business area again, and the community closes for you.', 'slimming-plus' )
+					: esc_html__( 'Your community profile stays as it is.', 'slimming-plus' );
+				?>
+			</p>
 			<form method="post" action="<?php echo esc_url( $spd_action ); ?>" class="spd-join__form">
 				<input type="hidden" name="spd_join_action" value="become">
 				<input type="hidden" name="spd_join_nonce" value="<?php echo esc_attr( $spd_nonce ); ?>">

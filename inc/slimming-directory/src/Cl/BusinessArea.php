@@ -25,6 +25,7 @@ namespace SlimmingPlus\Directory\Cl;
 use SlimmingPlus\Directory\BuddyBoss\SingleLogin;
 use SlimmingPlus\Directory\Users\AccountType;
 use SlimmingPlus\Directory\Users\CommunityAccess;
+use SlimmingPlus\Directory\Users\CommunitySwitch;
 use SlimmingPlus\Directory\Users\ProfessionalJoin;
 
 defined( 'ABSPATH' ) || exit;
@@ -34,7 +35,7 @@ final class BusinessArea {
 	const FUNCTIONS = '\Rtcl\Helpers\Functions';
 	const LINK      = '\Rtcl\Helpers\Link';
 
-	/** Query key of the page: "welcome" (new account) or "no-community" (came from a community page). */
+	/** Query key of the page: "welcome" (new account), "no-community" (came from a community page) or a CommunitySwitch screen. */
 	const VIEW_KEY = 'spd_area';
 
 	/** Account menu item that opens the packages page (not a CL endpoint). */
@@ -105,6 +106,7 @@ final class BusinessArea {
 		// The overview replaces CL's name card and its four listing counters.
 		remove_action( 'rtcl_account_dashboard', [ 'Rtcl\Controllers\Hooks\TemplateHooks', 'user_information' ] );
 		add_action( 'rtcl_account_dashboard', [ __CLASS__, 'render' ], 1 );
+		add_action( 'rtcl_account_dashboard_report', [ CommunitySwitch::class, 'render_link' ], 100 ); // Last on the page.
 	}
 
 	/* -------------------------------------------------------------------------
@@ -484,6 +486,14 @@ final class BusinessArea {
 		}
 		$functions = self::FUNCTIONS;
 		$view      = isset( $_GET[ self::VIEW_KEY ] ) && is_string( $_GET[ self::VIEW_KEY ] ) ? sanitize_key( wp_unslash( $_GET[ self::VIEW_KEY ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag only.
+		if ( CommunitySwitch::VIEW_CONFIRM === $view && CommunitySwitch::available( $user->ID ) ) {
+			// One question on this screen: no package cards around it.
+			remove_action( 'rtcl_account_dashboard', [ UpgradeCta::class, 'render_card' ], 5 );
+			remove_all_actions( 'rtcl_account_dashboard_report' );
+			CommunitySwitch::render_confirm( $user->ID );
+
+			return;
+		}
 		$ids       = self::listing_ids( $user->ID, UpgradeCta::LISTING_STATUSES, self::MAX_LISTINGS + 1 );
 		$first     = trim( (string) $user->first_name );
 

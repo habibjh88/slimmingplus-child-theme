@@ -28,6 +28,7 @@
 
 namespace SlimmingPlus\Directory\Users;
 
+use SlimmingPlus\Directory\Cl\BusinessArea;
 use SlimmingPlus\Directory\Setup\Steps\PagesStep;
 
 defined( 'ABSPATH' ) || exit;
@@ -209,9 +210,11 @@ final class ProfessionalJoin {
 			return;
 		}
 
+		// Hidden listings come back with the switch (CommunitySwitch): show them, not the first steps.
+		$area = CommunitySwitch::hidden_count( $user_id ) ? BusinessArea::url() : '';
 		self::make_professional( $user_id, 'become' );
 
-		wp_safe_redirect( self::welcome_url() );
+		wp_safe_redirect( '' !== $area ? $area : self::welcome_url() );
 		exit;
 	}
 
@@ -247,7 +250,10 @@ final class ProfessionalJoin {
 		 */
 		if ( ! AccountType::is_professional( $user_id ) && apply_filters( 'spd_can_become_professional', true, $user_id ) ) {
 			update_user_meta( $user_id, AccountType::META_KEY, AccountType::PROFESSIONAL );
-			update_user_meta( $user_id, self::META_JOINED, [ 'via' => sanitize_key( $via ), 'time' => time() ] );
+			// Who registered as a professional and comes back from a community account keeps that record.
+			if ( ! CommunityAccess::registered_as_professional( $user_id ) ) {
+				update_user_meta( $user_id, self::META_JOINED, [ 'via' => sanitize_key( $via ), 'time' => time() ] );
+			}
 
 			/**
 			 * A community member became a professional.
@@ -485,6 +491,8 @@ final class ProfessionalJoin {
 			'links'    => self::links(),
 			'nonce'    => '',
 			'started'  => '',
+			'returns'  => $user_id ? CommunitySwitch::hidden_count( $user_id ) : 0,
+			'leaves'   => $user_id && CommunityAccess::loses_community( $user_id ),
 		];
 
 		if ( $user_id ) {
