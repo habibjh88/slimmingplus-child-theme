@@ -20,6 +20,9 @@
 	margin: 0 0 20px;
 	padding: 14px 18px;
 }
+.spd-area .spd-area__info:last-child {
+	margin-bottom: 0; /* The line alone, on a community member's account page. */
+}
 .spd-area .spd-area__card,
 .spd-area .spd-area__tile {
 	background: #fff;

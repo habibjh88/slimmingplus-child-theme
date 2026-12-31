@@ -54,6 +54,7 @@ final class BusinessArea {
 	public static function init() {
 		// The block needs the login target also when the business area design is off.
 		add_filter( 'login_redirect', [ __CLASS__, 'login_redirect' ], 110, 3 ); // After ProfessionalJoin (100).
+		add_action( 'rtcl_account_dashboard', [ __CLASS__, 'render_switch_back' ], 0 ); // Accounts without the overview.
 
 		/**
 		 * Whether professionals get the business area on Classified Listing's account page.
@@ -184,6 +185,25 @@ final class BusinessArea {
 		}
 
 		return str_replace( '&amp;', '&', (string) $switching::switch_back_url( $admin ) );
+	}
+
+	/**
+	 * The same way back at the top of the account page of everybody who has no overview: community members.
+	 *
+	 * @return void
+	 */
+	public static function render_switch_back() {
+		if ( has_action( 'rtcl_account_dashboard', [ __CLASS__, 'render' ] ) ) {
+			return; // render() shows it.
+		}
+		$url = self::switch_back_url();
+		if ( '' === $url ) {
+			return;
+		}
+		wp_enqueue_style( 'spd-business-area', SPD_URL . 'assets/css/business-area.css', [], SPD_VERSION );
+		echo '<div class="spd-area">';
+		load_template( SPD_PATH . 'templates/switch-back.php', false, [ 'url' => $url ] );
+		echo '</div>';
 	}
 
 	/**
