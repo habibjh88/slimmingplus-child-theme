@@ -5,7 +5,7 @@
  * The filter form goes into rtcl_filter_settings (CL › Settings › Ajax Filter builder) and a
  * "Classified Listing Ajax Filter" widget showing it goes into the Listing archive sidebar.
  * Both are created once; after that they belong to the admin (edit them in the filter builder
- * and in Appearance › Widgets).
+ * and in Appearance › Widgets), apart from the one-time `changes` below.
  *
  * Item ids and their keys come from CL's Options::filterFormItems() ("cf" = CL Pro custom
  * fields: it lists the form fields marked filterable, here sp_coverage, see data/forms.php).
@@ -29,7 +29,7 @@ return [
 			[
 				'id'         => 'category',
 				'title'      => 'Category',
-				'type'       => 'checkbox',
+				'type'       => 'radio', // One category at a time, so its sponsor banner can always show.
 				'show_count' => 1,
 				'more_less'  => 1,
 			],
@@ -49,6 +49,15 @@ return [
 				'id'    => 'cf',
 				'title' => 'Coverage',
 			],
+		],
+	],
+	// One-time changes to a form created earlier: applied once, and only while the value is still `from`.
+	'changes' => [
+		'category-radio' => [
+			'item' => 'category',
+			'key'  => 'type',
+			'from' => 'checkbox',
+			'to'   => 'radio',
 		],
 	],
 	'widget' => [

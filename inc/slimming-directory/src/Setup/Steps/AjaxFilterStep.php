@@ -3,7 +3,8 @@
  * Setup step: CL Ajax filter form + its widget in the Listing archive sidebar (data/ajax-filter.php).
  *
  * The filter form is matched by its id in rtcl_filter_settings and created only when missing; an
- * existing form is never changed. The widget is added only to an empty sidebar. What this step
+ * existing form only gets the one-time `changes` of the data file, each applied once and only while the
+ * setting still has the value this step gave it. The widget is added only to an empty sidebar. What this step
  * created is remembered (option spd_setup_ajax_filter), so a form or widget an admin removed is
  * not added again.
  *
@@ -16,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class AjaxFilterStep extends Step {
 
-	/** Option: [ 'filter' => filter id, 'widget' => widget instance id ] created or adopted by this step. */
+	/** Option: [ 'filter' => filter id, 'widget' => widget instance id, 'changes' => ids of handled changes ]. */
 	const OPTION_DONE = 'spd_setup_ajax_filter';
 
 	const OPTIONS_CLASS = '\Rtcl\Resources\Options';
@@ -93,6 +94,7 @@ final class AjaxFilterStep extends Step {
 				update_option( self::OPTION_DONE, $done, false );
 			}
 			$rows[] = $this->row( self::OK, $filter_label, __( 'Exists; left as it is (edit it in Settings › Ajax Filter).', 'slimming-plus' ) );
+			$rows   = array_merge( $rows, $this->changes( $def, $filters, $done, $write ) );
 		} elseif ( ( $done['filter'] ?? '' ) === $def['id'] ) {
 			$rows[] = $this->row( self::KEEP, $filter_label, __( 'Deleted by an admin; not created again.', 'slimming-plus' ) );
 		} elseif ( ! $def['items'] ) {
@@ -108,7 +110,8 @@ final class AjaxFilterStep extends Step {
 				if ( ! is_array( $check ) || ! isset( $check[ $def['id'] ] ) ) {
 					return [ $this->row( self::ERROR, $filter_label, __( 'The filter form could not be saved.', 'slimming-plus' ) ) ];
 				}
-				$done['filter'] = $def['id'];
+				$done['filter']  = $def['id'];
+				$done['changes'] = array_keys( $def['changes'] ); // A new form already has them.
 				update_option( self::OPTION_DONE, $done, false );
 			}
 			$have_filter = true;
@@ -120,6 +123,60 @@ final class AjaxFilterStep extends Step {
 		}
 
 		$rows[] = $this->widget( $def, $done, $have_filter, $write );
+
+		return $rows;
+	}
+
+	/**
+	 * One-time changes to the existing form. A setting an admin changed, before or after, is kept.
+	 *
+	 * @param array $def     Clean definition.
+	 * @param array $filters Saved filter forms.
+	 * @param array $done    Tracking option value, updated.
+	 * @param bool  $write   Save (true) or dry run (false).
+	 *
+	 * @return array Rows.
+	 */
+	private function changes( array $def, array $filters, array &$done, $write ) {
+		$handled = isset( $done['changes'] ) && is_array( $done['changes'] ) ? $done['changes'] : [];
+		$items   = isset( $filters[ $def['id'] ]['items'] ) && is_array( $filters[ $def['id'] ]['items'] ) ? $filters[ $def['id'] ]['items'] : [];
+		$rows    = [];
+		$dirty   = false;
+
+		foreach ( $def['changes'] as $change_id => $change ) {
+			if ( in_array( $change_id, $handled, true ) ) {
+				continue;
+			}
+			$handled[] = $change_id;
+			/* translators: %s: filter item id */
+			$label = sprintf( __( 'Filter item: %s', 'slimming-plus' ), $change['item'] );
+			$row   = $this->row( self::KEEP, $label, __( 'Changed by an admin; left as it is.', 'slimming-plus' ) );
+			foreach ( $items as $index => $item ) {
+				if ( ! is_array( $item ) || ( $item['id'] ?? '' ) !== $change['item'] ) {
+					continue;
+				}
+				if ( ( $item[ $change['key'] ] ?? '' ) === $change['from'] ) {
+					$items[ $index ][ $change['key'] ] = $change['to'];
+					$dirty                             = true;
+					$row                               = $this->row( self::UPDATE, $label, $change['key'] . ': ' . $change['from'] . ' → ' . $change['to'] );
+				}
+				break;
+			}
+			$rows[] = $row;
+		}
+
+		if ( $write && $rows ) {
+			if ( $dirty ) {
+				$filters[ $def['id'] ]['items'] = $items;
+				update_option( 'rtcl_filter_settings', $filters );
+				$check = get_option( 'rtcl_filter_settings', [] );
+				if ( ! is_array( $check ) || ( $check[ $def['id'] ]['items'] ?? null ) !== $items ) {
+					return [ $this->row( self::ERROR, $def['name'], __( 'The filter form could not be saved.', 'slimming-plus' ) ) ];
+				}
+			}
+			$done['changes'] = $handled;
+			update_option( self::OPTION_DONE, $done, false );
+		}
 
 		return $rows;
 	}
@@ -234,10 +291,31 @@ final class AjaxFilterStep extends Step {
 			$items[] = $item;
 		}
 
+		$changes = [];
+		foreach ( isset( $data['changes'] ) ? (array) $data['changes'] : [] as $change_id => $raw ) {
+			$item_id = is_array( $raw ) && isset( $raw['item'] ) ? sanitize_key( (string) $raw['item'] ) : '';
+			foreach ( ( isset( $catalogue[ $item_id ]['fields'] ) ? (array) $catalogue[ $item_id ]['fields'] : [] ) as $field ) {
+				if ( ! is_array( $field ) || ! isset( $field['id'], $raw['key'], $raw['from'], $raw['to'] ) || $field['id'] !== $raw['key'] ) {
+					continue;
+				}
+				$from = $this->field_value( $raw['from'], $field );
+				$to   = $this->field_value( $raw['to'], $field );
+				if ( null !== $from && null !== $to ) {
+					$changes[ sanitize_key( (string) $change_id ) ] = [
+						'item' => $item_id,
+						'key'  => (string) $field['id'],
+						'from' => $from,
+						'to'   => $to,
+					];
+				}
+			}
+		}
+
 		return [
 			'id'      => $id,
 			'name'    => $name,
 			'items'   => $items,
+			'changes' => $changes,
 			'skipped' => $skipped,
 			'sidebar' => $side,
 			'title'   => isset( $widget['title'] ) ? $this->text( wp_strip_all_tags( (string) $widget['title'] ) ) : '',
