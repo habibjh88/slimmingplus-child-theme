@@ -70,6 +70,7 @@ final class Plugin {
 		Users\CommunitySwitch::init();
 		Users\CommunityJoin::init();
 		Users\PasswordNotice::init();
+		Users\AccountChangeGuard::init();
 
 		if ( is_admin() ) {
 			Cl\CsvImport::init();
