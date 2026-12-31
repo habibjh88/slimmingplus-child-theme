@@ -246,6 +246,17 @@ return [
 		'type'    => 'text',
 		'default' => [ 'Buyer', '' ],
 	],
+	// Account Details asks for the current password before the e-mail or password changes, so an open
+	// session is not enough to take over the account. Needs CL free with `require_current_password`
+	// (6.3.3.1); older versions ignore the key.
+	[
+		'option'  => 'rtcl_account_settings',
+		'key'     => 'require_current_password',
+		'value'   => 'yes',
+		'type'    => 'choice',
+		'choices' => [ 'yes', 'no' ],
+		'default' => [ '' ],
+	],
 	// Phase 3: claim listing (rtcl-claim-listing, React settings screen saves real booleans).
 	// Claims always wait for admin approval (status "pending", approved in Claim Listing admin).
 	// Placeholder until the client answers (section 6): free claim, no document upload, because

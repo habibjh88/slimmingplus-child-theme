@@ -197,12 +197,13 @@ final class SingleLogin {
 	}
 
 	/**
-	 * Visitors on CL's lost-password endpoint go to the WordPress reset page.
+	 * CL's lost-password endpoint leads to the WordPress reset page, for visitors and signed-in users
+	 * (CL shows its own form to them too when Account Details asks for the current password).
 	 *
 	 * @return void
 	 */
 	public static function redirect_cl_lost_password() {
-		if ( is_user_logged_in() || ! class_exists( '\Rtcl\Helpers\Functions' )
+		if ( ! class_exists( '\Rtcl\Helpers\Functions' )
 			|| ! method_exists( '\Rtcl\Helpers\Functions', 'is_account_page' )
 			|| ! method_exists( '\Rtcl\Helpers\Functions', 'is_endpoint_url' ) ) {
 			return;
