@@ -84,6 +84,7 @@ final class Plugin {
 			BuddyBoss\CleanLogin::init();
 			BuddyBoss\ProfileListingsTab::init();
 			BuddyBoss\ProfileDirectory::init();
+			Promotions\CommunityPromotions::init();
 		}
 	}
 

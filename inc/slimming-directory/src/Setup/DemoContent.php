@@ -966,7 +966,7 @@ final class DemoContent {
 	 *
 	 * @return void
 	 */
-	private static function quiet( $on ) {
+	public static function quiet( $on ) {
 		$hooks = [
 			[ 'pre_wp_mail', '__return_false' ],
 			[ 'pre_http_request', [ __CLASS__, 'block_http' ] ],
@@ -1000,7 +1000,7 @@ final class DemoContent {
 	/**
 	 * @return bool
 	 */
-	private static function lock() {
+	public static function lock() {
 		if ( get_transient( self::LOCK ) ) {
 			return false;
 		}
@@ -1026,7 +1026,7 @@ final class DemoContent {
 	 *
 	 * @return void
 	 */
-	private static function render_rows( array $rows ) {
+	public static function render_rows( array $rows ) {
 		if ( ! $rows ) {
 			return;
 		}
@@ -1057,7 +1057,7 @@ final class DemoContent {
 	 *
 	 * @return array
 	 */
-	private static function row( $status, $target, $detail ) {
+	public static function row( $status, $target, $detail ) {
 		return [ 'status' => $status, 'target' => (string) $target, 'detail' => (string) $detail ];
 	}
 
@@ -1068,7 +1068,7 @@ final class DemoContent {
 	 *
 	 * @return array
 	 */
-	private static function result( $ok, $message, array $rows ) {
+	public static function result( $ok, $message, array $rows ) {
 		return [ 'ok' => (bool) $ok, 'message' => (string) $message, 'rows' => $rows ];
 	}
 
