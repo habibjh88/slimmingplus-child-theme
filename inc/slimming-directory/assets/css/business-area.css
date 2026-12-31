@@ -171,6 +171,7 @@
 .spd-area .spd-area__more {
 	margin-top: 20px;
 }
+.spd-area .spd-area__info a,
 .spd-area .spd-area__claim a,
 .spd-area .spd-area__more a,
 .spd-area .spd-area__community a,
@@ -179,6 +180,7 @@
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
+.spd-area .spd-area__info a:hover,
 .spd-area .spd-area__claim a:hover,
 .spd-area .spd-area__more a:hover,
 .spd-area .spd-area__community a:hover,

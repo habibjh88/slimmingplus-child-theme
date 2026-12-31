@@ -1,7 +1,8 @@
 /* Featured professionals and sponsored banners on the community pages (src/Promotions/).
    Scoped to .spd-pros, .spd-ad and .spd-promo-strip. The card around the sidebar copies is BuddyBoss' own
    widget style. The strip above the content takes over where BuddyBoss moves the sidebar below it:
-   799 px (forums 800), on profiles 1030 px and on groups 1080 px. */
+   799 px (forums 800), on profiles 1030 px and on groups 1080 px. With the side menu open it does so earlier:
+   news feed 980 px, profiles 1130 px, groups 1180 px. */
 @font-face {
 	font-display: swap;
 	font-family: "SPD Inter";
@@ -360,6 +361,34 @@
 	#secondary .widget_spd_banner,
 	#secondary-right .widget_spd_featured,
 	#secondary-right .widget_spd_banner {
+		display: none;
+	}
+}
+/* Side menu open (body.buddypanel-open, switched by BuddyBoss' own script). Same conditions as BuddyBoss. */
+@media (max-width: 1180px) {
+	.buddypanel-open.single-item.groups .spd-promo-strip--group {
+		display: block;
+	}
+	.buddypanel-open.single-item.groups #secondary .widget_spd_featured,
+	.buddypanel-open.single-item.groups #secondary .widget_spd_banner {
+		display: none;
+	}
+}
+@media (max-width: 1130px) {
+	.buddypanel-open.bp-user .spd-promo-strip--profile {
+		display: block;
+	}
+	.buddypanel-open.bp-user #secondary .widget_spd_featured,
+	.buddypanel-open.bp-user #secondary .widget_spd_banner {
+		display: none;
+	}
+}
+@media (max-width: 980px) {
+	.buddypanel-open.directory.activity.activity-sidebar-left .spd-promo-strip--activity {
+		display: block;
+	}
+	.buddypanel-open.directory.activity.activity-sidebar-left .widget-area .widget_spd_featured,
+	.buddypanel-open.directory.activity.activity-sidebar-left .widget-area .widget_spd_banner {
 		display: none;
 	}
 }

@@ -163,6 +163,28 @@ final class BusinessArea {
 	}
 
 	/**
+	 * Way back for an admin who opened this account with BuddyBoss' "View As", '' for everybody else.
+	 * There is no admin bar here, and BuddyBoss' own link sits on the community profile.
+	 *
+	 * BuddyBoss validates its signed cookie here, and the session and nonce again when the link is used.
+	 *
+	 * @return string
+	 */
+	public static function switch_back_url() {
+		$switching = 'BP_Core_Members_Switching';
+		if ( ! is_user_logged_in() || ! class_exists( $switching ) || ! function_exists( 'bp_member_switching_get_olduser_cookie' )
+			|| ! method_exists( $switching, 'get_old_user' ) || ! method_exists( $switching, 'switch_back_url' ) ) {
+			return '';
+		}
+		$admin = $switching::get_old_user();
+		if ( ! $admin instanceof \WP_User || get_current_user_id() === $admin->ID ) {
+			return '';
+		}
+
+		return str_replace( '&amp;', '&', (string) $switching::switch_back_url( $admin ) );
+	}
+
+	/**
 	 * The user's newest published listing, '' without one.
 	 *
 	 * @param int $user_id User id.
@@ -471,6 +493,7 @@ final class BusinessArea {
 			false,
 			[
 				'name'         => '' !== $first ? $first : (string) $user->display_name,
+				'switch_back'  => self::switch_back_url(),
 				'welcome'      => 'welcome' === $view,
 				'no_community' => 'no-community' === $view && ! CommunityAccess::has_community( $user->ID ),
 				'note'         => method_exists( $functions, 'get_option_item' ) ? (string) $functions::get_option_item( 'rtcl_general_settings', 'admin_note_to_users' ) : '',

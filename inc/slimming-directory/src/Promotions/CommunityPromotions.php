@@ -6,8 +6,8 @@
  *
  * Wide screens: two widgets in the BuddyBoss sidebars of the news feed, members, member profiles, groups
  * and forums (placed by the setup step PromotionsStep, then managed in Appearance › Widgets). Where
- * BuddyBoss moves the sidebar below the content (799 px; profiles 1030 px, groups 1080 px), a compact strip
- * above the content takes over. Photos, videos and documents have no sidebar: they show the strip on
+ * BuddyBoss moves the sidebar below the content (799 px; profiles 1030 px, groups 1080 px; earlier with the
+ * side menu open), a compact strip above the content takes over. Photos, videos and documents have no sidebar: they show the strip on
  * every screen, following the widgets of the news feed. Removing a widget removes its part of the strip.
  *
  * A sidebar that holds only these widgets is not shown while they have nothing to show, so no empty

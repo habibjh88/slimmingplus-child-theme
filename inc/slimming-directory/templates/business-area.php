@@ -2,7 +2,7 @@
 /**
  * Overview of the business area (src/Cl/BusinessArea.php), at the top of CL's account dashboard.
  *
- * Reads $args only: name, welcome (bool), no_community (bool), note (admin note, limited HTML),
+ * Reads $args only: name, switch_back (URL for an admin viewing this account, '' otherwise), welcome (bool), no_community (bool), note (admin note, limited HTML),
  * listings (list of { title, image (HTML from WordPress), state, edit, view }), more (bool),
  * links { form, directory, listings, packages, payments, account, community } ('' = not available).
  *
@@ -68,6 +68,12 @@ $spd_icon = static function ( $name ) use ( $spd_icons ) {
 };
 ?>
 <div class="spd-area">
+	<?php if ( ! empty( $args['switch_back'] ) ) : ?>
+		<p class="spd-area__info">
+			<?php esc_html_e( 'You are viewing this account as an admin.', 'slimming-plus' ); ?>
+			<a href="<?php echo esc_url( $args['switch_back'] ); ?>"><?php esc_html_e( 'Switch back to Admin', 'slimming-plus' ); ?></a>
+		</p>
+	<?php endif; ?>
 	<?php if ( ! empty( $args['no_community'] ) ) : ?>
 		<p class="spd-area__info" role="status"><?php esc_html_e( 'That page belongs to the community, which is not part of a Professional / Advertiser account. Everything for your business is here.', 'slimming-plus' ); ?></p>
 	<?php endif; ?>

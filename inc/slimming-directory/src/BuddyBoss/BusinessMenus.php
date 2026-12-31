@@ -105,7 +105,10 @@ final class BusinessMenus {
 					'edit-account' => [ __( 'Account details', 'slimming-plus' ), 'user' ],
 				],
 				array_slice( $pages, 3, null, true ),
-				[ 'logout' => [ __( 'Log out', 'slimming-plus' ), 'sign-out' ] ]
+				[
+					'switch-back' => [ __( 'Switch back to Admin', 'slimming-plus' ), 'undo' ], // Only for an admin using "View As".
+					'logout'      => [ __( 'Log out', 'slimming-plus' ), 'sign-out' ],
+				]
 			);
 		}
 
@@ -113,6 +116,8 @@ final class BusinessMenus {
 		foreach ( $pages as $key => $page ) {
 			if ( 'directory' === $key ) {
 				$url = SingleLogin::directory_url();
+			} elseif ( 'switch-back' === $key ) {
+				$url = BusinessArea::switch_back_url();
 			} elseif ( 'logout' === $key ) {
 				$url = str_replace( '&amp;', '&', wp_logout_url( home_url( '/' ) ) );
 			} else {
